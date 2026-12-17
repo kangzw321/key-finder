@@ -10,7 +10,7 @@ export default function PricingPlans({ monthly, annual, strings }: { monthly: Pl
   const [period, setPeriod] = useState<"monthly" | "annual">("monthly");
   const section = period === "monthly" ? monthly : annual;
   return <div className="kf-pricing-product">
-    <div className="kf-period" role="group" aria-label={strings.billingPeriod}>
+    <div className="kf-period" role="group" aria-label={strings.chooseBillingPeriod}>
       <button type="button" aria-pressed={period === "monthly"} onClick={() => setPeriod("monthly")}>{strings.monthly}</button>
       <button type="button" aria-pressed={period === "annual"} onClick={() => setPeriod("annual")}>{strings.annual}</button>
     </div>
@@ -20,11 +20,11 @@ export default function PricingPlans({ monthly, annual, strings }: { monthly: Pl
         const isFree = plan.title === "Free";
         const featured = plan.title === "Pro";
         return <article className={featured ? "kf-plan kf-plan-featured" : "kf-plan"} key={plan.title}>
-          {featured ? <span className="kf-plan-badge">{strings.recommended}</span> : null}
+          {featured ? <span className="kf-plan-badge">{strings.recommended || "Recommended"}</span> : null}
           <h3>{plan.title}</h3>
           <p className="kf-plan-body">{plan.body}</p>
           {plan.items ? <ul>{plan.items.map((item) => <li key={item.title}><strong>{item.title}</strong><span>{inline(item.body)}</span></li>)}</ul> : null}
-          {isFree ? <a className="kf-primary kf-plan-action" href="/#tool">{plan.ctas?.[0]?.label || strings.useFree}</a> : <span className="kf-coming" role="status" aria-label={`${plan.title}: ${strings.comingSoon}`}>{strings.comingSoon}</span>}
+          {isFree ? <a className="kf-primary kf-plan-action" href="/#tool">{plan.ctas?.[0]?.label || strings.freePlanAction}</a> : <span className="kf-coming" role="status" aria-label={`${plan.title}: ${strings.comingSoon}`}>{strings.comingSoon}</span>}
         </article>;
       })}
     </div>
