@@ -1,0 +1,122 @@
+{
+  "title": "Key Finder Account: Sign In, Usage & Billing",
+  "description": "Sign in to your Key Finder account to check cloud analysis usage, manage your Pro or Studio subscription, update billing details or get support.",
+  "h1": "Your Key Finder account",
+  "heroText": "Sign in to your Key Finder account to check this month's cloud analysis usage, manage your Pro or Studio subscription, and update billing details. If you only need a quick check, the [free song key, BPM and Camelot detector](/) runs in your browser without an account.",
+  "ctas": [
+    {
+      "label": "Compare plans and upgrade",
+      "href": "/pricing/",
+      "primary": true
+    },
+    {
+      "label": "Contact support",
+      "href": "/contact/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "account-usage",
+      "title": "Sign in and usage",
+      "body": "Use the Sign in button in the header to log in with your Google account. Your dashboard shows your current plan, the cloud analyses you have used this cycle, and when your allowance resets.",
+      "items": [
+        {
+          "title": "No active plan",
+          "body": "You can still run local analyses for free. Cloud analysis stays locked until you choose one of the [Pro or Studio plans](/pricing/)."
+        },
+        {
+          "title": "Active Pro or Studio",
+          "body": "Track how many cloud analyses remain in your monthly cycle and open the billing portal to update payment details, change plans or cancel."
+        },
+        {
+          "title": "Allowance used up",
+          "body": "Cloud analysis pauses when this month's allowance reaches zero. Your dashboard shows the reset date and the option to move to a larger plan."
+        }
+      ]
+    },
+    {
+      "id": "how-results-work",
+      "title": "How results are made",
+      "body": "Free analysis uses local processing on your device, so your audio file is never uploaded. Paid cloud analysis sends the file to our server, where a stronger cloud model handles tracks that need deeper analysis.",
+      "items": [
+        {
+          "title": "What the tool reads",
+          "body": "Local analysis reads a chromagram, which tracks the energy of the twelve pitch classes, and checks tempo and tuning against standard concert pitch (A = 440 Hz)."
+        },
+        {
+          "title": "What you get back",
+          "body": "Each result estimates the song key, BPM, confidence score and Camelot code, and names the runner-up from the two relative keys that share its notes."
+        },
+        {
+          "title": "Browser and file limits",
+          "body": "Local processing runs in a current browser such as Chrome, Edge, Firefox or Safari and accepts MP3, WAV, FLAC, M4A, AAC or OGG files. Other file formats cannot be opened."
+        }
+      ]
+    },
+    {
+      "id": "product-boundaries",
+      "title": "What Key Finder leaves out",
+      "body": "Key Finder focuses on key, tempo and harmonic mixing data for DJs and producers rather than trying to replace a full audio workstation.",
+      "items": [
+        {
+          "title": "No free cloud analyses",
+          "body": "Server-side analysis is sold on paid plans only. There is no free cloud trial, daily cloud allowance or starter credit."
+        },
+        {
+          "title": "No stem separation or editing",
+          "body": "The tool estimates musical keys, BPM and harmonic neighbours with CSV export. It does not split stems, remove vocals or edit your audio."
+        }
+      ]
+    },
+    {
+      "id": "owner-and-contact",
+      "title": "Who runs Key Finder",
+      "body": "Key Finder is an independent site run by its owner, built for musicians who want quick key checks without uploading every track. For account or billing help, send a message through the [contact form](/contact/).",
+      "items": [
+        {
+          "title": "What to include",
+          "body": "Tell us the email address on your account, your plan and what you expected to see. For a wrong result, include the input file and the key you expected."
+        },
+        {
+          "title": "Cancellations and refunds",
+          "body": "You can cancel a subscription from your account at any time. Our [refund and cancellation policy](/refund/) explains renewal dates, remaining allowances and billing reviews."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/account/#webpage",
+        "url": "https://site.example/account/",
+        "name": "Key Finder Account: Sign In, Usage & Billing",
+        "description": "Sign in to your Key Finder account to check cloud analysis usage, manage your Pro or Studio subscription, update billing details or get support.",
+        "isPartOf": {
+          "@id": "https://site.example/#website"
+        },
+        "publisher": {
+          "@id": "https://site.example/#organization"
+        },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://site.example/#website",
+        "url": "https://site.example/",
+        "name": "Key Finder",
+        "publisher": {
+          "@id": "https://site.example/#organization"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://site.example/#organization",
+        "name": "Key Finder",
+        "url": "https://site.example/"
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "available": [
+    "/images/entities/plan-cloud-analyses.svg",
+    "/images/entities/plan-local-analyses.svg",
+    "/images/entities/plan-batch-size.svg",
+    "/images/entities/plan-max-file-size.svg",
+    "/images/entities/plan-engine.svg",
+    "/images/entities/plan-queue.svg",
+    "/images/entities/plan-extra-tags.svg",
+    "/images/entities/plan-settings.svg",
+    "/images/entities/plan-history.svg",
+    "/images/entities/plan-uploads.svg",
+    "/images/entities/plan-sign-in.svg"
+  ],
+  "missing": []
+}

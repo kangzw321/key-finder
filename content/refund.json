@@ -1,0 +1,115 @@
+{
+  "title": "Key Finder Refund & Cancellation Policy",
+  "description": "Learn how to cancel a Key Finder Pro or Studio subscription, how renewals and refunds work, and how to request a billing review.",
+  "h1": "Refund and cancellation policy",
+  "heroText": "This policy explains how to cancel a Key Finder Pro or Studio subscription, how renewals and refunds work, and how to ask us to review a charge. Free local analysis costs nothing and never requires payment details.",
+  "ctas": [
+    {
+      "label": "Manage your subscription",
+      "href": "/account/",
+      "primary": true
+    },
+    {
+      "label": "Contact support",
+      "href": "/contact/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "cancel-your-plan",
+      "title": "Cancel your plan",
+      "body": "You can cancel a monthly or annual subscription at any time from your account. Cancelling stops future renewals; it does not cut off the period you already paid for.",
+      "steps": [
+        {
+          "title": "Open your account",
+          "body": "Sign in with Google and go to [your account page](/account/) to see your current plan and next renewal date."
+        },
+        {
+          "title": "Cancel in billing settings",
+          "body": "Open the billing portal from your account and choose Cancel subscription. Confirm the cancellation to stop the next automatic charge."
+        },
+        {
+          "title": "Use remaining allowance",
+          "body": "You keep your remaining monthly cloud analyses until the paid period ends. After that, your account returns to free local analysis."
+        }
+      ]
+    },
+    {
+      "id": "refund-terms",
+      "title": "Refund terms",
+      "body": "Paid plans add a monthly allowance of cloud analyses to your account as soon as payment succeeds. Because that allowance is available immediately, we apply these rules:",
+      "items": [
+        {
+          "title": "Renewals and partial periods",
+          "body": "We do not issue prorated refunds for part of a billing period or for unused cloud analyses after a renewal charge. Cancel before your renewal date to avoid the next charge."
+        },
+        {
+          "title": "Monthly allowance resets",
+          "body": "Cloud analyses reset on each billing date. Unused cloud analyses do not roll over to the next month and have no cash value."
+        },
+        {
+          "title": "Billing errors",
+          "body": "If you were charged twice, billed the wrong amount, or paid for cloud analyses that failed to run on our server, we will verify the issue and refund the erroneous charge."
+        },
+        {
+          "title": "Statutory consumer rights",
+          "body": "If the laws of your country or region give you a mandatory cancellation or refund right, this policy does not limit those rights."
+        }
+      ]
+    },
+    {
+      "id": "request-a-review",
+      "title": "Request a billing review",
+      "body": "To ask about a charge or report a billing error, send a message through the [contact form](/contact/). We review every billing request and reply with the outcome.",
+      "items": [
+        {
+          "title": "What to include",
+          "body": "Give us the email address on your account, the charge date and amount, whether you are on Pro or Studio, and a short description of the problem."
+        },
+        {
+          "title": "For failed analyses",
+          "body": "If a paid cloud analysis went wrong, include the file name, roughly when you ran it and what happened so we can check what occurred."
+        },
+        {
+          "title": "Plan prices and terms",
+          "body": "Current prices are listed on the [pricing page](/pricing/), and the [terms of service](/terms/) govern all paid subscriptions."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/refund/#webpage",
+        "url": "https://site.example/refund/",
+        "name": "Key Finder Refund & Cancellation Policy",
+        "description": "Learn how to cancel a Key Finder Pro or Studio subscription, how renewals and refunds work, and how to request a billing review.",
+        "isPartOf": {
+          "@id": "https://site.example/#website"
+        },
+        "publisher": {
+          "@id": "https://site.example/#organization"
+        },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://site.example/#website",
+        "url": "https://site.example/",
+        "name": "Key Finder",
+        "publisher": {
+          "@id": "https://site.example/#organization"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://site.example/#organization",
+        "name": "Key Finder",
+        "url": "https://site.example/"
+      }
+    ]
+  }
+}

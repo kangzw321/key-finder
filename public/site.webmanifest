@@ -1,0 +1,16 @@
+{
+  "name": "Key Finder",
+  "short_name": "Key Finder",
+  "description": "Free private key finder for music: detect song key, relative key, Camelot code and BPM in your browser. No sign-up, no uploads, no ads.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0b3038",
+  "theme_color": "#0b3038",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

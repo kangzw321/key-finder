@@ -1,0 +1,58 @@
+{
+  "title": "Terms of Service | Key Finder",
+  "description": "The terms for using Key Finder, including acceptable use, subscriptions, estimates, intellectual property and our independent status.",
+  "h1": "Terms of Service",
+  "heroText": "By using Key Finder, you agree to these terms. They cover the free on-device tool, paid Pro and Studio subscriptions, and the limits of automated key detection.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "service-and-estimates",
+      "title": "The service and its estimates",
+      "body": "Key Finder estimates a track's musical key, relative-key alternative, Camelot code and tempo from the audio you provide. Results are automated estimates, not guaranteed facts, and you are responsible for checking them before a performance, release or client delivery."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use and rights",
+      "body": "You may use Key Finder for personal and commercial DJ, production and educational work, provided you follow these rules:",
+      "items": [
+        {
+          "title": "Your own rights",
+          "body": "Only upload audio you own or have permission to analyze. You keep all rights in your audio and grant us only the limited permission to process a cloud file to return your result."
+        },
+        {
+          "title": "No misuse",
+          "body": "Do not use the service for unlawful content, infringe copyright, probe or overload the service, bypass usage limits, or resell access to the cloud queue."
+        },
+        {
+          "title": "Fair use of cloud capacity",
+          "body": "Cloud allowances are for interactive library tagging and batch preparation, not for building a competing dataset or running automated bulk scraping."
+        }
+      ]
+    },
+    {
+      "id": "subscriptions",
+      "title": "Subscriptions and billing",
+      "body": "Paid plans renew automatically each month or year until you cancel, and you can cancel anytime from your [Account page](/account/) with access kept until the end of the paid period. Checkout is handled by Stripe, and hosted checkout states any applicable tax before payment. Refunds are governed by our [Refund Policy](/refund-policy/)."
+    },
+    {
+      "id": "independence-and-liability",
+      "title": "Independence and liability",
+      "body": "Key Finder is an independent site run by its owner and is not affiliated with, sponsored by or endorsed by Tunebat, Mixed In Key, Moises, LimeWire, Jukeblocks or Stripe. Product names belong to their respective owners. To the extent permitted by law, the service is provided as is, without warranties of uninterrupted or error-free operation, and our liability is limited to the amount you paid us in the twelve months before the claim. Nothing here limits rights that cannot be excluded under your local consumer law."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/terms/#webpage",
+        "url": "https://site.example/terms/",
+        "name": "Terms of Service | Key Finder",
+        "description": "The terms for using Key Finder, including acceptable use, subscriptions, estimates, intellectual property and our independent status.",
+        "isPartOf": {
+          "@id": "https://site.example/#website"
+        }
+      }
+    ]
+  }
+}

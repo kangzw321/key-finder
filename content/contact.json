@@ -1,0 +1,76 @@
+{
+  "title": "Contact Us | Key Finder",
+  "description": "Get help with a Key Finder result, a missing feature, a Pro or Studio subscription, billing or privacy request through our contact form.",
+  "h1": "Contact Key Finder",
+  "heroText": "Tell us what happened and what you expected. A short note with the right details helps us fix a wrong key reading, answer a billing question or handle a privacy request.",
+  "ctas": [
+    {
+      "label": "Back to Key Finder",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "How we can help",
+      "body": "Use the form on this page for anything about Key Finder. Messages go to the site owner, and the form keeps a copy so nothing gets lost.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Include the file format, rough track length, the key or BPM you received, and the result you expected. Only send audio samples you have the right to share."
+        },
+        {
+          "title": "A missing feature or idea",
+          "body": "Tell us the DJ software, file format or workflow you use and what would make tagging faster."
+        },
+        {
+          "title": "A paid plan or billing question",
+          "body": "Use the email on your account and include the charge date. Do not send card numbers or full payment details."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "Tell us which email address your account uses and whether you want your saved cloud history or account deleted."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help-with",
+      "title": "What we cannot help with",
+      "body": "We cannot recover deleted audio, supply copyrighted music, guarantee a particular key reading, or answer for Tunebat, Mixed In Key, Moises, LimeWire or Jukeblocks. Key Finder is an independent site and is not affiliated with those brands."
+    },
+    {
+      "id": "quick-answers",
+      "title": "Quick answers",
+      "body": "For plan quotas and checkout, see [Pricing](/pricing/). For cancellations and refunds, see our [Refund Policy](/refund-policy/). For how audio and account data are handled, see our [Privacy Policy](/privacy/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/contact/#webpage",
+        "url": "https://site.example/contact/",
+        "name": "Contact Us | Key Finder",
+        "description": "Get help with a Key Finder result, a missing feature, a Pro or Studio subscription, billing or privacy request through our contact form.",
+        "isPartOf": {
+          "@id": "https://site.example/#website"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://site.example/#organization",
+        "name": "Key Finder",
+        "url": "https://site.example/",
+        "contactPoint": [
+          {
+            "@type": "ContactPoint",
+            "contactType": "customer support",
+            "url": "https://site.example/contact/"
+          }
+        ]
+      }
+    ]
+  }
+}

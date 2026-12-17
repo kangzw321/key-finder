@@ -1,0 +1,77 @@
+{
+  "title": "Privacy Policy | Key Finder",
+  "description": "How Key Finder handles local audio files, cloud analyses, account email, payment records and cookies, and how to request deletion.",
+  "h1": "Privacy Policy",
+  "heroText": "Key Finder keeps free analysis on your device. This policy explains what happens to audio you choose to analyze in the cloud, your account email and your payment records.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "audio-files",
+      "title": "Audio you analyze",
+      "body": "What happens to a track depends on which analysis you run.",
+      "items": [
+        {
+          "title": "Free on-device scans",
+          "body": "Free analysis runs entirely in your browser. Your audio file is never uploaded to our servers, and we never receive or store a copy of it."
+        },
+        {
+          "title": "Paid cloud analyses",
+          "body": "When a signed-in Pro or Studio member runs a cloud analysis, the file is sent to our server and processed by our cloud infrastructure provider solely to return your result. Audio is kept only long enough to complete the request and is not stored afterward."
+        },
+        {
+          "title": "Saved cloud history",
+          "body": "If you save a result, the detected tags and track name stay in your account history until you delete them or ask us to close your account."
+        }
+      ]
+    },
+    {
+      "id": "account-and-billing",
+      "title": "Account and payment data",
+      "body": "We collect only what is needed to sign you in and run a paid subscription.",
+      "items": [
+        {
+          "title": "Account email",
+          "body": "Your email address is stored while your account is open so you can sign in, receive receipts and manage your plan. It is deleted on request, except where tax or accounting law requires us to keep billing records."
+        },
+        {
+          "title": "Payments and tax",
+          "body": "Checkout is hosted by Stripe. Card details go directly to Stripe and are never stored on Key Finder. Stripe shares your subscription status, tier, billing period and transaction records with us, and hosted checkout states any applicable tax before you pay."
+        },
+        {
+          "title": "Allowance records",
+          "body": "We keep a count of your cloud analyses against your monthly allowance so we know when to pause cloud processing and return you to on-device analysis."
+        }
+      ]
+    },
+    {
+      "id": "cookies-and-tracking",
+      "title": "Cookies and tracking",
+      "body": "Key Finder does not use advertising cookies, cross-site tracking pixels or third-party ad networks. We use only essential cookies and local browser storage to keep you signed in, remember your plan and save preferences. Because we set no non-essential cookies, no consent banner is required. You can clear this site's cookies and storage in your browser at any time, which signs you out."
+    },
+    {
+      "id": "your-rights",
+      "title": "Your choices and rights",
+      "body": "Depending on where you live, you can ask to access, correct, export or delete your personal data, or withdraw consent where processing relies on it. Send your request through our [Contact page](/contact/) from the email on your account. You can also manage your plan from your [Account page](/account/)."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/privacy/#webpage",
+        "url": "https://site.example/privacy/",
+        "name": "Privacy Policy | Key Finder",
+        "description": "How Key Finder handles local audio files, cloud analyses, account email, payment records and cookies, and how to request deletion.",
+        "isPartOf": {
+          "@id": "https://site.example/#website"
+        }
+      }
+    ]
+  }
+}

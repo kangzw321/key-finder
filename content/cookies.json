@@ -1,0 +1,107 @@
+{
+  "title": "Key Finder Cookie Policy",
+  "description": "Read how Key Finder uses session and payment cookies, how local audio processing stays on your device, and how to manage or block cookies.",
+  "h1": "Cookie policy",
+  "heroText": "Key Finder uses a small number of cookies and browser storage entries to keep your account secure and process payments. This policy explains what they do, what we do not track, and how to control them.",
+  "ctas": [
+    {
+      "label": "Open the free key finder",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "cookies-we-use",
+      "title": "Cookies we use",
+      "body": "We keep cookies to the minimum needed to run accounts and paid plans. None of them store the audio you analyze.",
+      "items": [
+        {
+          "title": "Account session cookie",
+          "body": "Set when you sign in with Google so the site recognizes your account, keeps you logged in, and protects your session against cross-site request forgery."
+        },
+        {
+          "title": "Checkout security cookies",
+          "body": "Set by Stripe when you open checkout for a Pro or Studio plan. Stripe uses them to process the payment and help prevent fraud."
+        },
+        {
+          "title": "Local interface storage",
+          "body": "Your browser may store small interface preferences on your device so the tool behaves consistently during your visit. This storage stays on your device."
+        }
+      ]
+    },
+    {
+      "id": "audio-and-tracking",
+      "title": "Audio and tracking",
+      "body": "Free analysis relies on local processing, which reads your file on your device to estimate song key, BPM and Camelot code. That audio is never sent to us or written into a cookie.",
+      "items": [
+        {
+          "title": "No advertising trackers",
+          "body": "We do not set cookies for targeted ads, cross-site remarketing or social media tracking pixels, and we never sell browsing data."
+        },
+        {
+          "title": "Cloud analysis uploads",
+          "body": "If you run a paid cloud analysis, your audio is sent to our server to be processed. The [privacy policy](/privacy/) explains how that data is handled."
+        }
+      ]
+    },
+    {
+      "id": "manage-your-cookies",
+      "title": "Manage your cookies",
+      "body": "You can view, delete or block cookies in your browser settings at any time. The exact steps depend on the browser you use.",
+      "steps": [
+        {
+          "title": "Open browser settings",
+          "body": "In Chrome, Edge, Firefox or Safari, open Settings or Preferences and go to the Privacy and Security section."
+        },
+        {
+          "title": "Review site data",
+          "body": "Search for this site's address to see stored cookies and local data, then delete individual entries or clear them all."
+        },
+        {
+          "title": "Choose what to block",
+          "body": "You can block third-party cookies or all cookies. Blocking strictly necessary cookies stops Google sign-in and Stripe checkout, though the [free song key and BPM finder](/) still works without an account."
+        }
+      ]
+    },
+    {
+      "id": "questions",
+      "title": "Questions about cookies",
+      "body": "If you want to know why a specific cookie or storage entry is present, send its name and your browser version through the [contact form](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/cookies/#webpage",
+        "url": "https://site.example/cookies/",
+        "name": "Key Finder Cookie Policy",
+        "description": "Read how Key Finder uses session and payment cookies, how local audio processing stays on your device, and how to manage or block cookies.",
+        "isPartOf": {
+          "@id": "https://site.example/#website"
+        },
+        "publisher": {
+          "@id": "https://site.example/#organization"
+        },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://site.example/#website",
+        "url": "https://site.example/",
+        "name": "Key Finder",
+        "publisher": {
+          "@id": "https://site.example/#organization"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://site.example/#organization",
+        "name": "Key Finder",
+        "url": "https://site.example/"
+      }
+    ]
+  }
+}

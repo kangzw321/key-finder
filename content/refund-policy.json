@@ -1,0 +1,67 @@
+{
+  "title": "Refund & Cancellation Policy | Key Finder",
+  "description": "How to cancel a Key Finder Pro or Studio subscription, how cloud allowances end, and when refunds for billing errors or service faults apply.",
+  "h1": "Refund Policy & Cancellations",
+  "heroText": "You can cancel a Key Finder subscription at any time. This page explains what happens to your paid time and cloud analyses, and how to request a refund.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cancelling",
+      "title": "Cancelling a subscription",
+      "body": "Open your [Account page](/account/) and choose cancel. You do not need to give a reason or contact support to stop a renewal.",
+      "items": [
+        {
+          "title": "Access until period end",
+          "body": "Cancelling stops the next renewal. Your paid features and remaining cloud analyses stay active until the end of the month or year you already paid for."
+        },
+        {
+          "title": "After the paid period ends",
+          "body": "Your account returns to the Free plan. You keep up to 1,000 local analyses a month on your own device, while cloud analyses stop until you subscribe again."
+        },
+        {
+          "title": "Yearly plans",
+          "body": "Yearly subscriptions renew once every twelve months. Cancelling keeps Pro or Studio active for the rest of that yearly term, with monthly cloud resets continuing until it ends."
+        }
+      ]
+    },
+    {
+      "id": "refunds",
+      "title": "When we issue refunds",
+      "body": "Subscriptions pay for ongoing access to cloud processing, so we do not refund a period simply because you stopped using it after the allowance was available. We do refund the cases below, plus any cancellation or withdrawal right your local consumer law gives you.",
+      "items": [
+        {
+          "title": "Billing errors and duplicate charges",
+          "body": "If you were charged twice for the same period or billed after a confirmed cancellation, we refund the extra charge in full."
+        },
+        {
+          "title": "Service faults on our side",
+          "body": "If a prolonged outage or a fault on our server kept you from using paid cloud analyses you were entitled to, tell us and we will refund the affected period or extend your access, at your choice."
+        },
+        {
+          "title": "Statutory rights",
+          "body": "Where consumer law in your country gives you a cooling-off period or a right to a refund for digital services not as described, we honour it in full."
+        }
+      ]
+    },
+    {
+      "id": "how-to-request",
+      "title": "How to request a refund",
+      "body": "Send your request through our [Contact page](/contact/) using the email on your account, with the charge date and a short description of what went wrong. Please do not include card numbers. We check requests against our billing records and Stripe's payment status, and approved refunds go back to your original payment method. Your bank or card issuer controls when the credit appears. For plan details, see [Pricing](/pricing/), and for data handling see our [Privacy Policy](/privacy/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/refund-policy/#webpage",
+        "url": "https://site.example/refund-policy/",
+        "name": "Refund & Cancellation Policy | Key Finder",
+        "description": "How to cancel a Key Finder Pro or Studio subscription, how cloud allowances end, and when refunds for billing errors or service faults apply.",
+        "isPartOf": {
+          "@id": "https://site.example/#website"
+        }
+      }
+    ]
+  }
+}
