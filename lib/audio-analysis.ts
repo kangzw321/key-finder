@@ -135,45 +135,58 @@ function makeFft(size: number) {
 }
 
 function tempoFromEnvelope(envelope: number[], framesPerSecond: number): { bpm: number; confidence: number } {
-  const mean = envelope.reduce((a, b) => a + b, 0) / Math.max(1, envelope.length);
-  const centred = envelope.map((value) => Math.max(0, value - mean));
-  const scores = new Float64Array(281);
-  let bestBpm = 120;
-  let best = 0;
-  let second = 0;
-  for (let bpm = 60; bpm <= 200; bpm += 0.5) {
-    const lag = (60 * framesPerSecond) / bpm;
-    let score = 0;
-    let weight = 0;
-    for (let multiple = 1; multiple <= 4; multiple += 1) {
-      const shift = lag * multiple;
-      const w = 1 / multiple;
-      for (let i = 0; i + shift < centred.length; i += 1) {
-        const low = Math.floor(i + shift);
-        const fraction = i + shift - low;
-        const interpolated = centred[low] * (1 - fraction) + (centred[low + 1] ?? 0) * fraction;
-        score += centred[i] * interpolated * w;
-        weight += w;
-      }
+  if (envelope.length < framesPerSecond * 2) return { bpm: 120, confidence: 0 };
+  const mean = envelope.reduce((sum, value) => sum + value, 0) / envelope.length;
+  const centred = envelope.map((value) => value - mean);
+  const energy = centred.reduce((sum, value) => sum + value * value, 0);
+  if (energy < 1e-12) return { bpm: 120, confidence: 0 };
+
+  // Normalised, interpolated autocorrelation avoids favouring long lags merely
+  // because fewer frame pairs contribute to them. Integer BPM candidates keep
+  // exact tempi (such as 120) from drifting to a neighbouring fractional bin.
+  const autocorrelation = (lag: number): number => {
+    if (lag < 1 || lag >= centred.length - 2) return 0;
+    let dot = 0;
+    let leftEnergy = 0;
+    let rightEnergy = 0;
+    for (let i = 0; i + lag < centred.length; i += 1) {
+      const position = i + lag;
+      const low = Math.floor(position);
+      const fraction = position - low;
+      const right = centred[low] * (1 - fraction) + (centred[low + 1] ?? 0) * fraction;
+      dot += centred[i] * right;
+      leftEnergy += centred[i] * centred[i];
+      rightEnergy += right * right;
     }
-    const normalized = weight ? score / weight : 0;
-    scores[Math.round((bpm - 60) * 2)] = normalized;
-    if (normalized > best) {
-      second = best;
-      best = normalized;
-      bestBpm = bpm;
-    } else if (normalized > second) second = normalized;
+    const denominator = Math.sqrt(leftEnergy * rightEnergy);
+    return denominator ? Math.max(0, dot / denominator) : 0;
+  };
+
+  const scores: Array<{ bpm: number; score: number }> = [];
+  for (let bpm = 60; bpm <= 200; bpm += 1) {
+    const lag = (60 * framesPerSecond) / bpm;
+    const pulse = autocorrelation(lag);
+    const score = (
+      pulse
+      + autocorrelation(lag * 2) * 0.55
+      + autocorrelation(lag * 3) * 0.3
+      + autocorrelation(lag / 2) * 0.18
+    ) * (1 - 0.06 * Math.abs(Math.log2(bpm / 120)));
+    scores.push({ bpm, score });
   }
-  const index = Math.round((bestBpm - 60) * 2);
-  const left = scores[Math.max(0, index - 1)];
-  const right = scores[Math.min(scores.length - 1, index + 1)];
-  const denominator = left - 2 * best + right;
-  if (Math.abs(denominator) > 1e-9) bestBpm += (0.25 * (left - right)) / denominator;
-  bestBpm = Math.round(bestBpm * 10) / 10;
-  if (bestBpm < 70) bestBpm *= 2;
-  if (bestBpm > 180) bestBpm /= 2;
-  const confidence = best > 0 ? Math.max(0, Math.min(100, Math.round(((best - second) / best) * 260))) : 0;
-  return { bpm: Math.round(bestBpm * 10) / 10, confidence };
+  scores.sort((a, b) => b.score - a.score || a.bpm - b.bpm);
+  let best = scores[0];
+  // A bar-length peak often narrowly outranks the beat in short clips. Prefer
+  // the musically useful faster octave when the two are nearly equivalent.
+  if (best.bpm < 90) {
+    const double = scores.find((entry) => entry.bpm === best.bpm * 2);
+    if (double && double.score >= best.score * 0.9) best = double;
+  }
+  const second = scores.find((entry) => entry.bpm !== best.bpm) ?? best;
+  const confidence = best.score > 0
+    ? Math.max(0, Math.min(95, Math.round(best.score * 42 + ((best.score - second.score) / best.score) * 180)))
+    : 0;
+  return { bpm: best.bpm, confidence };
 }
 
 const yieldToBrowser = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
@@ -209,15 +222,37 @@ export async function analyzePcm(
   const rms = Math.sqrt(sumSquares / Math.max(1, energyCount));
   if (peak < 0.0001 || rms < 0.00005) throw new Error("insufficient");
 
+  // A fine-grained energy envelope is much less ambiguous than the chroma
+  // frame rate for tempo. Half-wave rectification keeps note and drum onsets.
+  const envelope: number[] = [];
+  const tempoHop = Math.max(1, Math.round(targetRate / 100));
+  const tempoWindow = Math.max(2, Math.round(targetRate * 0.025));
+  let previousEnergy = 0;
+  for (let offset = 0; offset + tempoWindow <= samples.length; offset += tempoHop) {
+    let energy = 0;
+    for (let i = 0; i < tempoWindow; i += 1) energy += samples[offset + i] ** 2;
+    energy = Math.sqrt(energy / tempoWindow);
+    envelope.push(Math.max(0, energy - previousEnergy));
+    previousEnergy = energy;
+  }
+
   const size = 4096;
-  const hop = 2048;
+  const hop = Math.max(256, 2 ** Math.round(Math.log2(targetRate * 0.1)));
   const window = new Float64Array(size);
   for (let i = 0; i < size; i += 1) window[i] = 0.5 - 0.5 * Math.cos((2 * Math.PI * i) / (size - 1));
   const fft = makeFft(size);
   const chroma = new Float64Array(12);
-  const envelope: number[] = [];
-  let previousSpectrum = new Float64Array(size / 2);
   let frameCount = 0;
+  const firstMidi = 36;
+  const lastMidi = 96;
+  const harmonicWeights = [1, 0.48, 0.3, 0.2, 0.14, 0.1];
+  const harmonicOffsets = [12, 19, 24, 28, 31];
+  const sampleMagnitude = (spectrum: Float64Array, frequency: number) => {
+    const centre = Math.round((frequency * size) / targetRate);
+    if (centre < 1 || centre >= spectrum.length - 1) return 0;
+    return Math.max(spectrum[centre - 1], spectrum[centre], spectrum[centre + 1]);
+  };
+
   onProgress({ stage: "spectrum", progress: 0.08, message: "Measuring pitch classes and rhythmic energy" });
   for (let offset = 0; offset + size <= samples.length; offset += hop) {
     if (shouldCancel()) throw new Error("cancelled");
@@ -232,31 +267,51 @@ export async function analyzePcm(
     frameRms = Math.sqrt(frameRms / size);
     fft(real, imaginary);
     const spectrum = new Float64Array(size / 2);
-    let flux = 0;
-    if (frameRms > Math.max(0.0001, rms * 0.18)) {
-      for (let bin = 1; bin < size / 2; bin += 1) {
-        const magnitude = Math.hypot(real[bin], imaginary[bin]);
-        spectrum[bin] = magnitude;
-        flux += Math.max(0, magnitude - previousSpectrum[bin]);
-        const frequency = (bin * targetRate) / size;
-        if (frequency < 55 || frequency > 1760 || magnitude < 0.0001) continue;
-        const midi = Math.round(69 + 12 * Math.log2(frequency / 440));
-        if (midi < 33 || midi > 96) continue;
-        const fundamentalStrength = magnitude / (1 + Math.abs(frequency - 440 * 2 ** ((midi - 69) / 12)) * 0.0002);
-        chroma[((midi % 12) + 12) % 12] += fundamentalStrength;
-        // Upper harmonics carry pitch evidence but should not overpower the fundamental.
-        if (frequency < 900) chroma[((midi + 7) % 12 + 12) % 12] += fundamentalStrength * 0.04;
+    for (let bin = 1; bin < spectrum.length; bin += 1) spectrum[bin] = Math.hypot(real[bin], imaginary[bin]);
+
+    if (frameRms > Math.max(0.0001, rms * 0.12)) {
+      const salience = new Float64Array(lastMidi - firstMidi + 1);
+      for (let midi = firstMidi; midi <= lastMidi; midi += 1) {
+        const fundamental = 440 * 2 ** ((midi - 69) / 12);
+        let weighted = 0;
+        let weightTotal = 0;
+        for (let harmonic = 1; harmonic <= harmonicWeights.length; harmonic += 1) {
+          const frequency = fundamental * harmonic;
+          if (frequency >= targetRate * 0.46) break;
+          const weight = harmonicWeights[harmonic - 1];
+          weighted += sampleMagnitude(spectrum, frequency) * weight;
+          weightTotal += weight;
+        }
+        if (weightTotal > 0) salience[midi - firstMidi] = weighted / weightTotal;
+      }
+
+      // Discount peaks already explained by a stronger lower note's harmonic
+      // series instead of turning those peaks into independent fifths/thirds.
+      const adjusted = new Float64Array(salience.length);
+      for (let index = 0; index < salience.length; index += 1) {
+        let harmonicEvidence = 0;
+        for (let h = 0; h < harmonicOffsets.length; h += 1) {
+          const lower = index - harmonicOffsets[h];
+          if (lower >= 0) harmonicEvidence += salience[lower] * harmonicWeights[h + 1] * 0.65;
+        }
+        adjusted[index] = Math.max(0, salience[index] - harmonicEvidence);
+      }
+      let framePeak = 0;
+      for (const value of adjusted) framePeak = Math.max(framePeak, value);
+      if (framePeak > 0) {
+        const frameWeight = Math.min(1, Math.max(0.12, frameRms / (rms + 1e-9)));
+        for (let index = 0; index < adjusted.length; index += 1) {
+          chroma[(firstMidi + index) % 12] += (adjusted[index] / framePeak) ** 1.5 * frameWeight;
+        }
       }
     }
-    envelope.push(flux / (size / 2));
-    previousSpectrum = spectrum;
     frameCount += 1;
     if (frameCount % 24 === 0) {
       onProgress({ stage: "spectrum", progress: 0.08 + 0.64 * Math.min(1, offset / Math.max(1, samples.length - size)), message: "Reading harmony across the whole track" });
       await yieldToBrowser();
     }
   }
-  if (frameCount < 3) throw new Error("insufficient");
+  if (frameCount < 3 || envelope.length < 12) throw new Error("insufficient");
   let chromaTotal = chroma.reduce((a, b) => a + b, 0);
   if (!chromaTotal) throw new Error("insufficient");
   const normalizedChroma = Array.from(chroma, (value) => value / chromaTotal);
@@ -265,7 +320,9 @@ export async function analyzePcm(
     for (const mode of ["major", "minor"] as const) {
       const scale = mode === "major" ? MAJOR : MINOR;
       const profile = mode === "major" ? MAJOR_PROFILE : MINOR_PROFILE;
-      const rotated = scale.map((_, index) => normalizedChroma[(root + scale[index]) % 12]);
+      // Compare all twelve pitch classes, not only scale tones: the non-scale
+      // entries carry the evidence that separates relative major and minor.
+      const rotated = Array.from({ length: 12 }, (_, index) => normalizedChroma[(root + index) % 12]);
       const score = correlation(rotated, profile);
       const key = keyLabel(root, mode);
       candidates.push({ root, mode, key, camelot: CAMELOT[key], score, share: 0 });
@@ -279,7 +336,7 @@ export async function analyzePcm(
   const keyConfidence = Math.max(1, Math.min(99, Math.round(48 + (winner.score - candidates[1].score) * 260 + winner.score * 35)));
   onProgress({ stage: "tempo", progress: 0.82, message: "Aligning beats and nearby keys" });
   await yieldToBrowser();
-  const tempo = tempoFromEnvelope(envelope, targetRate / hop);
+  const tempo = tempoFromEnvelope(envelope, targetRate / tempoHop);
   const camelot = winner.camelot;
   onProgress({ stage: "complete", progress: 1, message: "Analysis complete" });
   return {
