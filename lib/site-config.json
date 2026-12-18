@@ -249,9 +249,24 @@
       "navLabel": "About",
       "lastModified": "2026-12-18",
       "canonical": "/about/"
+    },
+    {
+      "path": "/camelot-wheel/",
+      "contentKey": "camelot-wheel",
+      "role": "guide",
+      "title": "Camelot Wheel Explained: Harmonic Mixing Guide",
+      "description": "Learn how to read the Camelot wheel, pick compatible keys and plan harmonic DJ mixes, then check your own tracks locally with Key Finder.",
+      "index": true,
+      "navLabel": "Camelot Wheel",
+      "lastModified": "2026-12-18",
+      "canonical": "/camelot-wheel/"
     }
   ],
   "nav": [
+    {
+      "label": "Camelot Wheel",
+      "href": "/camelot-wheel/"
+    },
     {
       "label": "Pricing",
       "href": "/pricing/"
@@ -1128,6 +1143,10 @@
         {
           "label": "Key Finder",
           "href": "/"
+        },
+        {
+          "label": "Camelot Wheel",
+          "href": "/camelot-wheel/"
         },
         {
           "label": "Pricing",

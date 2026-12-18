@@ -1,0 +1,158 @@
+{
+  "title": "Camelot Wheel Explained: Harmonic Mixing Guide",
+  "description": "Learn how to read the Camelot wheel, pick compatible keys and plan harmonic DJ mixes, then check your own tracks locally with Key Finder.",
+  "h1": "Camelot Wheel Explained for DJs",
+  "heroText": "The Camelot wheel turns musical keys into simple DJ-friendly codes, making it easier to find compatible tracks and plan harmonic transitions. Learn the code, practise a reliable mixing path, then check your own tracks with Key Finder.",
+  "ctas": [
+    {
+      "label": "Detect your tracks",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Practise the mixing path",
+      "href": "/camelot-wheel/#rehearse-the-path"
+    }
+  ],
+  "sections": [
+    {
+      "id": "read-the-code",
+      "title": "Start by reading the Camelot code",
+      "body": "A Camelot code has two parts: a number from 1–12 and a letter. The number shows the key’s position on the wheel, while the letter identifies its mode. **A means minor** and **B means major**. Reading those parts separately is faster than trying to memorize the whole wheel at once.\n\nUse one pair as your reference: **8A = A minor** and **8B = C major**. From there, the pattern becomes much easier to follow. A code such as 8A tells you both where to look and which mode to expect; it does not describe tempo, mood or the arrangement of the track.",
+      "items": [
+        {
+          "title": "The number: position",
+          "body": "Codes with nearby numbers sit near each other on the wheel. That proximity gives you a starting point for finding a compatible next track, but you still need to consider which move you are making."
+        },
+        {
+          "title": "The letter: minor or major",
+          "body": "A and B are part of the mixing code, so keep the whole code together. Writing only “8” would leave out whether you mean the minor or major key."
+        }
+      ]
+    },
+    {
+      "id": "outer-inner-rings",
+      "title": "See the minor and major rings",
+      "body": "The wheel has an **outer minor ring**, labelled A, and an **inner major ring**, labelled B. A minor key and its relative major share the same number while sitting on different rings. You already have that relationship in the reference pair: 8A and 8B belong to the same slot on the wheel.\n\nThe same pattern holds elsewhere: **1A and 1B** are also a relative minor–major pair at one number. This shared-number structure is useful during a mix because it lets you switch the character of the harmony without immediately changing position. When you see a code, look at its ring and its partner in the other ring before choosing a different slot."
+    },
+    {
+      "id": "compatibility-moves",
+      "title": "Understand the main compatibility moves",
+      "body": "Most wheel-based transitions come from a small set of moves. Keep the current code in mind, then change either the letter, the number or both. The clear single-change moves are usually the easiest place to begin.",
+      "items": [
+        {
+          "title": "Stay in the same slot",
+          "body": "Change the letter while keeping the number. For example, 8A becomes 8B. This is the relative-key switch, and it changes the major–minor character without moving to another numbered slot."
+        },
+        {
+          "title": "Move one slot clockwise",
+          "body": "Add one to the number while keeping the same letter. A clockwise move follows the cycle of perfect fifths, such as 8B becoming 9B. At the end of the wheel, continue from 12 to 1."
+        },
+        {
+          "title": "Move one slot counterclockwise",
+          "body": "Subtract one from the number while keeping the same letter. This follows the cycle of perfect fourths, such as 9B returning to 8B. From 1, the wheel wraps around to 12."
+        },
+        {
+          "title": "Keep octave changes separate",
+          "body": "An octave label describes register, not the key’s position on the wheel. Playing C4 and then C5 does not change the key or its Camelot code. Octave movement can alter a blend, but it cannot turn an incompatible key pairing into a compatible one."
+        }
+      ]
+    },
+    {
+      "id": "rehearse-the-path",
+      "title": "Rehearse this four-code DJ path",
+      "body": "A fixed path lets you practise naming the rule before worrying about several possibilities at once. Use this sequence: **8A A minor → 8B C major → 9B G major → 9A E minor**.",
+      "items": [
+        {
+          "title": "8A to 8B: same-slot relative switch",
+          "body": "Keep the number and change from A to B. The transition moves from A minor into its relative major, C major, without changing slots."
+        },
+        {
+          "title": "8B to 9B: one slot clockwise",
+          "body": "Keep B and add one to the number. This is a perfect-fifth move from C major to G major. Say “clockwise, plus one” as you set up the next track."
+        },
+        {
+          "title": "9B to 9A: same-slot relative switch",
+          "body": "Keep the number and return to the minor ring. G major becomes its relative minor, E minor. Notice that the path can change rings more than once without skipping slots."
+        },
+        {
+          "title": "Practise it actively",
+          "body": "Put four tracks in this order and write the current code, next code and transition rule in your notes. Rehearse each handover at a phrase boundary, then name the next move before you make it. Repeat with the volume up enough to hear the overlap rather than judging only from the code list. Once the sequence feels automatic, replace one track with another from the same slot or neighbouring slot to build the same decision in a new setting."
+        }
+      ]
+    },
+    {
+      "id": "energy-moves",
+      "title": "Use the wheel to shape energy",
+      "body": "Harmonic compatibility can also support the energy arc of a set. A common energy-lift move is **+1 on the same letter**: keep A or B and advance one number. For example, 8A becomes 9A, or 8B becomes 9B. It keeps the transition close to the current key while giving the set a fresh harmonic position.\n\nA **+2 move** on the same letter covers more ground and creates a larger jump. Use it when that stronger change suits the set, but give it extra rehearsal. By contrast, a **same-slot switch** is useful when you want to change major or minor character without advancing around the wheel, while a **−1 move** goes counterclockwise and can help the progression settle back toward an earlier position.\n\nThese are musical tendencies, not energy controls. A code change alone will not guarantee a bigger drop, a calmer section or a smoother blend. Tempo, groove, percussion, arrangement and the tracks’ tonal weight all affect what the listener hears. Preview the overlap and decide whether the result serves the moment in your set."
+    },
+    {
+      "id": "avoid-clashes",
+      "title": "Avoid the moves that most often clash",
+      "body": "Problems usually start when you combine too many changes or trust the code without checking the music.",
+      "items": [
+        {
+          "title": "Skipping numbered slots",
+          "body": "Jumping several positions at once moves you away from the close neighbours on the wheel. It can work as a deliberate change, but it is a riskier default than using the same slot or an adjacent number."
+        },
+        {
+          "title": "Changing A/B at a different number",
+          "body": "Switching rings while also moving to another number combines the relative-key change with a positional move. Treat that combination as less predictable than doing only one of those things."
+        },
+        {
+          "title": "Moving to distant positions",
+          "body": "Codes far apart on the wheel are not the natural neighbours to reach for during a smooth blend. If you need a distant key, plan a deliberate passage rather than assuming the wheel will make a direct jump invisible."
+        },
+        {
+          "title": "Trusting a match without listening",
+          "body": "Even a compatible code pair is not a guarantee. Bass notes, melodic intervals, vocals, sound design and the section you choose can still expose a clash. Likewise, an ambiguous key detection can send you to the wrong neighbours. Check low-confidence or unclear results, listen to the relevant passage and verify the tonal centre before planning around the code."
+        }
+      ]
+    },
+    {
+      "id": "analyse-your-tracks",
+      "title": "Find compatible neighbours in your own library",
+      "body": "Open [Key Finder](/) and analyse your tracks directly in the browser. Your files stay on your device, with no registration or upload. For each track, check the **primary key, relative key, Camelot code, BPM and confidence** rather than looking only at the code.\n\nFrom the result, derive the likely neighbours: the relative key in the same slot, then the neighbouring numbers on the same letter. Mark those candidates for your chosen move, select the transition you want to test and listen to the actual overlap.\n\nFor example, if Key Finder shows **A minor / 8A**, the same-slot relative candidate is **C major / 8B**. Staying on the minor ring, the neighbouring candidates are **G minor / 9A** for the clockwise move and **D minor / 7A** for the counterclockwise move. The wheel supplies that shortlist; your ears decide which candidate fits the tempo, arrangement and energy of the mix.",
+      "items": [
+        {
+          "title": "1. Detect",
+          "body": "Choose a local track and let the browser analysis return its key information."
+        },
+        {
+          "title": "2. Verify",
+          "body": "Check the primary and relative keys together with the Camelot code, BPM and confidence. Listen more closely when a detection is uncertain."
+        },
+        {
+          "title": "3. Derive",
+          "body": "Note the same-slot neighbour and the adjacent numbers, then filter the candidates by the direction and energy change you want."
+        },
+        {
+          "title": "4. Test",
+          "body": "Rehearse the transition at the point where you intend to mix. Adjust the blend or choose another candidate if the harmonic result does not hold up."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "How should I label A and B keys in my DJ library?",
+      "answer": "Keep the full musical key in your usual key field and add the complete Camelot code in a separate custom tag or comment. Avoid relying on colour alone: the visible code makes it easier to check your reasoning when you review a playlist later."
+    },
+    {
+      "question": "What should I practise when mixing clockwise and counterclockwise?",
+      "answer": "Start from the same track and prepare two candidates, one in each direction. Practise both handovers and write down how each changes the feel of the set. Keeping track of your current code matters more than favouring one direction."
+    },
+    {
+      "question": "What should I do if a track seems ambiguous between major and minor?",
+      "answer": "Listen to the bassline, melody and tonic resolution across a full section, then compare that impression with the detection. If the key still feels unclear, flag it for review instead of forcing it into a tightly planned transition."
+    },
+    {
+      "question": "Is a smooth blend always the best choice for energy?",
+      "answer": "No. A very safe overlap can feel flat if the arrangement has already drained the energy. Use the compatibility move as one part of the decision, and let the percussion, vocals, song structure and intended moment in the set guide the final choice."
+    },
+    {
+      "question": "How can I build a reusable practice playlist from my own tracks?",
+      "answer": "Group a small selection by compatible codes, then add a few tested tracks that support the same set of transitions. Keep notes on which overlap you rehearsed and why it worked. Reuse that practice sequence until you can explain each handover, not merely recall the playlist order."
+    }
+  ]
+}
