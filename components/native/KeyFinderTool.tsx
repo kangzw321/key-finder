@@ -100,43 +100,63 @@ function Player({ url, strings }: { url: string; strings: Strings }) {
 export default function KeyFinderTool({ strings }: { content?: PageContent; config?: SiteConfig; strings: Strings }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const resultRef = useRef<HTMLDivElement>(null);
-  const cancelRef = useRef(false);
+  const activeRunRef = useRef(0);
   const [file, setFile] = useState<File | null>(null);
   const [url, setUrl] = useState("");
   const [state, setState] = useState<ToolState>("empty");
   const [error, setError] = useState("");
+  const [errorCode, setErrorCode] = useState("");
   const [progress, setProgress] = useState<AnalysisProgress>({ stage: "preparing", progress: 0, message: strings.preparing });
   const [result, setResult] = useState<AnalysisResult | null>(null);
   const [copied, setCopied] = useState(false);
 
-  useEffect(() => () => { if (url) URL.revokeObjectURL(url); cancelRef.current = true; }, [url]);
+  useEffect(() => () => { if (url) URL.revokeObjectURL(url); }, [url]);
+  useEffect(() => () => { activeRunRef.current += 1; }, []);
 
   const choose = (next: File | null) => {
+    activeRunRef.current += 1;
     setError("");
+    setErrorCode("");
     setResult(null);
     setCopied(false);
-    if (!next) { setFile(null); setState("empty"); return; }
-    if (next.size > 100 * 1024 * 1024) { setFile(null); setState("error"); setError(strings.tooLarge); return; }
-    if (url) URL.revokeObjectURL(url);
+    if (!next) {
+      setFile(null);
+      setUrl("");
+      setState("empty");
+      return;
+    }
+    if (next.size > 100 * 1024 * 1024) {
+      setFile(null);
+      setUrl("");
+      setState("error");
+      setErrorCode("too_large");
+      setError(strings.tooLarge);
+      return;
+    }
     setFile(next);
     setUrl(URL.createObjectURL(next));
     setState("ready");
+    void run(next);
   };
 
-  const run = async () => {
-    if (!file) {
+  const run = async (targetFile: File | null = file) => {
+    if (!targetFile) {
       setError(strings.selectFile);
+      setErrorCode("");
       inputRef.current?.focus();
       setState("empty");
       return;
     }
-    cancelRef.current = false;
+    const runId = ++activeRunRef.current;
     setState("working");
     setError("");
+    setErrorCode("");
     setResult(null);
+    setCopied(false);
     setProgress({ stage: "preparing", progress: 0.02, message: strings.preparing });
     try {
-      const buffer = await file.arrayBuffer();
+      const buffer = await targetFile.arrayBuffer();
+      if (activeRunRef.current !== runId) return;
       const AudioContextClass = window.AudioContext ?? (window as typeof window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
       if (!AudioContextClass) throw new Error("decode");
       const context = new AudioContextClass();
@@ -151,18 +171,24 @@ export default function KeyFinderTool({ strings }: { content?: PageContent; conf
       const originalRate = decoded.sampleRate;
       const channels = decoded.numberOfChannels;
       await context.close();
+      if (activeRunRef.current !== runId) return;
       setProgress({ stage: "spectrum", progress: 0.06, message: strings.spectrum });
       const next = await analyzePcm({ samples, sampleRate: originalRate, channels }, (update) => {
-        if (cancelRef.current) return;
+        if (activeRunRef.current !== runId) return;
         setProgress({ ...update, message: update.stage === "tempo" ? strings.tempo : update.stage === "complete" ? "Analysis complete" : strings.spectrum });
-      }, () => cancelRef.current);
+      }, () => activeRunRef.current !== runId);
+      if (activeRunRef.current !== runId) return;
       setResult(next);
       setState("result");
-      requestAnimationFrame(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }));
+      requestAnimationFrame(() => {
+        if (activeRunRef.current === runId) resultRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
     } catch (cause) {
-      if (cancelRef.current) return;
+      if (activeRunRef.current !== runId) return;
       const code = cause instanceof Error ? cause.message : "analysis";
-      setError(code === "decode" ? strings.decodeError : code === "insufficient" ? strings.insufficient : code === "tooLong" ? strings.tooLong : strings.analysisError);
+      const knownCode = ["decode", "insufficient", "tooLong", "cancelled"].includes(code) ? code : "analysis";
+      setError(knownCode === "decode" ? strings.decodeError : knownCode === "insufficient" ? strings.insufficient : knownCode === "tooLong" ? strings.tooLong : strings.analysisError);
+      setErrorCode(knownCode === "tooLong" ? "too_long" : knownCode);
       setState("error");
     }
   };
@@ -187,11 +213,11 @@ export default function KeyFinderTool({ strings }: { content?: PageContent; conf
   const working = state === "working";
 
   return (
-    <div data-capability="local-audio-key-analysis" data-operation="tool-spec" data-state={state === "empty" ? "idle" : state} data-error={state === "error" ? "audio_analysis_failed" : undefined}>
+    <div data-capability="local-audio-key-analysis" data-operation="tool-spec" data-state={state === "empty" ? "idle" : state} data-error={state === "error" ? errorCode || "analysis" : undefined}>
     <ToolFrame
       label={strings.localAnalysis}
       state={state === "empty" || state === "ready" ? "idle" : state}
-      error={state === "error" ? error : ""}
+      error={errorCode}
       className={`kf-tool kf-state-${state}`}
     >
       <div className={`kf-workspace${result ? " has-result" : ""}`}>
@@ -223,6 +249,9 @@ export default function KeyFinderTool({ strings }: { content?: PageContent; conf
             </PrimaryAction>
             {file ? <span className="kf-primary-hint">{strings.local}</span> : null}
           </div>
+          {state === "error" && error ? (
+            <p className="kf-error" role="alert" data-tool-output="local-audio-key-analysis" data-state="error">{error}</p>
+          ) : null}
         </div>
         {result && file ? (
           <div className="kf-result" ref={resultRef} data-tool-output="local-audio-key-analysis" data-state="success" tabIndex={-1}>
@@ -230,7 +259,7 @@ export default function KeyFinderTool({ strings }: { content?: PageContent; conf
               <div className="kf-key-lockup"><span>Detected key</span><strong>{result.key}</strong><small>{result.keyConfidence}% key confidence</small></div>
               <div className="kf-readouts">
                 <div><span>Camelot</span><strong>{result.camelot}</strong><small>{result.openKey} Open Key</small></div>
-                <div><span>Tempo</span><strong>{result.bpm}</strong><small>BPM · {result.bpmConfidence}% confidence</small></div>
+                <div><span>Tempo</span><strong>{`${result.bpm} BPM`}</strong><small>{result.bpmConfidence}% confidence</small></div>
                 <div><span>Relative</span><strong>{result.relativeKey}</strong><small>shares the key signature</small></div>
               </div>
               <Player url={url} strings={strings} />

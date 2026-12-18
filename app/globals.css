@@ -14,7 +14,7 @@
   --on-accent: #ffffff;
   --accent: #087f78;
   --text: #102a33;
-  --text-muted: #435b63;
+  --text-muted: color-mix(in srgb, var(--text) 62%, var(--background));
   --radius: 20px;
   --radius-control: 10px;
   --shell: 1180px;

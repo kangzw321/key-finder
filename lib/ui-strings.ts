@@ -36,7 +36,7 @@ const en: UiStrings = {
   analysisError: "Analysis could not finish",
   tryAnotherFile: "Try another file",
   reset: "Analyze another song",
-  decodeError: "This audio could not be read. Try a valid MP3, WAV, FLAC, M4A, AAC or OGG file, or re-export it from your music app.",
+  decodeError: "We could not read an audio track in this file.",
   tooLargeError: "This file is over 20 MB. Trim or compress it, then try again.",
   tooLongError: "This file is over 8 minutes. Analyze a shorter section on Free, or choose a paid plan for longer tracks.",
   noAudioError: "This file has no readable audio samples. Export it again with an audio track included.",
