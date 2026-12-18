@@ -1,0 +1,58 @@
+{
+  "title": "About Key Finder",
+  "description": "Learn how Key Finder helps musicians, DJs and producers estimate song keys and BPM in the browser, use the results and verify them by ear.",
+  "h1": "About Key Finder",
+  "heroText": "Key Finder helps musicians, DJs, producers and learners identify a track’s musical key and tempo so they can make practical decisions about mixing, arranging, practicing and studying music.",
+  "ctas": [
+    {
+      "label": "Find a song’s key",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "From audio file to musical estimate",
+      "body": "Select or drop an audio file into the Key Finder tool. Your browser processes the audio locally, then presents an estimated musical key, its relative key, a Camelot code and BPM. You can review the results, check how the key relationships fit your plans and copy the details you need. Because the analysis happens on your device, you can work with a local track without sending it to a remote analyzer for this workflow."
+    },
+    {
+      "id": "estimates-not-catalog",
+      "title": "Estimates from the audio, not a catalog lookup",
+      "body": "Key Finder estimates what it hears rather than retrieving an answer from a commercial song catalog. That makes it useful with personal files, DJ edits, remixes and material whose key is not already documented. Treat the result as an informed starting point, not a guarantee about every musical interpretation."
+    },
+    {
+      "id": "practical-uses",
+      "title": "Practical ways to use the results",
+      "body": "A key, relative key, Camelot code and tempo give you shared reference points for decisions you still need to make creatively:",
+      "items": [
+        {
+          "title": "Harmonic DJ mixing",
+          "body": "Compare track keys, explore relative-key transitions and use tempo to plan a blend before committing it to a set."
+        },
+        {
+          "title": "Practice and music study",
+          "body": "Identify a likely starting key and tempo for practice, then check scale choices, voicings and rhythmic feel against the recording."
+        },
+        {
+          "title": "Remixing and sample compatibility",
+          "body": "See whether samples and source tracks appear to share compatible musical reference points before arranging or pitching them."
+        },
+        {
+          "title": "Transposition",
+          "body": "Use the estimated original key as a reference when moving a song into a range that suits your voice or instrument."
+        }
+      ]
+    },
+    {
+      "id": "confirm-by-ear",
+      "title": "Confirm important decisions by ear",
+      "body": "Automatic key and BPM detection can be uncertain, especially with sparse tracks, ambient passages, pitch shifts, tempo changes or music with ambiguous harmony and rhythm. A song can also invite more than one reasonable harmonic interpretation. Listen to the result in context before making a mix, release, performance or arrangement decision that depends on it."
+    },
+    {
+      "id": "policies-and-contact",
+      "title": "Your audio, the site and getting in touch",
+      "body": "The [Privacy Policy](/privacy/) explains how data is handled. For the site’s rules and related policies, read the [Terms](/terms/), [Cookie Policy](/cookies/) and [Refund Policy](/refund-policy/). If you have a question for the people behind Key Finder, you can reach them through the [Contact page](/contact/). Key Finder is for helping you start musical work with a useful reference—and with your ears making the final call."
+    }
+  ]
+}

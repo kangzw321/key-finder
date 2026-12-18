@@ -46,7 +46,7 @@
     {
       "id": "how-to-request",
       "title": "How to request a refund",
-      "body": "Send your request through our [Contact page](/contact/) using the email on your account, with the charge date and a short description of what went wrong. Please do not include card numbers. We check requests against our billing records and Stripe's payment status, and approved refunds go back to your original payment method. Your bank or card issuer controls when the credit appears. For plan details, see [Pricing](/pricing/), and for data handling see our [Privacy Policy](/privacy/)."
+      "body": "Send your request through our [Contact page](/contact/) using the email on your account, with the charge date and a short description of what went wrong. Please do not include card numbers. We check requests against our billing records and Stripe's payment status, and approved refunds go back to your original payment method. Your bank or card issuer controls when the credit appears. For plan details, see [Pricing](/pricing/), and for data handling see our [Privacy Policy](/privacy/). Read [About Key Finder](/about/) for the tool's local workflow, practical uses and limitations."
     }
   ],
   "schema": {
