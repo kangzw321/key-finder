@@ -8,6 +8,11 @@ function cleanText(value, max) {
   return typeof value === "string" ? value.trim().slice(0, max) : "";
 }
 
+function recordId(prefix) {
+  const bytes = crypto.getRandomValues(new Uint8Array(8));
+  return prefix + Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
 async function payload(request) {
   const type = request.headers.get("content-type") || "";
   if (type.includes("application/json")) return request.json();
@@ -33,9 +38,11 @@ async function contact(request, env) {
   const name = cleanText(data.name, 120);
   const topic = cleanText(data.topic, 40) || "support";
   if (!["support", "feedback", "billing", "privacy", "refund", "other"].includes(topic)) return json({ ok: false, error: "invalid_topic", field: "topic", message: "Choose a valid topic." }, 422);
-  const id = crypto.randomUUID();
-  await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, created_at, name, email, subject, message, path, locale, consent) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)")
-    .bind(id, new Date().toISOString(), name || null, email, topic, message, data.path || null, data.locale || "en", 1).run();
+  const id = recordId("msg_");
+  const path = cleanText(data.path, 500) || "/contact/";
+  const payload = JSON.stringify({ name, email, message });
+  await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)")
+    .bind(id, path, payload, new Date().toISOString()).run();
   return json({ ok: true, stored: true, id, message: "Message stored. We will reply to the email address you provided." }, 201);
 }
 
@@ -47,15 +54,16 @@ async function events(request, env) {
   const name = cleanText(data?.name, 80);
   const path = cleanText(data?.path, 500) || "/";
   if (!name || name === "trial_task" || name.length > 80) return json({ ok: false, error: "invalid_event" }, 422);
-  // Aggregate mode deliberately retains no sid, attempt id, checkout reference or request identifiers.
+  // Keep the visit id sent by the page, but no attempt id, checkout reference or request identifiers.
+  const sid = cleanText(data?.sid, 120);
   const source = data?.props && typeof data.props === "object" && !Array.isArray(data.props) ? data.props : {};
   const props = {};
   for (const [key, value] of Object.entries(source).slice(0, 40)) {
     if (["sid", "attempt_id", "checkout_reference", "email", "message"].includes(key)) continue;
     if (["string", "number", "boolean"].includes(typeof value) || value === null) props[cleanText(key, 80)] = typeof value === "string" ? value.slice(0, 1000) : value;
   }
-  await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, '')")
-      .bind(crypto.randomUUID(), name, path, JSON.stringify(props), new Date().toISOString()).run();
+  await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)")
+    .bind(recordId("evt_"), name, path, JSON.stringify(props), new Date().toISOString(), sid).run();
   return json({ ok: true }, 202);
 }
 
