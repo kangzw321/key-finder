@@ -61,7 +61,7 @@ main:focus { outline: none; }
 .kf-button:hover, .ss-primary:hover, .kf-primary:hover { background: var(--teal-dark); }
 .kf-button:active, .ss-primary:active, .kf-primary:active { background: #044e4a; transform: translateY(2px); }
 .kf-primary[aria-disabled="true"] { background: #85aaa8; color: #102a33; cursor: not-allowed; }
-.kf-secondary { border: 1px solid #66878e; background: white; color: var(--ink); padding: 10px 18px; }
+.kf-secondary { border: 1px solid #66878e; background: var(--surface); color: var(--ink); padding: 10px 18px; }
 .kf-secondary:hover { background: var(--surface-2); }
 .kf-text-button { border: 0; background: transparent; color: var(--teal-dark); text-decoration: underline; padding: 8px; }
 .kf-stage-row { display: flex; justify-content: space-between; gap: 16px; color: var(--muted); font-size: 14px; }
@@ -190,7 +190,7 @@ main:focus { outline: none; }
 .kf-contact-form { padding: clamp(22px,4vw,36px); background: var(--surface); border-radius: 16px; }
 .kf-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .kf-form-field { display: grid; gap: 7px; margin-bottom: 18px; font-weight: 650; }
-.kf-form-field input, .kf-form-field textarea { width: 100%; border: 1px solid #66878e; border-radius: 10px; background: white; color: var(--ink); padding: 12px 14px; font-weight: 400; }
+.kf-form-field input, .kf-form-field textarea { width: 100%; border: 1px solid #66878e; border-radius: 10px; background: var(--surface); color: var(--ink); padding: 12px 14px; font-weight: 400; }
 .kf-form-field textarea { min-height: 150px; resize: vertical; }
 .kf-form-field input:focus, .kf-form-field textarea:focus { border-color: var(--teal); }
 .kf-form-field input::placeholder, .kf-form-field textarea::placeholder { color: #526971; opacity: 1; }
@@ -241,3 +241,7 @@ main:focus { outline: none; }
   .kf-plan { padding: 24px; }
   .kf-contact-notes > section { padding: 22px 0; }
 }
+
+.kf-period { gap: 0.5rem; }
+.kf-period button[aria-pressed="true"] { background: var(--accent); color: #172c31; border-color: var(--accent); }
+.kf-play { gap: 0.45rem; }
