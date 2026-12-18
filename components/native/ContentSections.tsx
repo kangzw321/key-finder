@@ -1,7 +1,7 @@
 import { Fragment, type ReactNode } from "react";
 import { inline } from "@/components/Layout";
 
-export type ContentSection = { id: string; title: string; body: string; items?: { title: string; body: string }[]; steps?: { title: string; body: string }[]; table?: { caption?: string; columns: string[]; rows: { cells: string[] }[] } };
+export type ContentSection = { id: string; title: string; body: string; items?: { title: string; body: string }[]; steps?: ({ title: string; body: string } | string)[]; table?: { caption?: string; columns: string[]; rows: { cells: string[] }[] } };
 
 /** Preserve the copy's inline links and emphasis as real elements, not visible markdown. */
 function inlineCopy(value: string): ReactNode {
@@ -19,7 +19,7 @@ export function ContentSections({ sections, variant = "default" }: { sections: C
         <div className="kf-policy-heading"><h2>{section.title}</h2></div>
         <div className="kf-policy-copy"><p className="kf-policy-lead">{inlineCopy(section.body)}</p>
           {section.table ? <div className="ss-scroll"><table>{section.table.caption ? <caption>{section.table.caption}</caption> : null}<thead><tr>{section.table.columns.map((column) => <th key={column} scope="col">{column}</th>)}</tr></thead><tbody>{section.table.rows.map((row) => <tr key={row.cells[0]}>{row.cells.map((cell, index) => index === 0 ? <th key={cell} scope="row">{cell}</th> : <td key={`${row.cells[0]}-${index}`}>{cell}</td>)}</tr>)}</tbody></table></div> : null}
-          {section.steps ? <ol className="kf-policy-steps">{section.steps.map((step) => <li key={step.title}><h3>{step.title}</h3><p>{inlineCopy(step.body)}</p></li>)}</ol> : null}
+          {section.steps ? <ol className="kf-policy-steps">{section.steps.map((step) => <li key={typeof step === "string" ? step : step.title}>{typeof step === "string" ? <p>{inlineCopy(step)}</p> : <><h3>{step.title}</h3><p>{inlineCopy(step.body)}</p></>}</li>)}</ol> : null}
           {section.items ? <div className="kf-policy-items">{section.items.map((item) => <article key={item.title}><h3>{item.title}</h3><p>{inlineCopy(item.body)}</p></article>)}</div> : null}
         </div>
       </div>

@@ -60,7 +60,7 @@ main:focus { outline: none; }
 .kf-button, .ss-primary, .kf-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; padding: 12px 22px; background: var(--teal); color: white; text-decoration: none; transition: background-color .15s, transform .15s; }
 .kf-button:hover, .ss-primary:hover, .kf-primary:hover { background: var(--teal-dark); }
 .kf-button:active, .ss-primary:active, .kf-primary:active { background: #044e4a; transform: translateY(2px); }
-.kf-primary[aria-disabled="true"] { background: #85aaa8; color: #102a33; cursor: not-allowed; }
+.kf-primary[aria-disabled="true"] { background: #85aaa8; color: #102a33; opacity: 1; cursor: not-allowed; }
 .kf-secondary, .ss-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; border: 1px solid #66878e; border-radius: var(--radius-control); background: var(--teal-soft); color: var(--ink); padding: 10px 18px; text-decoration: none; }
 .kf-secondary:hover, .ss-secondary:hover { background: var(--surface-2); }
 .kf-text-button { border: 0; background: transparent; color: var(--teal-dark); text-decoration: underline; padding: 8px; }

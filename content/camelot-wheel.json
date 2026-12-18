@@ -82,6 +82,61 @@
       ]
     },
     {
+      "id": "complete-camelot-wheel-chart",
+      "title": "Complete Camelot Code and Key Name Chart",
+      "body": "Use this complete Camelot wheel chart when you want to translate a musical key into its Camelot code or look up the key behind a code. The A ring holds minor keys and the B ring holds major keys; each number pairs a relative minor and major key.\n\nThe 24 entries below cover the whole Camelot wheel. Read across a row to move between relative keys, or use the code to find compatible neighbours on the same ring.",
+      "table": {
+        "columns": ["Camelot code", "Minor key", "Major key"],
+        "rows": [
+          { "cells": ["1A", "Ab minor", "B major"] },
+          { "cells": ["1B", "Ab minor", "B major"] },
+          { "cells": ["2A", "Eb minor", "F# major"] },
+          { "cells": ["2B", "Eb minor", "F# major"] },
+          { "cells": ["3A", "Bb minor", "Db major"] },
+          { "cells": ["3B", "Bb minor", "Db major"] },
+          { "cells": ["4A", "F minor", "Ab major"] },
+          { "cells": ["4B", "F minor", "Ab major"] },
+          { "cells": ["5A", "C minor", "Eb major"] },
+          { "cells": ["5B", "C minor", "Eb major"] },
+          { "cells": ["6A", "G minor", "Bb major"] },
+          { "cells": ["6B", "G minor", "Bb major"] },
+          { "cells": ["7A", "D minor", "F major"] },
+          { "cells": ["7B", "D minor", "F major"] },
+          { "cells": ["8A", "A minor", "C major"] },
+          { "cells": ["8B", "A minor", "C major"] },
+          { "cells": ["9A", "E minor", "G major"] },
+          { "cells": ["9B", "E minor", "G major"] },
+          { "cells": ["10A", "B minor", "D major"] },
+          { "cells": ["10B", "B minor", "D major"] },
+          { "cells": ["11A", "F# minor", "A major"] },
+          { "cells": ["11B", "F# minor", "A major"] },
+          { "cells": ["12A", "C# minor", "E major"] },
+          { "cells": ["12B", "C# minor", "E major"] }
+        ]
+      }
+    },
+    {
+      "id": "verify-8a-8b",
+      "title": "Check the Chart with 8A and 8B",
+      "body": "Use the familiar pair 8A = A minor and 8B = C major as a quick orientation check. They share the number 8 because A minor and C major are relative keys: they use the same seven notes but have different tonal centres.\n\nFind A minor under the minor-key column in the 8A row, then read across to C major in the major-key column for 8B. If your copy of the chart shows the reverse, you are reading the rings or columns the wrong way around. Checking this known pair first helps you avoid swapping the A and B rings when you choose the next track."
+    },
+    {
+      "id": "compare-detection-next-track",
+      "title": "Compare Detection Results with Your Next Track",
+      "body": "Analyse the track you are playing with the [homepage Key Finder tool](/). It runs in your browser and reports the detected song key, relative key, Camelot code and BPM without an upload. Then return to this Camelot wheel chart and compare that result with the key and tempo of each candidate for your next track.\n\nHarmony and tempo both matter. A compatible key can still feel awkward if the BPM difference makes the transition rushed or sluggish, so compare both before you commit to a blend.",
+      "steps": [
+        "Open the [Key Finder on the homepage](/), choose your current song and let the in-browser analysis finish.",
+        "Note its detected key, relative key, Camelot code and BPM, then come back to this page.",
+        "If the result is 8A (A minor), shortlist 8B (C major) for a relative-major change, 9A (E minor) or 7A (D minor) for an adjacent move.",
+        "Compare each candidate's Camelot code and BPM with the detected values. Keep the harmonically compatible options whose tempos you can blend comfortably, then listen before mixing."
+      ]
+    },
+    {
+      "id": "listen-beyond-chart",
+      "title": "Listen Beyond the Chart",
+      "body": "Chart compatibility is a shortlist, not a guarantee that two tracks will sound good together. The Camelot wheel describes key relationships; it cannot hear the particular recordings, their phrasing or the way your transition unfolds.\n\nListen to the actual overlap and check the tonal centre, bass, melody, vocals, arrangement and energy. A passing note, bass line or vocal phrase can create a clash even when both codes look compatible. Take extra care when detection is ambiguous or low-confidence: compare the alternative key readings and trust what you hear in the mix before choosing the next track."
+    },
+    {
       "id": "energy-moves",
       "title": "Use the wheel to shape energy",
       "body": "Harmonic compatibility can also support the energy arc of a set. A common energy-lift move is **+1 on the same letter**: keep A or B and advance one number. For example, 8A becomes 9A, or 8B becomes 9B. It keeps the transition close to the current key while giving the set a fresh harmonic position.\n\nA **+2 move** on the same letter covers more ground and creates a larger jump. Use it when that stronger change suits the set, but give it extra rehearsal. By contrast, a **same-slot switch** is useful when you want to change major or minor character without advancing around the wheel, while a **−1 move** goes counterclockwise and can help the progression settle back toward an earlier position.\n\nThese are musical tendencies, not energy controls. A code change alone will not guarantee a bigger drop, a calmer section or a smoother blend. Tempo, groove, percussion, arrangement and the tracks’ tonal weight all affect what the listener hears. Preview the overlap and decide whether the result serves the moment in your set."
