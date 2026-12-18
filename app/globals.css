@@ -234,6 +234,8 @@ main:focus { outline: none; }
 .kf-pricing-faq h2 { font-size: 36px; }
 @media (max-width: 480px) {
   .ss-scroll > table th[scope="row"] { min-inline-size: 11rem; }
+  .kf-policy-pricing .ss-scroll > table { min-inline-size: 42rem; }
+  .kf-policy-pricing .ss-scroll > table td { min-inline-size: 9rem; white-space: normal; }
 }
 @media (max-width:760px) {
   .kf-policy-grid, .kf-contact-layout, .kf-local-proof { grid-template-columns: 1fr; }
