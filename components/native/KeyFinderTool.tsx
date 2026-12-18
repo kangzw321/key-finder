@@ -218,7 +218,7 @@ export default function KeyFinderTool({ strings }: { content?: PageContent; conf
             </div>
           ) : null}
           <div className="kf-primary-row">
-            <PrimaryAction type="button" className="kf-analyze-button" aria-disabled={!file || working} aria-busy={working} onClick={() => { if (!working) void run(); }}>
+            <PrimaryAction type="button" className="kf-analyze-button" data-jtbd-action="analyze" aria-disabled={!file || working} aria-busy={working} onClick={() => { if (!working) void run(); }}>
               {primaryLabel}
             </PrimaryAction>
             {file ? <span className="kf-primary-hint">{strings.local}</span> : null}

@@ -29,7 +29,7 @@ export default function ContactForm({ strings }: { strings: ContactStrings }) {
     } finally { setPending(false); }
   }
 
-  return <form className="kf-contact-form" data-shipsite-contact onSubmit={submit} noValidate>
+  return <form className="kf-contact-form" data-shipsite-contact onSubmit={submit}>
     <div className="kf-form-row">
       <label>{strings.contactName}<input name="name" type="text" autoComplete="name" maxLength={120} /></label>
       <label>{strings.contactEmail}<input name="email" type="email" autoComplete="email" required maxLength={254} /></label>

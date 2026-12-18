@@ -32,7 +32,7 @@
     {
       "id": "subscriptions",
       "title": "Subscriptions and billing",
-      "body": "Paid plans renew automatically each month or year until you cancel, and you can cancel anytime from your [Account page](/account/) with access kept until the end of the paid period. Checkout is handled by Stripe, and hosted checkout states any applicable tax before payment. Refunds are governed by our [Refund Policy](/refund-policy/)."
+      "body": "Paid plans renew automatically each month or year until you cancel. When subscriptions become available, you can cancel anytime using the cancellation link in your subscription confirmation, with access kept until the end of the paid period. Checkout is handled by Stripe, and hosted checkout states any applicable tax before payment. Refunds are governed by our [Refund Policy](/refund-policy/)."
     },
     {
       "id": "independence-and-liability",

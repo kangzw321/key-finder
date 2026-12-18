@@ -5,8 +5,8 @@
   "heroText": "This policy explains how to cancel a Key Finder Pro or Studio subscription, how renewals and refunds work, and how to ask us to review a charge. Free local analysis costs nothing and never requires payment details.",
   "ctas": [
     {
-      "label": "Manage your subscription",
-      "href": "/account/",
+      "label": "View plan details",
+      "href": "/pricing/",
       "primary": true
     },
     {
@@ -22,8 +22,8 @@
       "body": "You can cancel a monthly or annual subscription at any time from your account. Cancelling stops future renewals; it does not cut off the period you already paid for.",
       "steps": [
         {
-          "title": "Open your account",
-          "body": "Sign in with Google and go to [your account page](/account/) to see your current plan and next renewal date."
+          "title": "Open your subscription confirmation",
+          "body": "When paid plans become available, use the cancellation link in your subscription confirmation to see your current plan and next renewal date."
         },
         {
           "title": "Cancel in billing settings",
