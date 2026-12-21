@@ -224,7 +224,7 @@ export default function KeyFinderTool({ strings }: { content?: PageContent; conf
         <div className="kf-input-column">
           <Dropzone className="kf-dropzone" choose="Choose file" file={file ? <div className="kf-file"><strong>{file.name}</strong><span>{(file.size / 1024 / 1024).toFixed(1)} MB · ready to analyze</span></div> : <><span className="kf-upload-mark" aria-hidden="true">↑</span><strong>Drop a song here</strong><span>MP3, WAV, M4A, AAC, OGG or FLAC · up to 100 MB / 10 minutes</span></>}>
             <input ref={inputRef} id="kf-file" className="kf-file-input" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" disabled={working} data-primary-upload="true" data-tool-input="audio" aria-label="Choose an audio file" onChange={(event) => choose(event.target.files?.[0] ?? null)} />
-            <label className="kf-choose" htmlFor="kf-file">{file ? "Choose a different song" : "Choose an audio file"}</label>
+            <label className="kf-choose" htmlFor="kf-file" onClick={(event) => event.stopPropagation()}>{file ? "Choose a different song" : "Choose an audio file"}</label>
             <span className="kf-hint">{file ? file.name : "or choose an audio file from your device"}</span>
           </Dropzone>
           {working ? (

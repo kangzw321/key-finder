@@ -137,7 +137,16 @@ export type ToolSpec = {
   privacyNote: string;
 };
 
+export type AnalyticsTags = {
+  ga4?: string;
+  gtm?: string;
+  clarity?: string;
+  cloudflare?: string;
+  plausible?: { src: string; domain: string };
+};
+
 export type SiteConfig = {
+  analyticsTags?: AnalyticsTags;
   title: string;
   description: string;
   brandName: string;

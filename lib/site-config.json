@@ -1190,6 +1190,7 @@
   ],
   "footerNote": "Key Finder is an independent site run by its owner and is not affiliated with Mixed In Key, Tunebat or any other named service. Key, BPM and Camelot results are estimates, not guarantees of harmonic compatibility.",
   "contactEmail": "support@key-finder.co",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1198,8 +1199,8 @@
       "payment_platform"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
+    "ga4": "G-LR3RTQHWZK",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "key-finder.co"

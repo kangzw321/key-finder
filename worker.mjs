@@ -33,7 +33,7 @@ const cspManifestCache = new WeakMap();
 // directive is spelled out from it. Must stay a superset of what
 // shared/measurement-csp.ts reads on the live page.
 const MEASUREMENT_SCRIPT_HOSTS = [
-  "https://www.googletagmanager.com", "https://*.googletagmanager.com",
+  "https://www.googletagmanager.com", "https://*.googletagmanager.com", "https://*.google-analytics.com",
   "https://www.google-analytics.com", "https://*.google-analytics.com",
   "https://www.clarity.ms", "https://*.clarity.ms",
   "https://static.cloudflareinsights.com",
