@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { track } from "@/lib/shipsite-events";
 import type { SiteConfig } from "@/lib/site-config";
 import type { PageContent } from "@/lib/content";
 import type { uiStringsFor } from "@/lib/ui-strings";
@@ -205,6 +206,7 @@ export default function KeyFinderTool({ strings }: { content?: PageContent; conf
     anchor.href = href;
     anchor.download = `${file.name.replace(/\.[^.]+$/, "")}-key-finder.${kind}`;
     anchor.click();
+    track("export", { format: kind }, { kit: false });
     setTimeout(() => URL.revokeObjectURL(href), 1000);
   };
 

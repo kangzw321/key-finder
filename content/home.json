@@ -46,7 +46,7 @@
       "steps": [
         {
           "title": "Decode the audio locally",
-          "body": "Your browser reads MP3, WAV, FLAC, M4A, AAC or OGG audio directly on your device. Nothing leaves your computer or phone during a free scan, and the track never passes through a server."
+          "body": "Your browser reads the audio directly on your device. Nothing leaves your computer or phone during a free scan, and the track never passes through a server."
         },
         {
           "title": "Map notes to pitch classes",
