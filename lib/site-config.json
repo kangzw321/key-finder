@@ -260,12 +260,27 @@
       "navLabel": "Camelot Wheel",
       "lastModified": "2026-12-18",
       "canonical": "/camelot-wheel/"
+    },
+    {
+      "path": "/keyfinder/",
+      "contentKey": "keyfinder",
+      "role": "guide",
+      "title": "Keyfinder: What It Means & How to Find a Song's Key",
+      "description": "What a keyfinder is, how to use the Key Finder tool to detect a song's musical key, and when key vs BPM detection matters for DJs and producers.",
+      "index": true,
+      "navLabel": "Keyfinder Guide",
+      "lastModified": "2026-12-22",
+      "canonical": "/keyfinder/"
     }
   ],
   "nav": [
     {
       "label": "Camelot Wheel",
       "href": "/camelot-wheel/"
+    },
+    {
+      "label": "Keyfinder Guide",
+      "href": "/keyfinder/"
     },
     {
       "label": "Pricing",
@@ -1147,6 +1162,10 @@
         {
           "label": "Camelot Wheel",
           "href": "/camelot-wheel/"
+        },
+        {
+          "label": "Keyfinder Guide",
+          "href": "/keyfinder/"
         },
         {
           "label": "Pricing",

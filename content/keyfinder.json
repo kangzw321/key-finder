@@ -1,0 +1,138 @@
+{
+  "title": "Keyfinder: What It Means & How to Find a Song's Key",
+  "description": "What a keyfinder is, how to use the Key Finder tool to detect a song's musical key, and when key vs BPM detection matters for DJs and producers.",
+  "h1": "Keyfinder: What It Means and How to Find a Song's Key",
+  "heroText": "A keyfinder is a tool that identifies the musical key of a song or audio file. Key Finder does this in your browser: open the tool, drop in a local audio file, and read the key, relative key, Camelot code, BPM and a confidence note — with all decoding done on your device, so nothing is uploaded. This page covers the music meaning of \"keyfinder\"; it is not about hardware key-finder devices.",
+  "ctas": [
+    {
+      "label": "Find a song's key and BPM",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Read the Camelot wheel guide",
+      "href": "/camelot-wheel/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-a-keyfinder-does",
+      "title": "What a keyfinder does",
+      "body": "A key is the tonal centre of a track: the note and scale that the harmony and melody return to. Knowing it tells you which notes and chords will sound right together when you blend, mash up or rearrange music.\n\nA keyfinder estimates that tonal centre directly from the audio. Feed it a file and it returns the most likely key rather than asking you to identify it by ear first. That matters when you are sorting a whole local library before a set and cannot audition every track at length.",
+      "items": [
+        {
+          "title": "Key, not title",
+          "body": "A keyfinder identifies the musical key of audio you already have. It does not identify the song title or artist from a recording — that is a different task."
+        },
+        {
+          "title": "The music meaning only",
+          "body": "\"Key finder\" can also mean a Bluetooth fob for locating lost house keys, or tools for recovering software license keys. Key Finder on this site is strictly the musical-key tool for DJs, producers and singers."
+        }
+      ]
+    },
+    {
+      "id": "how-the-tool-works",
+      "title": "How the Key Finder tool analyzes your file",
+      "body": "Key Finder is a single-page browser tool. There is nothing to install, no account and no upload step.\n\nThe audio is decoded **on your own device**. The tool reads the file in your browser, builds the tonal analysis from the decoded audio locally, and returns the result without the file ever leaving your machine. That keeps the workflow private and ad-free, and it works the same on desktop and mobile browsers.",
+      "items": [
+        {
+          "title": "Step 1: Open the tool",
+          "body": "Go to the [homepage tool](/). You will see the analysis screen with a file drop area — that is the whole interface you need."
+        },
+        {
+          "title": "Step 2: Drop in a local file",
+          "body": "Choose an audio file from your library. Because decoding happens locally, a clean, full-length file from your own collection is the best input — no link, stream or search query is needed."
+        },
+        {
+          "title": "Step 3: Read the result",
+          "body": "The analysis runs in the browser and returns the key, relative key, Camelot code, BPM and a confidence note. Nothing is uploaded at any point."
+        }
+      ]
+    },
+    {
+      "id": "reading-the-result",
+      "title": "Reading a result: keys, Camelot code and confidence",
+      "body": "Each result gives you a small set of linked facts. Learn what each one is for and the output reads itself.",
+      "items": [
+        {
+          "title": "Primary key (major or minor)",
+          "body": "The main answer: the tonal centre the tool detected, named with its mode — for example A minor or C major. The mode matters as much as the note: A minor and A major share a root but behave very differently in a mix."
+        },
+        {
+          "title": "Relative key",
+          "body": "The relative minor or major of the primary key — C major for A minor, or the reverse. Relative keys share the same notes, so the same slot on the Camelot wheel, which makes the relative switch one of the most reliable moves in a set."
+        },
+        {
+          "title": "Camelot code",
+          "body": "The DJ shorthand for the key: a number from 1–12 plus A (minor) or B (major), such as 8A. Use it to find compatible neighbours with the [Camelot wheel guide](/camelot-wheel/)."
+        },
+        {
+          "title": "Confidence note",
+          "body": "For ambiguous tracks, the tool flags that the result is less certain rather than presenting a shaky answer as final. Treat a low-confidence result as a candidate to verify by ear, not as a settled answer."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example, from input to checked output",
+      "body": "Here is a complete pass using the tool's own output.\n\n**Input:** a house track from your library, loaded into the tool as a local file.\n\n**Output:** the result panel shows the primary key **A minor**, the relative key **C major**, the Camelot code **8A**, the BPM, and a normal confidence note — no ambiguity flag.\n\n**What to do with it:** write down 8A. In the wheel's terms, A minor and C major share slot 8, so the relative switch (8A ↔ 8B) is open to you, as are the adjacent slots 7A and 9A on the same ring. Cross-check the code against the track's chords: if the bass sits on A through the main groove and the pads resolve toward C major colourings, the detection lines up with what you hear.\n\n**If the confidence note had flagged ambiguity:** you would re-check with the checks below before trusting the code in a planned transition — the tool tells you when the answer needs a second look, and a two-minute ear check is faster than a clashing blend mid-set."
+    },
+    {
+      "id": "key-vs-bpm",
+      "title": "Key detection vs BPM detection: which answers what",
+      "body": "The two detections answer different questions, and confusing them is the most common beginner mistake.\n\n**Key tells you which notes and chords fit together.** Two tracks in compatible keys can overlap harmonically without clashing; two tracks in incompatible keys will fight even at the same tempo.\n\n**BPM tells you the tempo.** Matching BPM lets you beatmatch so the rhythms line up; it says nothing about whether the keys agree.\n\nDJs use both, for two different jobs: harmonic mixing (key) and beatmatching (BPM). A clean transition usually needs a compatible key *and* a matched tempo — one without the other still fails. Producers mashing up acapellas and instrumentals care about the same pair: the keys must agree even before the tempo does.",
+      "items": [
+        {
+          "title": "Same key, different tempo",
+          "body": "Harmonically safe but rhythmically mismatched. Beatmatch or adjust tempo before blending."
+        },
+        {
+          "title": "Same tempo, clashing keys",
+          "body": "Rhythmically locked but harmonically wrong. Tempo matching cannot rescue a key clash."
+        }
+      ]
+    },
+    {
+      "id": "when-results-are-uncertain",
+      "title": "Practical checks when a result looks uncertain",
+      "body": "Automatic detection is a strong first pass, not a verdict. Two habits remove almost all bad surprises.",
+      "items": [
+        {
+          "title": "Analyze a clear full-track section",
+          "body": "Intros and breakdowns often avoid the tonal centre — a sparse intro may sit on one chord, and a breakdown may drop the bass entirely. If the flagged result came from a section like that, analyze again with the main groove of the track in mind, where bass and harmony state the key most clearly."
+        },
+        {
+          "title": "Confirm the detected key by ear",
+          "body": "Play the track and hum or play the detected root note against the main section. If it feels like home, the detection holds; if the harmony keeps pulling somewhere else, trust your ears and re-check. Ambiguous results are exactly the ones worth this test."
+        },
+        {
+          "title": "Prefer clear audio",
+          "body": "Heavily compressed, clipped or very noisy files give pitch analysis less to work with. Use the best-quality copy of the track you have."
+        }
+      ]
+    },
+    {
+      "id": "try-it-on-your-library",
+      "title": "Try it on your own library",
+      "body": "The fastest way to understand what a keyfinder returns is to run one. Open the tool and [find a song's key and BPM](/) from a file on your device — private, ad-free, no upload.\n\nWhen you have a result, open the [Camelot wheel guide](/camelot-wheel/) to turn the code into a mixing plan: read the number and letter, find the same-slot relative switch, and rehearse a path through compatible neighbours before your next set."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the tool upload my audio anywhere?",
+      "answer": "No. Decoding and analysis happen on your device in the browser, so the file never leaves your machine. There is no upload step and no account required."
+    },
+    {
+      "question": "What file should I analyze for the most reliable key?",
+      "answer": "A clean, full-length copy of the track from your own library. Analyze the main section where bass and harmony are present, rather than an intro or breakdown that avoids stating the tonal centre."
+    },
+    {
+      "question": "The tool flagged my track as ambiguous — is the result wrong?",
+      "answer": "Not necessarily, but it is less certain. Confirm it by ear: play the track, sound the detected root note against the main section, and listen for whether it feels like the tonal home. If it does, trust it; if not, re-check with a clearer section."
+    },
+    {
+      "question": "Why do I need the key if I already know the BPM?",
+      "answer": "BPM only matches tempo. Two tracks can be beatmatched perfectly and still clash harmonically. Key tells you whether the notes and chords fit together, which is the other half of a clean DJ transition."
+    }
+  ]
+}

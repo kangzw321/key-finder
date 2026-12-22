@@ -74,7 +74,7 @@ function SectionVisual({ id }: { id: string }) {
 export function HomeSections({ sections, faq }: { sections: HomeSection[]; faq: { question: string; answer: string }[] }) {
   return <div className="kf-home-sections">
     {sections.map((section, index) => {
-      if (section.id === "next-track") return <Section key={section.id} id={section.id} className="kf-closing" title={section.title}><p>{inline(section.body)}</p><p><a href="/camelot-wheel/">Read the Camelot Wheel guide</a></p><a className="kf-button" href="#tool">Analyze a song</a></Section>;
+      if (section.id === "next-track") return <Section key={section.id} id={section.id} className="kf-closing" title={section.title}><p>{inline(section.body)}</p><p><a href="/camelot-wheel/">Read the Camelot Wheel guide</a> · <a href="/keyfinder/">Read the Keyfinder guide</a></p><a className="kf-button" href="#tool">Analyze a song</a></Section>;
       return <section className={`ss-section ${index % 2 ? "kf-tone-section" : ""}`} id={section.id} key={section.id}>
         <div className="ss-wrap">
           <div className="kf-section-heading">
