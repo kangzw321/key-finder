@@ -74,7 +74,7 @@ function Player({ url, strings }: { url: string; strings: Strings }) {
         onPlay={() => setPlaying(true)}
         onEnded={() => setPlaying(false)}
       />
-      <button className="kf-play" type="button" onClick={toggle} aria-label={playing ? strings.pause : strings.play} title={`${strings.play} / ${strings.pause}`}>
+      <button className="kf-play" type="button" onClick={toggle} aria-label={playing ? strings.pause : strings.play} aria-pressed={playing} title={`${strings.play} / ${strings.pause}`}>
         <span aria-hidden="true">{playing ? "Ⅱ" : "▶"}</span><span>{playing ? strings.pause : strings.play}</span>
       </button>
       <label className="kf-seek">
