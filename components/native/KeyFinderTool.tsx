@@ -5,7 +5,7 @@ import { track } from "@/lib/shipsite-events";
 import type { SiteConfig } from "@/lib/site-config";
 import type { PageContent } from "@/lib/content";
 import type { uiStringsFor } from "@/lib/ui-strings";
-import { Dropzone, PrimaryAction, ToolFrame } from "@/components/Layout";
+import { PrimaryAction, ToolFrame } from "@/components/Layout";
 import { analyzePcm, resultAsText, type AnalysisResult, type AnalysisProgress } from "@/lib/audio-analysis";
 
 type Strings = ReturnType<typeof uiStringsFor>;
@@ -74,7 +74,7 @@ function Player({ url, strings }: { url: string; strings: Strings }) {
         onPlay={() => setPlaying(true)}
         onEnded={() => setPlaying(false)}
       />
-      <button className="kf-play" type="button" onClick={toggle} aria-label={playing ? strings.pause : strings.play} title={`${strings.play} / ${strings.pause}`}>
+      <button className="kf-play" type="button" onClick={toggle} aria-label={playing ? strings.pause : strings.play} aria-pressed={playing} title={`${strings.play} / ${strings.pause}`}>
         <span aria-hidden="true">{playing ? "Ⅱ" : "▶"}</span><span>{playing ? strings.pause : strings.play}</span>
       </button>
       <label className="kf-seek">
@@ -110,6 +110,7 @@ export default function KeyFinderTool({ strings }: { content?: PageContent; conf
   const [progress, setProgress] = useState<AnalysisProgress>({ stage: "preparing", progress: 0, message: strings.preparing });
   const [result, setResult] = useState<AnalysisResult | null>(null);
   const [copied, setCopied] = useState(false);
+  const [over, setOver] = useState(false);
 
   useEffect(() => () => { if (url) URL.revokeObjectURL(url); }, [url]);
   useEffect(() => () => { activeRunRef.current += 1; }, []);
@@ -142,10 +143,10 @@ export default function KeyFinderTool({ strings }: { content?: PageContent; conf
 
   const run = async (targetFile: File | null = file) => {
     if (!targetFile) {
-      setError(strings.selectFile);
+      setError("");
       setErrorCode("");
-      inputRef.current?.focus();
       setState("empty");
+      inputRef.current?.click();
       return;
     }
     const runId = ++activeRunRef.current;
@@ -224,11 +225,31 @@ export default function KeyFinderTool({ strings }: { content?: PageContent; conf
     >
       <div className={`kf-workspace${result ? " has-result" : ""}`}>
         <div className="kf-input-column">
-          <Dropzone className="kf-dropzone">
-            <input ref={inputRef} id="kf-file" className="kf-file-input" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" disabled={working} data-primary-upload="true" data-tool-input="audio" aria-label="Choose an audio file" onChange={(event) => choose(event.target.files?.[0] ?? null)} />
-            <label className="kf-choose" htmlFor="kf-file" onClick={(event) => event.stopPropagation()}>{file ? "Choose a different song" : "Choose an audio file"}</label>
+          <input ref={inputRef} id="kf-file" className="kf-file-input" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" disabled={working} data-primary-upload="true" data-tool-input="audio" aria-label="Choose an audio file" onChange={(event) => choose(event.target.files?.[0] ?? null)} />
+          <label
+            className="ss-drop kf-dropzone"
+            htmlFor="kf-file"
+            role="button"
+            tabIndex={working ? -1 : 0}
+            aria-disabled={working || undefined}
+            data-over={over || undefined}
+            onKeyDown={(event) => {
+              if (!working && (event.key === "Enter" || event.key === " ")) {
+                event.preventDefault();
+                inputRef.current?.click();
+              }
+            }}
+            onDragOver={(event) => { event.preventDefault(); if (!working) setOver(true); }}
+            onDragLeave={() => setOver(false)}
+            onDrop={(event) => {
+              event.preventDefault();
+              setOver(false);
+              if (!working) choose(event.dataTransfer.files?.[0] ?? null);
+            }}
+          >
+            <span className="kf-choose">{file ? "Choose a different song" : "Choose an audio file"}</span>
             <span className="kf-hint">{file ? `${file.name} · ${(file.size / 1024 / 1024).toFixed(1)} MB` : "or choose an audio file from your device"}</span>
-          </Dropzone>
+          </label>
           {working ? (
             <div className="kf-progress" data-state="working" role="status" aria-label="Analysis progress">
               <div className="kf-progress-heading"><strong>{progress.message}</strong><span>{Math.round(progress.progress * 100)}%</span></div>
@@ -246,7 +267,7 @@ export default function KeyFinderTool({ strings }: { content?: PageContent; conf
             </div>
           ) : null}
           <div className="kf-primary-row">
-            <PrimaryAction type="button" className="kf-analyze-button" data-jtbd-action="analyze" aria-disabled={!file || working} aria-busy={working} onClick={() => { if (!working) void run(); }}>
+            <PrimaryAction type="button" className="kf-analyze-button" data-jtbd-action="analyze" aria-disabled={working || undefined} aria-busy={working} onClick={() => { if (!working) void run(); }}>
               {primaryLabel}
             </PrimaryAction>
             {file ? <span className="kf-primary-hint">{strings.local}</span> : null}
