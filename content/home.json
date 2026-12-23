@@ -86,6 +86,50 @@
       ]
     },
     {
+      "id": "licensed-sample-test",
+      "title": "Licensed sample test: from file to the full reading",
+      "body": "Reproduce a real reading with this **AI BPM key detector** and see how AI can detect BPM and key from the same local file. The original test phrase was synthesized specifically for Key Finder and is licensed for this test.",
+      "steps": [
+        {
+          "title": "Download and choose the exact file",
+          "body": "Download **key-finder-d-minor-96.wav**: 20.00 seconds, mono, 44.1 kHz, 16-bit PCM. Its independently scored melody and chords are in D minor, with a steady 96 BPM beat grid. Use **Add an audio file** or **Choose an audio file**; the normal browser analysis has no model, cloud, sensitivity or tempo settings to change."
+        },
+        {
+          "title": "Read the result and its confidence",
+          "body": "The **AI key BPM finder** shows the primary key and key confidence, relative key, Camelot and Open Key, BPM and tempo confidence, plus alternatives and compatible keys. Use the player to listen to the uploaded phrase. Duration is included in the export."
+        },
+        {
+          "title": "Export the complete reading",
+          "body": "Choose **Download CSV**. This **AI song key and BPM finder** exported `key-finder-d-minor-96.csv` with the source filename, D♭ minor, E major, 12A, 5m, 96 BPM, key confidence 65%, tempo confidence 95% and duration 20.00 seconds."
+        }
+      ],
+      "tableHeadings": ["Reading", "Observed result", "Independent check / note"],
+      "readings": [
+        {"label": "Source and settings", "value": "key-finder-d-minor-96.wav", "note": "Normal full-file browser analysis; 20.00 s mono WAV, 44.1 kHz, 16-bit PCM."},
+        {"label": "Primary key", "value": "D♭ minor · 65%", "note": "The source is independently scored in D minor, so this primary-key reading does not match the known key."},
+        {"label": "Relative key", "value": "E major", "note": "Relative to the detected D♭ minor; it is not independent confirmation of the root."},
+        {"label": "Camelot / Open Key", "value": "12A / 5m", "note": "Both notation fields came from the same actual result."},
+        {"label": "Tempo", "value": "96 BPM · 95%", "note": "Matches the sample's exact 96 BPM beat grid; tempo confidence is separate from key confidence."},
+        {"label": "Duration", "value": "20.00 seconds", "note": "Matches the generated WAV duration and appears in the CSV."},
+        {"label": "Key alternatives", "value": "D minor 8% · C minor 6% · C major 6%", "note": "The known D-minor key appeared as the highest-listed alternative, not the primary result."}
+      ],
+      "observation": "These are the actual browser readings for this file, not a claim that the analyzer identified its known key correctly. Tempo and duration agree with the source specification; the primary key does not. Repeating the same file and settings reproduces the same measurement.",
+      "downloadLabel": "Download the licensed WAV sample",
+      "licenseLabel": "Read the sample license, provenance and synthesis specification"
+    },
+    {
+      "id": "suspicious-readings",
+      "title": "Suspicious reading? Inspect, reanalyse and verify manually",
+      "body": "Treat key and tempo as estimates. These checks help you decide whether to trust the result, choose a more representative file, or verify it by ear—without changing the primary analyzer flow.",
+      "features": [
+        {"title": "Listen for problem passages", "body": "Check for a long intro, silence, clipping or distortion, a key change, or percussion-only passages. A section with little stable pitch can make the key result less representative of the song."},
+        {"title": "Reanalyse a representative input", "body": "Use **Choose a different song** to select a more representative audio file. If you already have a chorus or other representative section exported from your own audio editor, choose that file instead. The current analyzer does not provide trimming or region-selection controls. Use **Analyze again** to repeat the same file."},
+        {"title": "Compare the alternatives", "body": "Read the relative key, key alternatives and confidence together. The relative key shares the detected key's signature, so agreement between them is not independent proof. A modest confidence score or a plausible runner-up is a reason to check the root manually."},
+        {"title": "Check half and double-time BPM", "body": "If the tempo feels wrong, compare it with half and double the displayed value—for example, 48 or 192 against 96 BPM. Play a steady rhythmic passage and decide which pulse matches the musical beat; tempo confidence does not resolve that musical choice for you."},
+        {"title": "Verify the root against a stable chorus", "body": "Listen to a stable chorus where the harmony settles, then compare the detected root with the bass or a reference instrument. Check the strongest runner-up too. If the phrase changes key, verify the section you actually want to use rather than treating one whole-file answer as universal."}
+      ]
+    },
+    {
       "id": "next-track",
       "title": "Analyze your next track",
       "body": "[Analyze a song](/) now and get its key, Camelot code and BPM in one pass."

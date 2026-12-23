@@ -1,0 +1,63 @@
+KEY FINDER BROWSER ANALYZER — REPRODUCIBLE EVIDENCE RECORD
+Growth record: strat-2026-12-23-a7f7ecbe
+
+SOURCE AND EXACT INPUT
+Source filename: key-finder-d-minor-96.wav
+Public download: /audio/key-finder-d-minor-96.wav
+SHA-256: 0dd04ec7ab8ee2b014f679299ffb4e0f86a03ef08deaaca875e9246473c57268
+Size: 1,764,044 bytes
+Format: RIFF/WAVE, mono, 44,100 Hz, signed 16-bit PCM
+Duration: 20.000 seconds (882,000 PCM frames)
+Original synthesis: D minor, 96 BPM, 4/4, eight bars; beat interval 0.625 seconds.
+License/provenance: key-finder-d-minor-96-LICENSE.txt (CC0 1.0; created for Key Finder).
+Deterministic source: scripts/generate-key-finder-evidence-sample.mjs
+
+RUNNABLE BASELINE AND VISITOR SETTINGS
+Baseline commit before the new home-page sections: 2504b8501fbf20c379f8f37f2bb9e55785c1db4a.
+The untouched production build was served locally and opened at / in Chromium.
+The exact WAV above was selected through the page's normal visitor file input,
+#kf-file, using the native file chooser. No fixture hook, direct analyzer call,
+pre-filled result, dropped-in state, or altered setting was used.
+There are no visitor-selectable analysis settings. Automatic whole-file local
+analysis ran immediately after selection with the site's built-in defaults.
+The downloaded CSV export was used to confirm the numeric readings below.
+
+FULL OBSERVED READINGS
+Primary key: D-flat minor (D♭ minor)
+Primary key confidence: 65%
+Relative-key runner-up: E major (shares the detected key signature)
+Camelot: 12A
+Open Key: 5m
+BPM: 96
+BPM confidence: 95%
+Duration: 20.00 seconds
+Alternative key readings: D minor / 7A at 8%; C minor / 5A at 6%; C major / 8B at 6%.
+Compatible keys shown: 12B E major (relative); 1A A-flat minor (one step clockwise);
+11A G-flat minor (one step counter-clockwise).
+Result state: success. Browser page errors: none.
+
+Exact CSV returned by the analyzer:
+file,key,relative_key,camelot,open_key,bpm,key_confidence,bpm_confidence,duration_seconds
+"key-finder-d-minor-96.wav","D♭ minor","E major","12A","5m","96","65","95","20.00"
+
+INDEPENDENT COMPOSITION / TIMING CHECK
+The generator—not the analyzer—independently specifies the score as D minor:
+| Dm | Bb | Gm | A | Dm | Gm | Bb A | Dm |.
+Its melody uses MIDI notes 62, 65, 69, 65 / 62, 65, 70, 69 / 62, 67, 70, 67 /
+61, 64, 69, 64 / 62, 65, 69, 74 / 70, 67, 62, 67 / 65, 62, 61, 64 /
+62, 62, 62, 62. The final bar reinforces D. Thus the known key is D minor.
+The analyzer's primary D-flat minor reading does not match that known key; its
+D minor alternative does. This discrepancy is disclosed rather than hidden.
+The generated beat attacks occur at n * 0.625 seconds for n = 0 through 31.
+That independently known timing is exactly 96 BPM and matches the observed 96 BPM.
+The measured 20.00-second duration matches 8 * 4 * 0.625 = 20.000 seconds.
+
+REPRODUCE
+1. node scripts/generate-key-finder-evidence-sample.mjs
+2. node scripts/verify-key-finder-evidence.mjs
+3. npm run build, serve dist/, open / in Chromium, and select the exact WAV with
+   the normal file chooser. Compare the result and exported CSV with this record.
+
+These are readings from one disclosed synthetic licensed phrase, not a claim of
+universal accuracy or a prerecorded result. Confidence percentages are analyzer
+outputs, not probabilities calibrated against a labelled music corpus.

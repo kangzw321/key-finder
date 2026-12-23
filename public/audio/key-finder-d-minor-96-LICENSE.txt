@@ -1,0 +1,33 @@
+KEY FINDER ORIGINAL TEST SAMPLE — LICENSE AND PROVENANCE
+
+File: key-finder-d-minor-96.wav
+Title: Key Finder D Minor Evidence Phrase
+Creator: Key Finder
+Created for: Key Finder, growth record strat-2026-12-23-a7f7ecbe
+
+This original, deterministic synthesized musical phrase was created specifically
+for Key Finder. No third-party recording, composition, loop, or sample was used.
+Key Finder makes it available under Creative Commons Zero 1.0 Universal (CC0 1.0):
+https://creativecommons.org/publicdomain/zero/1.0/
+It may be downloaded, copied, adapted, and used as a test sample, including for
+commercial purposes. Attribution is not required.
+
+Composition and synthesis settings:
+- Key: D minor
+- Tempo: 96 BPM, steady, 4/4
+- Length: eight bars, 20.000 seconds
+- Beat interval: 0.625 seconds; first attack at 0.000 seconds
+- Harmony: Dm | Bb | Gm | A | Dm | Gm | Bb A | Dm
+- Melody MIDI notes by bar:
+  62 65 69 65 | 62 65 70 69 | 62 67 70 67 | 61 64 69 64
+  62 65 69 74 | 70 67 62 67 | 65 62 61 64 | 62 62 62 62
+- Format: mono WAV, 44,100 Hz, signed 16-bit PCM
+- Sound generation: mathematically synthesized bass, plucked chord and melody
+  voices, kick, snare, and hi-hat; deterministic seeded noise for percussion
+
+Reproduce the exact source file from the repository root:
+  node scripts/generate-key-finder-evidence-sample.mjs
+
+The generator writes this file byte-for-byte deterministically and prints its
+SHA-256 digest. This sample is supplied for visitors to try the same measurement
+described on the home page; it is not a prerecorded analyzer result.

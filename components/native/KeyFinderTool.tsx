@@ -226,19 +226,9 @@ export default function KeyFinderTool({ strings }: { content?: PageContent; conf
       <div className={`kf-workspace${result ? " has-result" : ""}`}>
         <div className="kf-input-column">
           <input ref={inputRef} id="kf-file" className="kf-file-input" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" disabled={working} data-primary-upload="true" data-tool-input="audio" aria-label="Choose an audio file" onChange={(event) => choose(event.target.files?.[0] ?? null)} />
-          <label
+          <div
             className="ss-drop kf-dropzone"
-            htmlFor="kf-file"
-            role="button"
-            tabIndex={working ? -1 : 0}
-            aria-disabled={working || undefined}
             data-over={over || undefined}
-            onKeyDown={(event) => {
-              if (!working && (event.key === "Enter" || event.key === " ")) {
-                event.preventDefault();
-                inputRef.current?.click();
-              }
-            }}
             onDragOver={(event) => { event.preventDefault(); if (!working) setOver(true); }}
             onDragLeave={() => setOver(false)}
             onDrop={(event) => {
@@ -247,9 +237,9 @@ export default function KeyFinderTool({ strings }: { content?: PageContent; conf
               if (!working) choose(event.dataTransfer.files?.[0] ?? null);
             }}
           >
-            <span className="kf-choose">{file ? "Choose a different song" : "Choose an audio file"}</span>
-            <span className="kf-hint">{file ? `${file.name} · ${(file.size / 1024 / 1024).toFixed(1)} MB` : "or choose an audio file from your device"}</span>
-          </label>
+            <label className="kf-choose" htmlFor="kf-file">{file ? "Choose a different song" : "Choose an audio file"}</label>
+            <span className="kf-hint">{file ? `${file.name} · ${(file.size / 1024 / 1024).toFixed(1)} MB` : "or drop an audio file here"}</span>
+          </div>
           {working ? (
             <div className="kf-progress" data-state="working" role="status" aria-label="Analysis progress">
               <div className="kf-progress-heading"><strong>{progress.message}</strong><span>{Math.round(progress.progress * 100)}%</span></div>
