@@ -223,11 +223,11 @@ export default function KeyFinderTool({ strings }: { content?: PageContent; conf
       error={errorCode}
       className={`kf-tool kf-state-${state}`}
     >
-      <div className={`kf-workspace${result ? " has-result" : ""}`}>
+      <div className={`kf-workspace${result ? " has-result ss-sidebar" : ""}`}>
         <div className="kf-input-column">
           <input ref={inputRef} id="kf-file" className="kf-file-input" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" disabled={working} data-primary-upload="true" data-tool-input="audio" aria-label="Choose an audio file" onChange={(event) => choose(event.target.files?.[0] ?? null)} />
           <div
-            className="ss-drop kf-dropzone"
+            className="ss-drop kf-drop kf-dropzone"
             data-over={over || undefined}
             onDragOver={(event) => { event.preventDefault(); if (!working) setOver(true); }}
             onDragLeave={() => setOver(false)}

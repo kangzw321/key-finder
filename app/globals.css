@@ -56,6 +56,9 @@ main:focus { outline: none; }
 .kf-tool { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
 .kf-file-input { position: absolute; inline-size: 1px; block-size: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; opacity: 0; }
 .kf-input-column > .kf-primary-row { margin-top: 16px; }
+.kf-workspace.has-result { align-items: flex-start; }
+.kf-workspace.has-result > * { min-inline-size: 0; }
+.kf-workspace.has-result .kf-drop { min-height: 190px; place-items: start; text-align: left; }
 .kf-drop { border: 2px dashed #6f9398; background: #f6fafa; border-radius: 14px; min-height: 190px; padding: 26px; transition: background-color .16s, border-color .16s; }
 .kf-dropzone { cursor: default; }
 .kf-drop:hover, .kf-drop:focus-within { background: #edf7f5; border-color: var(--teal); }
