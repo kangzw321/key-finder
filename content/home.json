@@ -1,223 +1,168 @@
 {
   "title": "Key Finder: Free Song Key, BPM & Camelot Detector",
-  "description": "Free key finder that detects a song's musical key, relative key, Camelot code and BPM in your browser. No sign-up, no upload, and CSV export.",
-  "h1": "Key Finder: Song Key, BPM & Camelot",
-  "heroText": "Key Finder is a free key finder for DJs, producers and singers. Drop in a local track and get its musical key, relative-key runner-up, Camelot code and BPM in one pass, with a playable waveform and CSV export. Analysis runs in your browser, so your file is never uploaded and no sign-in or daily count stands in the way. When a complex mix needs a closer read, [Pro and Studio plans](/pricing/) add a stronger cloud model and batch queues.",
+  "description": "Key Finder is a free browser tool for song key, relative key, Camelot, Open Key and BPM. Analyze local audio on your device with no sign-in, then review and export.",
+  "h1": "Key Finder: song key and BPM detector",
+  "heroText": "Key Finder is a free key finder that analyzes local audio in your browser, never uploads the file and needs no sign-in or usage count. It returns the musical key, relative key, Camelot and Open Key positions, BPM, a confidence cue and duration; use the [keyfinder guide](/keyfinder/) to interpret the result.",
   "ctas": [
     {
-      "label": "Analyze a song",
+      "label": "Analyze my track",
       "href": "/#tool",
       "primary": true
     },
     {
-      "label": "See cloud plans",
-      "href": "/pricing/",
+      "label": "Learn harmonic mixing",
+      "href": "/camelot-wheel/",
       "primary": false
     }
   ],
   "sections": [
     {
       "id": "tool",
-      "title": "What you get",
-      "body": "Each scan returns the tags you need to label a track and mix it without clashing chords. Every result sits beside a playable waveform so you can check the read before you export it.",
+      "title": "Choose and review a track",
+      "body": "Select a local MP3, WAV, M4A, AAC, OGG or FLAC file. The screen keeps its state visible from file selection through review, so a stalled or unreadable file never looks like a finished analysis.",
       "items": [
         {
-          "title": "Primary key & runner-up",
-          "body": "The most likely major or minor key, plus its relative-key alternative and a confidence note for tracks with ambiguous chords."
+          "title": "Before selection",
+          "body": "The initial state invites one local audio file and shows the tool entry without presenting sample values as a measurement of your track."
         },
         {
-          "title": "Camelot code & neighbours",
-          "body": "A Camelot wheel code and compatible harmonic neighbours, ready to paste into your DJ library for harmonic mixing."
+          "title": "While decoding and analyzing",
+          "body": "A working state stays distinct from success while the browser reads the complete file and calculates its musical and tempo measurements."
         },
         {
-          "title": "Tempo & waveform",
-          "body": "An estimated BPM beside a playable waveform, giving you key and BPM together from one pass over the audio."
+          "title": "When a file cannot be read",
+          "body": "An unsupported or damaged file produces an error state rather than a guessed key. Choose another supported file and run it again."
         },
         {
-          "title": "Copy or export CSV",
-          "body": "Copy the formatted tags in one click or download a single-track CSV with no watermark and no audio tag."
+          "title": "Listen on the waveform",
+          "body": "Play back the decoded audio around the intro, chorus and breakdown so the suggested tonal center can be checked against what you hear."
+        },
+        {
+          "title": "Keep notes you can reuse",
+          "body": "Export the measured fields as CSV for a spreadsheet or library log, or as TXT for a plain-text note beside your track list."
         }
       ]
     },
     {
       "id": "how-it-works",
-      "title": "How Key Finder reads a track",
-      "body": "Key Finder uses local processing to measure pitch and tempo from the audio itself, not from a song title or online catalogue. Each stage below turns raw sound into the key, Camelot code and tempo you see on screen.",
+      "title": "How local detection works",
+      "body": "Browser audio analysis reads the sound in the selected file itself. It does not search a catalog by artist or title, and it does not need to send an on-device job away for processing.",
       "steps": [
         {
-          "title": "Decode the audio locally",
-          "body": "Your browser reads the audio directly on your device. Nothing leaves your computer or phone during a free scan, and the track never passes through a server."
+          "title": "Decode the complete audio",
+          "body": "The browser decodes the chosen file into samples it can analyze. This relies on the same complete-file decoding capability documented by [MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/decodeAudioData), so damaged data or an unsupported codec can fail before measurement begins."
         },
         {
-          "title": "Map notes to pitch classes",
-          "body": "The analyser folds every octave into the 12 [pitch classes](https://en.wikipedia.org/wiki/Pitch_class), A through G-sharp, referenced to concert pitch A4 = 440 Hz. A [chromagram](https://en.wikipedia.org/wiki/Chromagram) then counts how strongly each note sounds across the track."
+          "title": "Estimate pitch and harmony",
+          "body": "Pitch content across the track is compared with tonal patterns to suggest a root and major or minor mode. Sections with strong bass movement and clear chord changes usually give a more useful tonal cue than sparse percussion."
         },
         {
-          "title": "Match major and minor key profiles",
-          "body": "That profile is scored against key profiles for the 24 [major and minor keys](https://en.wikipedia.org/wiki/Key_(music)). Relative keys share the same notes, so one is often the runner-up, and their score gap sets the confidence note."
+          "title": "Estimate pulse and duration",
+          "body": "Rhythmic energy and repeating accents support a tempo estimate in beats per minute, while the decoded audio supplies track duration. Half-time and double-time interpretations can both sound plausible, so check the pulse against your grid."
         },
         {
-          "title": "Estimate tempo and map the wheel",
-          "body": "A separate pass tracks beat timing to estimate BPM. Finally, the detected key is converted to its Camelot wheel number and letter so you can plan harmonic mixing at a glance."
+          "title": "Map positions for mixing",
+          "body": "Camelot and Open Key express harmonic positions in DJ-friendly notation. They help you compare compatible keys quickly, but notation does not replace listening for melody, arrangement and phrasing."
         }
       ]
     },
     {
       "id": "limits",
-      "title": "Limits & honest edges",
-      "body": "An automatic key estimate is a strong starting point, not a guarantee. Knowing where it can miss helps you judge which tracks to double-check.",
+      "title": "Check results before you mix",
+      "body": "A detection result is a measured estimate, not a guarantee about every passage. Confidence cues and your own listening belong together, especially on tracks that modulate, use ambiguous harmony or blur the beat.",
       "items": [
         {
-          "title": "Free plan boundaries",
-          "body": "Free use covers up to 1,000 local analyses a month, one track at a time, with files up to 100 MB. Speed depends on your device, and free scans never use the cloud model."
+          "title": "Relative major and minor",
+          "body": "Two keys can share the same notes while resolving to different home notes. A major result and its minor relative are natural candidates to compare by ear."
         },
         {
-          "title": "Cloud uploads are opt-in",
-          "body": "Free files stay on your device. Audio goes to our server only when a signed-in Pro or Studio member runs a cloud analysis; see our [Privacy Policy](/privacy/) for handling."
+          "title": "Key changes and borrowed chords",
+          "body": "A bridge, breakdown or modulating arrangement may spend substantial time outside one scale. A single whole-track label summarizes the strongest overall pattern rather than every chord."
         },
         {
-          "title": "Music that can confuse it",
-          "body": "Key changes, modal passages, heavy distortion, atonal soundscapes, drum-only loops and speech can pull the estimate toward the wrong root or scale."
+          "title": "Tuning and sound design",
+          "body": "Detuned synths, pitch effects, samples tuned away from standard pitch and dense low-end tones can weaken a clean tonal reading even when the track sounds convincing on a club system."
         },
         {
-          "title": "What it does not do",
-          "body": "Key Finder analyses the audio you supply. It does not look up commercial release metadata by artist or title, separate stems, or edit audio."
+          "title": "Tempo alternatives",
+          "body": "Some rhythms support half-time or double-time readings. Match the stated BPM to the kick pattern you will actually mix, rather than accepting a number that fights the groove."
+        },
+        {
+          "title": "What the sample line shows",
+          "body": "A displayed line such as C major / 8B / 120 BPM illustrates how fields can appear together. Treat only values produced from your chosen audio as that file's result."
+        },
+        {
+          "title": "Independent tool",
+          "body": "Key Finder is an independent site and is not affiliated with, sponsored by or endorsed by the brands and DJ software names mentioned in its guides."
         }
       ]
     },
     {
-      "id": "next-track",
+      "id": "analyze-now",
       "title": "Analyze your next track",
-      "body": "[Analyze a song](/) now and get its key, Camelot code and BPM in one pass."
+      "body": "Choose an audio file above and check its key, tempo and Camelot position before your next mix."
     }
   ],
   "faq": [
     {
-      "question": "Does Key Finder work on a phone or tablet?",
-      "answer": "Yes. Key Finder runs in modern mobile browsers such as Safari on iOS and Chrome on Android, as well as desktop Chrome, Edge, Firefox and Safari. Longer or uncompressed files take more time and memory on a phone."
+      "question": "What is a relative key?",
+      "answer": "A relative key is the major or minor key that shares the same scale notes and key signature as another key, but resolves to a different tonic. For example, C major and A minor share the same white-key notes. When listening to a detected track, compare where phrases and chords feel settled to tell the relative pair apart."
     },
     {
-      "question": "How do Camelot numbers and letters work?",
-      "answer": "Camelot codes pair a number from 1 to 12 with A for minor keys or B for major keys. For example, A minor is 8A and its relative major, C major, is 8B. Tracks on the same number or one step away usually blend cleanly."
+      "question": "Can I find a key by typing a song title?",
+      "answer": "No. Key Finder analyzes an audio file you choose from your own device; it is not a song-title catalog lookup. Use a clean copy of the track you plan to play, then verify the returned result with listening and waveform playback."
     },
     {
-      "question": "Can I use Key Finder on unreleased or client music?",
-      "answer": "Yes. Free scans never leave your device, which makes them suitable for unreleased demos and client masters. If you choose a paid cloud analysis, your audio is sent to our server only to return your result and is not kept afterward unless you save it."
+      "question": "Why can two tracks with compatible keys still clash?",
+      "answer": "Key compatibility describes pitch relationships, not the whole arrangement. Vocal phrasing, rhythmic emphasis, loudness, timbre and clashing melodic hooks can create friction even when two keys sit near each other on a mixing wheel. Listen across phrase boundaries and leave space in the frequency range before committing to a transition."
     },
     {
-      "question": "What if Key Finder gets a track's key wrong?",
-      "answer": "Check the runner-up first, especially when the two candidates are relative majors and minors. You can also play the suggested root note over the chorus to test whether it feels like home. If a clear track still reads wrong, send the format, length and expected key via our [Contact page](/contact/)."
+      "question": "What does the confidence cue mean?",
+      "answer": "The confidence cue indicates how clearly the analysis supported its chosen reading compared with competing possibilities. Treat a lower cue as a reason to inspect the intro, chorus and ending more carefully, not as a percentage guarantee. A high cue still benefits from a quick listen on unfamiliar or heavily processed material."
     },
     {
-      "question": "Can Key Finder detect keys from a YouTube link or stream?",
-      "answer": "No. Key Finder analyses local audio files you drop into the page. Export or download a file you have the right to use, then scan it here; streaming links and commercial catalogue searches are not supported."
+      "question": "Does changing playback speed affect the musical key?",
+      "answer": "Yes, when playback speed changes without pitch correction. Speeding a recording up raises its pitch and can shift it into another key; slowing it down lowers pitch. Tempo adjustment that preserves pitch is different. Analyze the version you intend to play if the file itself was rendered with altered speed or pitch."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "WebSite",
-        "@id": "https://site.example/#website",
-        "url": "https://site.example/",
-        "name": "Key Finder",
-        "publisher": {
-          "@id": "https://site.example/#organization"
-        }
-      },
-      {
-        "@type": "Organization",
-        "@id": "https://site.example/#organization",
-        "name": "Key Finder",
-        "url": "https://site.example/"
-      },
-      {
-        "@type": "WebPage",
-        "@id": "https://site.example/#webpage",
-        "url": "https://site.example/",
-        "name": "Key Finder: Free Song Key, BPM & Camelot Detector",
-        "description": "Free key finder that detects a song's musical key, relative key, Camelot code and BPM in your browser. No sign-up, no upload, and CSV export.",
-        "isPartOf": {
-          "@id": "https://site.example/#website"
-        },
-        "about": {
-          "@id": "https://site.example/#software"
-        }
-      },
-      {
         "@type": "SoftwareApplication",
-        "@id": "https://site.example/#software",
+        "@id": "https://key-finder.co/#app",
         "name": "Key Finder",
-        "url": "https://site.example/",
+        "url": "https://key-finder.co/",
         "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Any modern web browser",
-        "description": "In-browser musical key, relative key, Camelot code and BPM detector with waveform playback, harmonic neighbours and CSV export.",
+        "operatingSystem": "Web browser",
+        "description": "Free on-device song key, relative key, Camelot, Open Key and BPM detector with waveform review and CSV or TXT export.",
         "publisher": {
-          "@id": "https://site.example/#organization"
+          "@type": "Organization",
+          "name": "Key Finder"
         },
-        "offers": [
-          {
-            "@type": "Offer",
-            "name": "Free",
-            "price": "0",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Pro",
-            "price": "7.99",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Studio",
-            "price": "19.99",
-            "priceCurrency": "USD"
-          }
-        ]
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
       },
       {
         "@type": "FAQPage",
-        "@id": "https://site.example/#faq",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Does Key Finder work on a phone or tablet?",
+            "name": "What is a relative key?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Key Finder runs in modern mobile browsers such as Safari on iOS and Chrome on Android, as well as desktop Chrome, Edge, Firefox and Safari. Longer or uncompressed files take more time and memory on a phone."
+              "text": "A relative key is the major or minor key that shares the same scale notes and key signature as another key, but resolves to a different tonic. For example, C major and A minor share the same white-key notes. When listening to a detected track, compare where phrases and chords feel settled to tell the relative pair apart."
             }
           },
           {
             "@type": "Question",
-            "name": "How do Camelot numbers and letters work?",
+            "name": "Can I find a key by typing a song title?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Camelot codes pair a number from 1 to 12 with A for minor keys or B for major keys. For example, A minor is 8A and its relative major, C major, is 8B. Tracks on the same number or one step away usually blend cleanly."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I use Key Finder on unreleased or client music?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Free scans never leave your device, which makes them suitable for unreleased demos and client masters. If you choose a paid cloud analysis, your audio is sent to our server only to return your result and is not kept afterward unless you save it."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What if Key Finder gets a track's key wrong?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Check the runner-up first, especially when the two candidates are relative majors and minors. You can also play the suggested root note over the chorus to test whether it feels like home. If a clear track still reads wrong, send the format, length and expected key via our Contact page (/contact/)."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can Key Finder detect keys from a YouTube link or stream?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Key Finder analyses local audio files you drop into the page. Export or download a file you have the right to use, then scan it here; streaming links and commercial catalogue searches are not supported."
+              "text": "No. Key Finder analyzes an audio file you choose from your own device; it is not a song-title catalog lookup. Use a clean copy of the track you plan to play, then verify the returned result with listening and waveform playback."
             }
           }
         ]

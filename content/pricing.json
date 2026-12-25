@@ -1,61 +1,76 @@
 {
-  "title": "Pricing — Free, Pro & Studio Plans | Key Finder",
-  "description": "Compare Key Finder plans: free on-device key and BPM detection, or Pro and Studio subscriptions for high-accuracy cloud analysis and batch queues.",
-  "h1": "Key Finder Pro & Studio pricing",
-  "heroText": "Key Finder pricing is built for DJs, mashup producers and studios that tag tracks every week. Start with free analysis on your own device, then upgrade when you want a stronger cloud model for tricky mixes, larger batch queues and priority processing.",
+  "title": "Key Finder Pricing — Free, Pro & Studio Plans",
+  "description": "Compare Key Finder Free, Pro and Studio plans, monthly and yearly billing, cloud analysis allowances and checkout options for DJs, producers and small studios.",
+  "h1": "Key Finder pricing",
+  "heroText": "Choose Free for local song analysis in your browser, or a paid plan for cloud-enhanced key and BPM reads with energy and danceability tags. Paid tiers suit DJs, producers and small studios whose monthly volume or file sizes outgrow on-device work.",
   "ctas": [
     {
-      "label": "Use Free",
-      "href": "/",
-      "primary": false
+      "label": "Choose Pro monthly",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "secondary",
+      "product": "pro",
+      "provider": "stripe"
     },
     {
-      "label": "Pro is coming soon",
-      "href": "/pricing/#plans",
-      "primary": false
+      "label": "Choose Pro yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "secondary",
+      "product": "pro-annual",
+      "provider": "stripe"
     },
     {
-      "label": "Pro yearly is coming soon",
-      "href": "/pricing/#plans",
-      "primary": false
+      "label": "Choose Studio monthly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "secondary",
+      "product": "studio",
+      "provider": "stripe"
     },
     {
-      "label": "Studio is coming soon",
-      "href": "/pricing/#plans",
-      "primary": false
-    },
-    {
-      "label": "Studio yearly is coming soon",
-      "href": "/pricing/#plans",
-      "primary": false
+      "label": "Choose Studio yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "secondary",
+      "product": "studio-annual",
+      "provider": "stripe"
     }
   ],
   "sections": [
     {
       "id": "plans",
-      "title": "Choose your plan",
-      "body": "Monthly billing opens by default; switch to yearly to pay for ten months and get twelve. Pro is recommended for regular DJs, while Studio suits high-volume libraries.",
+      "title": "Plans for local and cloud workflows",
+      "body": "Paid plans open checkout with Stripe, and sign-in comes with purchase. Each paid column is billed at the period shown below; cancel according to the billing terms.",
       "items": [
         {
-          "title": "Free",
-          "body": "$0, for casual checks on your own device: standard key, relative key, Camelot, BPM, waveform and CSV export with no sign-in. The Free outline button takes you straight to the tool."
+          "title": "Free — local analysis",
+          "body": "Price: $0. Run key, relative key, Camelot, Open Key and BPM detection on your own device with no sign-in. Includes confidence cue, duration, waveform playback and CSV/TXT export."
         },
         {
-          "title": "Pro (Recommended)",
-          "body": "$7.99/month, or $6.66/month on the yearly view (billed $79.90 yearly, save 17%). For working DJs: a stronger cloud model for complex tracks, priority queue, energy and danceability tags, custom settings and saved history."
+          "title": "Pro — monthly",
+          "body": "Price: $7.99/month. For regular library tagging: 250 cloud generations a month, up to 250 MB per file, batches of 20 tracks and energy and danceability tags. Cancel anytime."
         },
         {
-          "title": "Studio",
-          "body": "$19.99/month, or $16.66/month on the yearly view (billed $199.90 yearly, save 17%). For studios clearing large crates: every Pro feature with a larger monthly cloud allowance, bigger batches and priority cloud scheduling."
+          "title": "Pro — yearly",
+          "body": "Price: $6.66/month equivalent, saving 17% against monthly billing; billed $79.90 yearly. Includes the same Pro features and 250 cloud generations each month for DJs tagging libraries through the year."
+        },
+        {
+          "title": "Studio — monthly",
+          "body": "Price: $19.99/month. For heavy library work and small studios: 1,000 cloud generations a month, up to 500 MB per file, batches of 100 tracks and energy and danceability tags. Cancel anytime."
+        },
+        {
+          "title": "Studio — yearly",
+          "body": "Price: $16.66/month equivalent, saving 17% against monthly billing; billed $199.90 yearly. Includes the same Studio features and 1,000 cloud generations each month for sustained high-volume workloads."
         }
       ]
     },
     {
       "id": "comparison",
-      "title": "Plan comparison",
-      "body": "The limits and features that separate Free, Pro and Studio:",
+      "title": "Compare plan limits",
+      "body": "Local browser analysis is the free path. Paid differences come down to monthly cloud volume, per-file size, batch size and the added listening tags below.",
       "table": {
-        "caption": "Key Finder plan comparison",
+        "caption": "Feature and allowance differences across plans",
         "columns": [
           "Feature or limit",
           "Free",
@@ -65,248 +80,166 @@
         "rows": [
           {
             "cells": [
-              "Cloud analyses per month",
-              "None",
-              "250",
-              "1,000"
+              "Where analysis runs",
+              "Visitor's own browser",
+              "Local tool plus site cloud worker for paid generations",
+              "Local tool plus site cloud worker for paid generations"
             ],
             "status": "working",
-            "recordKey": "plan-cloud-analyses",
-            "observedAt": "2026-12-17"
+            "evidenceRefs": [
+              "ev_034",
+              "ev_035"
+            ],
+            "observedAt": "2026-12-25",
+            "sourceUrl": "https://key-finder.co/pricing/"
           },
           {
             "cells": [
-              "Local analyses per month",
-              "Up to 1,000",
-              "Up to 1,000",
-              "Up to 1,000"
+              "Monthly cloud generations",
+              "None; cloud generations are not given free",
+              "250 per month",
+              "1,000 per month"
             ],
             "status": "working",
-            "recordKey": "plan-local-analyses",
-            "observedAt": "2026-12-17"
+            "evidenceRefs": [
+              "ev_034"
+            ],
+            "observedAt": "2026-12-25",
+            "sourceUrl": "https://key-finder.co/pricing/"
           },
           {
             "cells": [
-              "Max batch size",
-              "1 track",
-              "20 tracks",
-              "100 tracks"
+              "Maximum paid file size",
+              "Local browser decoding applies",
+              "250 MB per file",
+              "500 MB per file"
             ],
             "status": "working",
-            "recordKey": "plan-batch-size",
-            "observedAt": "2026-12-17"
+            "evidenceRefs": [
+              "ev_034"
+            ],
+            "observedAt": "2026-12-25",
+            "sourceUrl": "https://key-finder.co/pricing/"
           },
           {
             "cells": [
-              "Max file size",
-              "100 MB",
-              "250 MB",
-              "500 MB"
+              "Batch size",
+              "Local one-file workflow",
+              "20 tracks per batch",
+              "100 tracks per batch"
             ],
             "status": "working",
-            "recordKey": "plan-max-file-size",
-            "observedAt": "2026-12-17"
-          },
-          {
-            "cells": [
-              "Key detection engine",
-              "On-device standard model",
-              "Stronger cloud model + on-device",
-              "Stronger cloud model + on-device"
+            "evidenceRefs": [
+              "ev_034"
             ],
-            "status": "working",
-            "recordKey": "plan-engine",
-            "observedAt": "2026-12-17"
-          },
-          {
-            "cells": [
-              "Cloud processing queue",
-              "Not included",
-              "Priority queue",
-              "Priority cloud scheduling"
-            ],
-            "status": "working",
-            "recordKey": "plan-queue",
-            "observedAt": "2026-12-17"
+            "observedAt": "2026-12-25",
+            "sourceUrl": "https://key-finder.co/pricing/"
           },
           {
             "cells": [
               "Energy and danceability tags",
-              "No",
-              "Yes",
-              "Yes"
+              "Not included in local output",
+              "Included with cloud generations",
+              "Included with cloud generations"
             ],
             "status": "working",
-            "recordKey": "plan-extra-tags",
-            "observedAt": "2026-12-17"
-          },
-          {
-            "cells": [
-              "Configurable analysis settings",
-              "No",
-              "Yes",
-              "Yes"
+            "evidenceRefs": [
+              "ev_034"
             ],
-            "status": "working",
-            "recordKey": "plan-settings",
-            "observedAt": "2026-12-17"
-          },
-          {
-            "cells": [
-              "Saved cloud history",
-              "No",
-              "Yes",
-              "Yes"
-            ],
-            "status": "working",
-            "recordKey": "plan-history",
-            "observedAt": "2026-12-17"
-          },
-          {
-            "cells": [
-              "Audio leaves your device",
-              "Never",
-              "Only for cloud analyses",
-              "Only for cloud analyses"
-            ],
-            "status": "working",
-            "recordKey": "plan-uploads",
-            "observedAt": "2026-12-17"
-          },
-          {
-            "cells": [
-              "Sign-in required",
-              "No",
-              "Yes, with purchase",
-              "Yes, with purchase"
-            ],
-            "status": "working",
-            "recordKey": "plan-sign-in",
-            "observedAt": "2026-12-17"
+            "observedAt": "2026-12-25",
+            "sourceUrl": "https://key-finder.co/pricing/"
           }
         ],
-        "lastCheckedAt": "2026-12-17"
+        "lastCheckedAt": "2026-12-25"
       }
     },
     {
       "id": "faq",
-      "title": "Billing & refund questions",
-      "body": "How renewals, cancellations, refunds and allowances work. Full terms are in our [Refund Policy](/refund-policy/). Secure checkout by card, Apple Pay, Google Pay or Link."
+      "title": "Billing and payment questions",
+      "body": "Hosted checkout by Stripe handles payment and displays applicable taxes. Your subscription renews for the billing period selected at checkout unless cancelled under the billing policy."
     }
   ],
   "faq": [
     {
-      "question": "When do my cloud analyses reset?",
-      "answer": "Your monthly cloud allowance resets on each billing-cycle anniversary, whether you pay monthly or yearly. Unused cloud analyses do not roll over to the next cycle, and your free on-device analyses continue regardless of your cloud balance."
+      "question": "How do I cancel a Pro or Studio subscription?",
+      "answer": "Cancel through your subscription account before the next renewal date to stop future recurring charges. Review the [Refund and Cancellation Policy](/refund/) for how cancellation affects the current paid period. Keep the email used at checkout so the subscription can be matched to your account."
     },
     {
-      "question": "Can I cancel my subscription at any time?",
-      "answer": "Yes. Paid subscriptions are coming soon. When they become available, you can cancel in one step using the cancellation link in your subscription confirmation, with no reason required. You keep paid features until the end of the period you already paid for, and you are not charged again after that."
+      "question": "Can I get a refund for unused cloud generations?",
+      "answer": "Refund eligibility and any conditions for unused time or credits are set by the site's [Refund Policy](/refund/), not by a separate promise on this page. Submit the purchase details requested by that policy so the charge and billing period can be checked."
     },
     {
-      "question": "How do refunds work?",
-      "answer": "We refund duplicate charges, bills taken after a confirmed cancellation, and paid time lost to a service fault on our side, along with any withdrawal rights your local consumer law provides. Send the charge date and details through our [Contact page](/contact/)."
+      "question": "What happens when my monthly cloud allowance is used?",
+      "answer": "The paid cloud state clearly reports that this month's generation allowance is exhausted rather than returning a fake result. You can continue with the free on-device analysis path immediately, or choose a larger monthly plan for additional cloud capacity. Monthly allowances reset for the next billing cycle."
     },
     {
-      "question": "Does the free plan include any cloud analyses?",
-      "answer": "No. Free use runs entirely on your own device and never sends audio to our server. The stronger cloud model is available only on an active Pro or Studio subscription, with no free cloud trial or starter credits."
-    },
-    {
-      "question": "Will I be charged tax on my subscription?",
-      "answer": "Hosted checkout through Stripe calculates and shows any applicable sales tax or VAT before you confirm payment, based on your billing location. Your receipt lists the plan price and any tax charged."
+      "question": "Are taxes included in the listed subscription prices?",
+      "answer": "The figures above are the plan prices in US dollars. Hosted checkout calculates and states any applicable tax before payment is completed, so review the checkout total and currency line before confirming your purchase. Your receipt records the amount charged for that billing period."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Product",
-        "@id": "https://site.example/#product",
-        "name": "Key Finder Pro",
-        "description": "Paid cloud key and BPM analysis plans for Key Finder, adding a stronger cloud model, batch queues and priority processing to the free on-device tool.",
-        "brand": {
-          "@type": "Brand",
+        "@type": "SoftwareApplication",
+        "name": "Key Finder",
+        "url": "https://key-finder.co/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "publisher": {
+          "@type": "Organization",
           "name": "Key Finder"
         },
         "offers": [
           {
             "@type": "Offer",
-            "name": "Pro (Monthly)",
-            "price": "7.99",
-            "priceCurrency": "USD",
-            "url": "https://site.example/pricing/",
-            "availability": "https://schema.org/InStock"
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD"
           },
           {
             "@type": "Offer",
-            "name": "Studio (Monthly)",
-            "price": "19.99",
-            "priceCurrency": "USD",
-            "url": "https://site.example/pricing/",
-            "availability": "https://schema.org/InStock"
-          }
-        ]
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://site.example/pricing/#breadcrumbs",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://site.example/"
+            "name": "Pro monthly",
+            "price": "7.99",
+            "priceCurrency": "USD"
           },
           {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Pricing",
-            "item": "https://site.example/pricing/"
+            "@type": "Offer",
+            "name": "Pro yearly",
+            "price": "79.90",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio monthly",
+            "price": "19.99",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio yearly",
+            "price": "199.90",
+            "priceCurrency": "USD"
           }
         ]
       },
       {
         "@type": "FAQPage",
-        "@id": "https://site.example/pricing/#faq",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "When do my cloud analyses reset?",
+            "name": "How do I cancel a Pro or Studio subscription?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Your monthly cloud allowance resets on each billing-cycle anniversary, whether you pay monthly or yearly. Unused cloud analyses do not roll over to the next cycle, and your free on-device analyses continue regardless of your cloud balance."
+              "text": "Cancel through your subscription account before the next renewal date to stop future recurring charges. Review the Refund and Cancellation Policy for how cancellation affects the current paid period. Keep the email used at checkout so the subscription can be matched to your account."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I cancel my subscription at any time?",
+            "name": "Can I get a refund for unused cloud generations?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Open your Account page and cancel in one step, with no reason required. You keep paid features until the end of the period you already paid for, and you are not charged again after that."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do refunds work?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "We refund duplicate charges, bills taken after a confirmed cancellation, and paid time lost to a service fault on our side, along with any withdrawal rights your local consumer law provides. Send the charge date and details through our Contact page."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does the free plan include any cloud analyses?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Free use runs entirely on your own device and never sends audio to our server. The stronger cloud model is available only on an active Pro or Studio subscription, with no free cloud trial or starter credits."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Will I be charged tax on my subscription?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Hosted checkout through Stripe calculates and shows any applicable sales tax or VAT before you confirm payment, based on your billing location. Your receipt lists the plan price and any tax charged."
+              "text": "Refund eligibility and any conditions for unused time or credits are set by the site's Refund Policy, not by a separate promise on this page. Submit the purchase details requested by that policy so the charge and billing period can be checked."
             }
           }
         ]

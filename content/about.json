@@ -1,58 +1,58 @@
 {
-  "title": "About Key Finder",
-  "description": "Learn how Key Finder helps musicians, DJs and producers estimate song keys and BPM in the browser, use the results and verify them by ear.",
+  "title": "Key Finder About: How the Tool Works & Who Runs It",
+  "description": "About Key Finder: an independent browser tool that estimates song key, BPM and Camelot codes on your device, plus optional paid cloud analysis.",
   "h1": "About Key Finder",
-  "heroText": "Key Finder helps musicians, DJs, producers and learners identify a track’s musical key and tempo so they can make practical decisions about mixing, arranging, practicing and studying music.",
+  "heroText": "Key Finder is for DJs, producers and singers who want a track's key and tempo without uploading a private audio file first. It returns a practical reading you can check by ear, label and use when preparing a set or session.",
   "ctas": [
     {
-      "label": "Find a song’s key",
+      "label": "Open the key finder",
       "href": "/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "how-it-works",
-      "title": "From audio file to musical estimate",
-      "body": "Select or drop an audio file into the Key Finder tool. Your browser processes the audio locally, then presents an estimated musical key, its relative key, a Camelot code and BPM. You can review the results, check how the key relationships fit your plans and copy the details you need. Because the analysis happens on your device, you can work with a local track without sending it to a remote analyzer for this workflow."
-    },
-    {
-      "id": "estimates-not-catalog",
-      "title": "Estimates from the audio, not a catalog lookup",
-      "body": "Key Finder estimates what it hears rather than retrieving an answer from a commercial song catalog. That makes it useful with personal files, DJ edits, remixes and material whose key is not already documented. Treat the result as an informed starting point, not a guarantee about every musical interpretation."
-    },
-    {
-      "id": "practical-uses",
-      "title": "Practical ways to use the results",
-      "body": "A key, relative key, Camelot code and tempo give you shared reference points for decisions you still need to make creatively:",
+      "id": "how-results-made",
+      "title": "How a result is made",
+      "body": "The free tool decodes a chosen audio file in your browser, so the recording stays on your device. It estimates pitch and tempo from the sound and returns the key, relative key, Camelot and Open Key values, BPM, a confidence cue, duration and playable waveform.",
       "items": [
         {
-          "title": "Harmonic DJ mixing",
-          "body": "Compare track keys, explore relative-key transitions and use tempo to plan a blend before committing it to a set."
+          "title": "Reading the answer",
+          "body": "The result estimates the key of a song alongside a relative-key candidate, so you can compare both against the bass and chords by ear rather than trusting a bare label."
         },
         {
-          "title": "Practice and music study",
-          "body": "Identify a likely starting key and tempo for practice, then check scale choices, voicings and rhythmic feel against the recording."
+          "title": "Harmonic and file labels",
+          "body": "A Camelot wheel code helps DJs choose neighbouring keys for harmonic mixing. CSV export saves results for a library spreadsheet, while TXT gives a plain-text record."
         },
         {
-          "title": "Remixing and sample compatibility",
-          "body": "See whether samples and source tracks appear to share compatible musical reference points before arranging or pitching them."
+          "title": "Key profiles in plain words",
+          "body": "Key profiles here means the major and minor tonal patterns compared during detection, not personal listener profiles built from your listening."
         },
         {
-          "title": "Transposition",
-          "body": "Use the estimated original key as a reference when moving a song into a range that suits your voice or instrument."
+          "title": "Formats and limits",
+          "body": "Local files such as MP3, WAV, M4A, AAC, OGG and FLAC are supported where your browser can decode them. Drum-only loops, heavy pitch modulation or very short clips can give an uncertain reading; clean full tracks are better to check."
+        },
+        {
+          "title": "Paid cloud path",
+          "body": "Paid Pro and Studio plans add cloud generations for a stronger read and send that chosen input to the site's server. Pro includes 250 cloud generations a month at $7.99 monthly; Studio includes 1000 at $19.99 monthly. Free device analysis remains separate."
         }
       ]
     },
     {
-      "id": "confirm-by-ear",
-      "title": "Confirm important decisions by ear",
-      "body": "Automatic key and BPM detection can be uncertain, especially with sparse tracks, ambient passages, pitch shifts, tempo changes or music with ambiguous harmony and rhythm. A song can also invite more than one reasonable harmonic interpretation. Listen to the result in context before making a mix, release, performance or arrangement decision that depends on it."
+      "id": "deliberate-omissions",
+      "title": "What it leaves out",
+      "body": "Key Finder identifies musical traits in an audio file you supply, not the recording's title or artist from an online catalogue. It also leaves out a built-in music store and social feed so the core job stays quick: choose a track, check the reading and export labels. For notation and code meanings, see the [Camelot wheel guide](/camelot-wheel/)."
     },
     {
-      "id": "policies-and-contact",
-      "title": "Your audio, the site and getting in touch",
-      "body": "The [Privacy Policy](/privacy/) explains how data is handled. For the site’s rules and related policies, read the [Terms](/terms/), [Cookie Policy](/cookies/) and [Refund Policy](/refund-policy/). If you have a question for the people behind Key Finder, you can reach them through the [Contact page](/contact/). Key Finder is for helping you start musical work with a useful reference—and with your ears making the final call."
+      "id": "who-runs-it",
+      "title": "Who runs Key Finder",
+      "body": "Key Finder is an independent site run by its owner. It is not affiliated with a DJ software brand or streaming catalogue. If you have a correction, privacy request or question about a paid plan, write through the [contact form for Key Finder](/contact/)."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "About Key Finder",
+    "url": "https://key-finder.co/about/"
+  }
 }

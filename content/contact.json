@@ -1,76 +1,52 @@
 {
   "title": "Contact Us | Key Finder",
-  "description": "Get help with a Key Finder result, a missing feature, a Pro or Studio subscription, billing or privacy request through our contact form.",
+  "description": "Reach Key Finder through the message form: report an audio key or BPM result that looks wrong, ask a billing or plan question, or request data deletion.",
   "h1": "Contact Key Finder",
-  "heroText": "Tell us what happened and what you expected. A short note with the right details helps us fix a wrong key reading, answer a billing question or handle a privacy request.",
+  "heroText": "Use the message form on this page to reach the owner of Key Finder. Messages are kept for the site owner, and replies go to the email address you include in your message. Tell us which page or file result you are writing about so we can act on it without a second round of questions.",
   "ctas": [
     {
-      "label": "Back to Key Finder",
-      "href": "/",
+      "label": "Jump to the message form",
+      "href": "/contact/",
       "primary": true
     }
   ],
   "sections": [
     {
       "id": "what-to-write",
-      "title": "How we can help",
-      "body": "Use the form on this page for anything about Key Finder. Messages go to the site owner, and the form keeps a copy so nothing gets lost.",
+      "title": "What to write about",
+      "body": "Each kind of request needs slightly different details. Choosing the matching group below helps the owner reproduce the issue or find the right record.",
       "items": [
         {
-          "title": "A result that looks wrong",
-          "body": "Include the file format, rough track length, the key or BPM you received, and the result you expected. Only send audio samples you have the right to share."
+          "title": "A wrong key or BPM result",
+          "body": "Give the file format and approximate length, the key, Camelot or BPM value the tool returned, and the key or tempo you expected from listening. Mention whether you used free browser analysis or a paid cloud generation."
         },
         {
           "title": "A missing feature or idea",
-          "body": "Tell us the DJ software, file format or workflow you use and what would make tagging faster."
+          "body": "Describe the music task you were trying to finish and what result would have helped, rather than naming only a button. Include the audio format or device browser involved if the workflow depends on them."
         },
         {
           "title": "A paid plan or billing question",
-          "body": "Use the email on your account and include the charge date. Do not send card numbers or full payment details."
+          "body": "Say which plan name is on your order and include the date of the charge. For refund terms and how cancellations work, read the [refund and cancellation policy](/refund-policy/) first so your message can reference the exact clause."
         },
         {
-          "title": "A privacy or deletion request",
-          "body": "Tell us which email address your account uses and whether you want your saved cloud history or account deleted."
+          "title": "Privacy or deletion requests",
+          "body": "State whether you want a copy or deletion of details tied to your contact messages or account email, and use the same email address those records belong to so the owner can verify the request."
         }
       ]
     },
     {
-      "id": "what-we-cannot-help-with",
-      "title": "What we cannot help with",
-      "body": "We cannot recover deleted audio, supply copyrighted music, guarantee a particular key reading, or answer for Tunebat, Mixed In Key, Moises, LimeWire or Jukeblocks. Key Finder is an independent site and is not affiliated with those brands."
+      "id": "reply-expectations",
+      "title": "When to expect an answer",
+      "body": "An independent owner reads and answers messages directly, so replies arrive after the message is reviewed rather than from a round-the-clock support desk. Complex audio cases that need a listening check or a payment lookup naturally take longer than a short question. Keep an eye on spam or junk folders for the reply."
     },
     {
-      "id": "quick-answers",
-      "title": "Quick answers",
-      "body": "For plan quotas and checkout, see [Pricing](/pricing/). For cancellations and refunds, see our [Refund Policy](/refund-policy/). For how audio and account data are handled, see our [Privacy Policy](/privacy/)."
+      "id": "out-of-scope",
+      "title": "What this site cannot help with",
+      "body": "Key Finder analyses audio you already supply and does not run a music catalogue. The owner cannot name an unidentified recording, supply or license copyrighted songs or stems, recover passwords for third-party music services, or track down lost physical hardware. General questions about key notation are better served by the [Camelot wheel mixing guide](/camelot-wheel/) than by a support message."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "@id": "https://site.example/contact/#webpage",
-        "url": "https://site.example/contact/",
-        "name": "Contact Us | Key Finder",
-        "description": "Get help with a Key Finder result, a missing feature, a Pro or Studio subscription, billing or privacy request through our contact form.",
-        "isPartOf": {
-          "@id": "https://site.example/#website"
-        }
-      },
-      {
-        "@type": "Organization",
-        "@id": "https://site.example/#organization",
-        "name": "Key Finder",
-        "url": "https://site.example/",
-        "contactPoint": [
-          {
-            "@type": "ContactPoint",
-            "contactType": "customer support",
-            "url": "https://site.example/contact/"
-          }
-        ]
-      }
-    ]
+    "@type": "ContactPage"
   }
 }

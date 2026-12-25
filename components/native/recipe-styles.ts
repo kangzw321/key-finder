@@ -1,6 +1,38 @@
-// The site's own visual recipe, written by the design stage and owned by the
-// site's engineer from then on. PageRenderer links it in every page's <head>.
-// The page's geometry is the platform's layout kit (app/frame.css); the site's
-// look is this recipe and the styles its engineer writes. Rules that fetch,
-// execute or cover the page are not allowed in it.
-export const recipeStyles: string = ":root{--background:#f4f7f8;--surface:#fff;--surface-alt:#d8eeeb;--text:#102a33;--muted:#3f5964;--accent:#77e0d5;--on-accent:#102a33;--line:#9cb5ba;--radius:22px;--radius-inner:14px;--heading-font:'Instrument Sans',Arial,sans-serif;--body-font:'Source Sans 3',Arial,sans-serif}html{background:var(--background);color:var(--text);font-family:var(--body-font);font-size:17px;line-height:1.6}body{background:var(--background)}h1,h2,h3,.brand-name{font-family:var(--heading-font);font-weight:650;letter-spacing:-.025em}a{color:var(--text);text-underline-offset:.2em}a:hover{color:#087f78}:focus-visible{outline:3px solid #087f78;outline-offset:4px}.ss-header,.ss-footer,.kf-header,.kf-footer{background:#0b3038;color:#f5f8f4}.brand-name{font-size:1.15rem}.ss-tool,.ss-plan,.ss-card{background:var(--surface);border-radius:var(--radius)}.ss-tool-part,.ss-card{background:var(--surface)}.ss-drop,.ss-field-control,input,select,textarea{border:2px solid var(--line);border-radius:var(--radius-inner);color:var(--text)}.ss-field-control,input,select,textarea{background:var(--surface-alt)}.ss-drop{background:var(--surface)}.ss-drop:hover,.ss-drop.is-dragover{background:#e9f0f1;border-color:#087f78}.ss-drop:active{background:var(--background);border-color:#087f78}input:hover,select:hover,textarea:hover{border-color:#087f78}input:focus,select:focus,textarea:focus{border-color:#087f78}.ss-primary{background:#087f78;color:#fff;border:2px solid #087f78;border-radius:12px;font-family:var(--heading-font);font-weight:650}.ss-primary:hover{background:#06635f;border-color:#06635f}.ss-primary:active{background:#05514d;border-color:#05514d}.ss-primary[aria-disabled=true],.ss-primary:disabled{background:#526f76;color:#fff;border-color:#89a4a8;opacity:1;cursor:not-allowed}.ss-secondary{background:var(--surface-alt);color:var(--text);border:2px solid var(--line);border-radius:12px}.ss-secondary:hover{background:#e9f0f1;border-color:#087f78;color:var(--text)}.ss-secondary:active{background:var(--background);border-color:#087f78}.play-pause[aria-pressed=true]{background:var(--background);border-color:#087f78;color:#087f78}.ss-secondary:disabled{opacity:.48;cursor:not-allowed}.result-values{color:#087f78}.result-values strong{font-family:var(--heading-font);font-variant-numeric:tabular-nums}.metric strong{font-family:var(--heading-font);font-size:clamp(2.25rem,5vw,4rem);font-weight:700;line-height:1;color:var(--text);font-variant-numeric:tabular-nums}.metric .label{display:block;color:var(--muted);font-size:.85rem}.camelot-value{font-family:var(--heading-font);font-size:clamp(3.5rem,8vw,6.5rem);font-weight:700;line-height:.9;color:#087f78}.progress-track{background:var(--surface-alt);border-radius:999px}.progress-track>*{background:var(--accent)}.tool-error{background:#fdebe9;color:#7c241d;border-left:4px solid #b3261e;border-radius:12px}.playing-only{display:none}html[data-state=result-playing] .playing-only{display:inline}html[data-state=result-playing] .paused-only{display:none}html[data-state=success] .result-values{animation:answer-in 260ms cubic-bezier(.3,0,.2,1)}@keyframes answer-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.kf-hero-shell{color:#f5f8f4}.ss-hero-title,.ss-hero p{color:#f5f8f4}.ss-hero-intro,.ss-hero-intro p{color:var(--text)}.kf-hero p{color:var(--text)}.kf-page-hero .kf-small a{color:inherit;text-decoration:underline;text-underline-offset:3px}.kf-contact-address{color:#f5f8f4}.kf-contact-address:hover,.kf-contact-address:focus-visible{color:#fff}.ss-flow p a:not(.ss-btn),.ss-faq-item a{text-decoration:underline;text-underline-offset:3px}.ss-tool,.ss-plan,.ss-card{color:var(--text)}.ss-header a,.ss-footer a,.ss-footer nav a,.kf-header a,.kf-footer a,.kf-footer nav a{color:#f5f8f4}.ss-header a:hover,.ss-footer a:hover,.ss-footer nav a:hover,.kf-header a:hover,.kf-footer a:hover,.kf-footer nav a:hover{color:#77e0d5}.ss-footer-bottom,.kf-footer-bottom{color:#c3d9d4}.ss-footer small a{text-decoration:underline;text-underline-offset:3px}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}";
+/* Generated from the site's approved visual recipe. The layout kit owns
+   geometry; this sheet and app/globals.css own the oxblood look. */
+export const recipeStyles: string = `
+:root {
+  color-scheme: light;
+  --background: #fffaf7;
+  --surface: #fffaf7;
+  --surface-alt: #f2e9e9;
+  --text: #2b1d24;
+  --muted: #69565f;
+  --accent: #ffc65c;
+  --on-accent: #311218;
+  --secondary: #8b1e3f;
+  --line: #d8c9ce;
+  --radius: 24px;
+}
+html, body { background: var(--background); color: var(--text); }
+html body { font-family: "Noto Sans", sans-serif; line-height: 1.65; }
+h1, h2, h3, .brand { font-family: "DM Sans", sans-serif; font-weight: 700; letter-spacing: -.025em; }
+::selection { background: var(--accent); color: var(--on-accent); }
+a { text-underline-offset: .2em; }
+.ss-primary { border: 0; border-radius: 12px; background: var(--accent); color: var(--on-accent); font-weight: 700; transition: background .2s ease, transform .2s ease; }
+.ss-primary:hover { background: #f2b63e; transform: translateY(-2px); }
+.ss-primary:active { background: #dba12e; transform: translateY(2px); }
+.ss-primary[aria-disabled=true], .ss-primary:disabled { opacity: .62; cursor: not-allowed; }
+.ss-secondary { border: 2px solid var(--secondary); border-radius: 12px; background: var(--surface); color: var(--text); transition: background .2s ease, transform .2s ease; }
+.ss-secondary:hover { background: #ead4d9; transform: translateY(-2px); }
+.ss-secondary:active { background: #dec0c8; transform: translateY(2px); }
+.ss-drop { border: 2px solid var(--secondary); border-radius: 14px; background: var(--background); }
+.ss-drop:hover, .ss-drop.drag-over { border: 3px solid var(--accent); background: var(--surface-alt); }
+input, select, textarea { border: 2px solid var(--secondary); border-radius: 10px; background: var(--background); color: var(--text); }
+input[type=range] { accent-color: var(--accent); }
+:focus-visible { outline: 3px solid var(--secondary); outline-offset: 3px; }
+.ss-faq { display: grid; gap: .75rem; }
+.ss-faq details { border-bottom: 0; padding: 1rem 1.25rem; }
+.result-key { color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+`;

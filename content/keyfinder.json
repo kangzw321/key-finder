@@ -1,138 +1,234 @@
 {
-  "title": "Keyfinder: What It Means & How to Find a Song's Key",
-  "description": "What a keyfinder is, how to use the Key Finder tool to detect a song's musical key, and when key vs BPM detection matters for DJs and producers.",
-  "h1": "Keyfinder: What It Means and How to Find a Song's Key",
-  "heroText": "A keyfinder is a tool that identifies the musical key of a song or audio file. Key Finder does this in your browser: open the tool, drop in a local audio file, and read the key, relative key, Camelot code, BPM and a confidence note — with all decoding done on your device, so nothing is uploaded. This page covers the music meaning of \"keyfinder\"; it is not about hardware key-finder devices.",
+  "title": "Key Finder: Keyfinder Guide to a Song's Key and BPM",
+  "description": "Use this keyfinder guide to understand musical key, relative key, Camelot and Open Key, run a reliable audio check, and verify key and BPM results by ear before mixing.",
+  "h1": "Keyfinder guide: how to find a song's key",
+  "heroText": "A keyfinder is a tool or method for identifying the tonal center of a song and expressing it in a label such as C major or A minor. For DJs, the useful answer combines that label with tempo and harmonic-mixing notation, then confirms the candidates against the actual recording. You can [analyze a local track](/) first and return here when a result looks ambiguous.",
   "ctas": [
     {
-      "label": "Find a song's key and BPM",
+      "label": "Find a track's key",
       "href": "/",
       "primary": true
     },
     {
-      "label": "Read the Camelot wheel guide",
-      "href": "/camelot-wheel/"
+      "label": "Explore the Camelot wheel",
+      "href": "/camelot-wheel/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "what-a-keyfinder-does",
-      "title": "What a keyfinder does",
-      "body": "A key is the tonal centre of a track: the note and scale that the harmony and melody return to. Knowing it tells you which notes and chords will sound right together when you blend, mash up or rearrange music.\n\nA keyfinder estimates that tonal centre directly from the audio. Feed it a file and it returns the most likely key rather than asking you to identify it by ear first. That matters when you are sorting a whole local library before a set and cannot audition every track at length.",
+      "id": "definition",
+      "title": "What musical key means",
+      "body": "Musical key describes the pitch center and scale pattern around which a passage feels resolved. The home or resting pitch is the tonic; the major or minor quality describes the scale's characteristic intervals and chord flavor.",
       "items": [
         {
-          "title": "Key, not title",
-          "body": "A keyfinder identifies the musical key of audio you already have. It does not identify the song title or artist from a recording — that is a different task."
-        },
-        {
-          "title": "The music meaning only",
-          "body": "\"Key finder\" can also mean a Bluetooth fob for locating lost house keys, or tools for recovering software license keys. Key Finder on this site is strictly the musical-key tool for DJs, producers and singers."
-        }
-      ]
-    },
-    {
-      "id": "how-the-tool-works",
-      "title": "How the Key Finder tool analyzes your file",
-      "body": "Key Finder is a single-page browser tool. There is nothing to install, no account and no upload step.\n\nThe audio is decoded **on your own device**. The tool reads the file in your browser, builds the tonal analysis from the decoded audio locally, and returns the result without the file ever leaving your machine. That keeps the workflow private and ad-free, and it works the same on desktop and mobile browsers.",
-      "items": [
-        {
-          "title": "Step 1: Open the tool",
-          "body": "Go to the [homepage tool](/). You will see the analysis screen with a file drop area — that is the whole interface you need."
-        },
-        {
-          "title": "Step 2: Drop in a local file",
-          "body": "Choose an audio file from your library. Because decoding happens locally, a clean, full-length file from your own collection is the best input — no link, stream or search query is needed."
-        },
-        {
-          "title": "Step 3: Read the result",
-          "body": "The analysis runs in the browser and returns the key, relative key, Camelot code, BPM and a confidence note. Nothing is uploaded at any point."
-        }
-      ]
-    },
-    {
-      "id": "reading-the-result",
-      "title": "Reading a result: keys, Camelot code and confidence",
-      "body": "Each result gives you a small set of linked facts. Learn what each one is for and the output reads itself.",
-      "items": [
-        {
-          "title": "Primary key (major or minor)",
-          "body": "The main answer: the tonal centre the tool detected, named with its mode — for example A minor or C major. The mode matters as much as the note: A minor and A major share a root but behave very differently in a mix."
+          "title": "Tonic and scale",
+          "body": "Calling a track A minor suggests A as a likely resting note and the A minor scale as a useful pitch reference. Individual melodies can still use chromatic notes outside that scale."
         },
         {
           "title": "Relative key",
-          "body": "The relative minor or major of the primary key — C major for A minor, or the reverse. Relative keys share the same notes, so the same slot on the Camelot wheel, which makes the relative switch one of the most reliable moves in a set."
+          "body": "A major key and a minor key built from the same collection of notes form a relative pair, a relationship explained in [relative key theory](https://en.wikipedia.org/wiki/Relative_key). Their different tonic notes make them sound distinct despite shared pitch material."
         },
         {
-          "title": "Camelot code",
-          "body": "The DJ shorthand for the key: a number from 1–12 plus A (minor) or B (major), such as 8A. Use it to find compatible neighbours with the [Camelot wheel guide](/camelot-wheel/)."
+          "title": "Parallel key",
+          "body": "Parallel major and minor share the same tonic name, such as C major and C minor, but use different third, sixth and seventh scale degrees. Do not confuse a parallel label with a relative candidate."
         },
         {
-          "title": "Confidence note",
-          "body": "For ambiguous tracks, the tool flags that the result is less certain rather than presenting a shaky answer as final. Treat a low-confidence result as a candidate to verify by ear, not as a settled answer."
+          "title": "BPM and pitch",
+          "body": "BPM measures tempo, not pitch. Two songs can share 124 BPM and sit in unrelated keys, or share F major while running at very different tempos; both coordinates matter when planning a set."
+        },
+        {
+          "title": "Camelot and Open Key",
+          "body": "Camelot and Open Key translate pitch relationships into DJ notation. The result field openKey is a string position for Open Key users, while the numeric-and-letter Camelot value suits wheel-based libraries."
+        }
+      ],
+      "table": {
+        "caption": "How each analysis field helps in a DJ workflow",
+        "columns": [
+          "Field",
+          "Meaning",
+          "Practical use"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Key",
+              "Estimated tonic note plus major or minor mode for the recording as a whole",
+              "Start a shortlist of compatible tracks and check melodic fit by ear"
+            ]
+          },
+          {
+            "cells": [
+              "relativeKey",
+              "Major or minor partner sharing the same scale notes but a different tonic",
+              "Test the alternate resolution when a track feels major in one section and minor in another"
+            ]
+          },
+          {
+            "cells": [
+              "Camelot",
+              "Number from 1 to 12 plus A or B position used on the Camelot wheel",
+              "Find adjacent positions for harmonic transitions without reading traditional key signatures"
+            ]
+          },
+          {
+            "cells": [
+              "openKey",
+              "Open Key notation for the same harmonic neighborhood in an alphanumeric DJ notation",
+              "Read compatibility alongside DJ software or hardware that displays Open Key labels"
+            ]
+          },
+          {
+            "cells": [
+              "BPM",
+              "Estimated number of beats per minute representing the track's underlying pulse",
+              "Plan tempo matching and spot half-time or double-time interpretations before sync"
+            ]
+          },
+          {
+            "cells": [
+              "Confidence",
+              "Cue showing how strongly the analysis favored its top interpretation over alternatives",
+              "Prioritize careful listening and section checks when the cue is modest"
+            ]
+          },
+          {
+            "cells": [
+              "Duration",
+              "Length of the decoded audio file measured from the recording itself",
+              "Confirm you analyzed the full track rather than a short preview or fragment"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "workflow",
+      "title": "Find and verify the key step by step",
+      "body": "Use a complete, legally obtained copy of the track with its original tuning and speed where possible. Run one clean analysis, then spend a minute testing the result on musical sections before tagging it.",
+      "steps": [
+        {
+          "title": "Prepare a clean file",
+          "body": "Choose a full master or release file rather than a radio edit cut off mid-phrase, a compressed voice memo or an excerpt of drums alone. Supported browser formats include MP3, WAV, M4A, AAC, OGG and FLAC. Keep the filename recognizable so exported notes remain traceable."
+        },
+        {
+          "title": "Run local browser analysis",
+          "body": "Open the [Key Finder home tool](/) and select the file. The browser decodes the complete file data into an audio buffer, a process described in [MDN's audio decoding reference](https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/decodeAudioData). Because the free analysis happens locally, the audio file itself is not sent to a server."
+        },
+        {
+          "title": "Read the tonal candidate",
+          "body": "Note the main key label, relative key and confidence cue together instead of copying only the first line. A modest cue or close competition between major and minor often points to harmony that moves between tonal centers or shares the same notes."
+        },
+        {
+          "title": "Test where the music rests",
+          "body": "Play the opening chord, a vocal sustain and the final resolution on the waveform. Hum the note that feels like home, then compare it with the tonic in the main and relative labels. Relative keys share chords, so notice which chord feels finished rather than merely present."
+        },
+        {
+          "title": "Check tempo on the grid",
+          "body": "Tap along or match the kick drum against your deck or DAW tempo display. If the reported BPM is roughly half or double your tapped pulse, decide which interpretation matches your beat grid and phrase counting before saving it."
+        },
+        {
+          "title": "Map and export the decision",
+          "body": "Convert the confirmed label to your preferred wheel notation and save it with BPM in your library notes. CSV suits a multi-track spreadsheet where columns can be sorted by energy or tempo; TXT is handy for a quick cue note beside a cue sheet."
         }
       ]
     },
     {
-      "id": "worked-example",
-      "title": "A worked example, from input to checked output",
-      "body": "Here is a complete pass using the tool's own output.\n\n**Input:** a house track from your library, loaded into the tool as a local file.\n\n**Output:** the result panel shows the primary key **A minor**, the relative key **C major**, the Camelot code **8A**, the BPM, and a normal confidence note — no ambiguity flag.\n\n**What to do with it:** write down 8A. In the wheel's terms, A minor and C major share slot 8, so the relative switch (8A ↔ 8B) is open to you, as are the adjacent slots 7A and 9A on the same ring. Cross-check the code against the track's chords: if the bass sits on A through the main groove and the pads resolve toward C major colourings, the detection lines up with what you hear.\n\n**If the confidence note had flagged ambiguity:** you would re-check with the checks below before trusting the code in a planned transition — the tool tells you when the answer needs a second look, and a two-minute ear check is faster than a clashing blend mid-set."
-    },
-    {
-      "id": "key-vs-bpm",
-      "title": "Key detection vs BPM detection: which answers what",
-      "body": "The two detections answer different questions, and confusing them is the most common beginner mistake.\n\n**Key tells you which notes and chords fit together.** Two tracks in compatible keys can overlap harmonically without clashing; two tracks in incompatible keys will fight even at the same tempo.\n\n**BPM tells you the tempo.** Matching BPM lets you beatmatch so the rhythms line up; it says nothing about whether the keys agree.\n\nDJs use both, for two different jobs: harmonic mixing (key) and beatmatching (BPM). A clean transition usually needs a compatible key *and* a matched tempo — one without the other still fails. Producers mashing up acapellas and instrumentals care about the same pair: the keys must agree even before the tempo does.",
+      "id": "limits",
+      "title": "When automatic labels need extra care",
+      "body": "Some recordings do not commit to one stable key for their full duration. Treat the label as a hypothesis and inspect the section where you plan to mix in or out, because that local passage matters most during an overlap.",
       "items": [
         {
-          "title": "Same key, different tempo",
-          "body": "Harmonically safe but rhythmically mismatched. Beatmatch or adjust tempo before blending."
+          "title": "Modulation",
+          "body": "A key change between verse and chorus can pull a whole-file estimate toward either section. Judge compatibility at the transition point, not only from a global label."
         },
         {
-          "title": "Same tempo, clashing keys",
-          "body": "Rhythmically locked but harmonically wrong. Tempo matching cannot rescue a key clash."
+          "title": "Ambient and drone music",
+          "body": "Music built from suspended intervals, fifths without thirds or slowly shifting textures may lack a clear major or minor cadence. A low-confidence result is informative here."
+        },
+        {
+          "title": "Percussion-heavy masters",
+          "body": "Tracks dominated by unpitched drums or sub-bass impacts can provide weak pitch evidence. Check whether any harmonic element is clear enough to anchor a key label at all."
+        },
+        {
+          "title": "Pitch-shifted edits",
+          "body": "Acapellas, sped-up edits and slowed-down versions change pitch along with or independently of tempo. Analyze the exact version that will appear in your set, not the original release."
         }
       ]
     },
     {
-      "id": "when-results-are-uncertain",
-      "title": "Practical checks when a result looks uncertain",
-      "body": "Automatic detection is a strong first pass, not a verdict. Two habits remove almost all bad surprises.",
+      "id": "harmonic-mixing",
+      "title": "From key label to a smooth mix",
+      "body": "Once you trust the pitch reading, use notation to organize options rather than to dictate the only acceptable transition. Adjacent Camelot positions and relative pairs offer starting points, while melody and phrasing decide whether the blend actually sounds good.",
       "items": [
         {
-          "title": "Analyze a clear full-track section",
-          "body": "Intros and breakdowns often avoid the tonal centre — a sparse intro may sit on one chord, and a breakdown may drop the bass entirely. If the flagged result came from a section like that, analyze again with the main groove of the track in mind, where bass and harmony state the key most clearly."
+          "title": "Same position",
+          "body": "Tracks in the same Camelot position share compatible tonal material and often layer melodies cleanly, provided their arrangements do not crowd the same frequency range."
         },
         {
-          "title": "Confirm the detected key by ear",
-          "body": "Play the track and hum or play the detected root note against the main section. If it feels like home, the detection holds; if the harmony keeps pulling somewhere else, trust your ears and re-check. Ambiguous results are exactly the ones worth this test."
+          "title": "Neighbouring positions",
+          "body": "Moving one step around the wheel is a common way to preserve harmonic flow. Read the full rules on the [Camelot wheel guide](/camelot-wheel/) before planning longer sequences."
         },
         {
-          "title": "Prefer clear audio",
-          "body": "Heavily compressed, clipped or very noisy files give pitch analysis less to work with. Use the best-quality copy of the track you have."
+          "title": "Energy and feel",
+          "body": "A technically compatible key can still flatten a set if the next record has the wrong arrangement density. Cloud-enhanced plans with energy and danceability tags are optional; compare current tiers on [Pricing](/pricing/) only if local labels are not enough."
         }
       ]
     },
     {
-      "id": "try-it-on-your-library",
-      "title": "Try it on your own library",
-      "body": "The fastest way to understand what a keyfinder returns is to run one. Open the tool and [find a song's key and BPM](/) from a file on your device — private, ad-free, no upload.\n\nWhen you have a result, open the [Camelot wheel guide](/camelot-wheel/) to turn the code into a mixing plan: read the number and letter, find the same-slot relative switch, and rehearse a path through compatible neighbours before your next set."
+      "id": "try-it",
+      "title": "Put the method on a real track",
+      "body": "Open Key Finder, choose a complete song and check its key and BPM against your ears."
     }
   ],
   "faq": [
     {
-      "question": "Does the tool upload my audio anywhere?",
-      "answer": "No. Decoding and analysis happen on your device in the browser, so the file never leaves your machine. There is no upload step and no account required."
+      "question": "Does pitch shifting change a song's key?",
+      "answer": "Yes. Raising pitch by a semitone shifts every note up one semitone, so a C major recording becomes C-sharp major if all pitched material moves together. Shifting by twelve semitones returns to the same note names an octave higher. Time-stretching without pitch correction changes key; pitch-preserving tempo change does not."
     },
     {
-      "question": "What file should I analyze for the most reliable key?",
-      "answer": "A clean, full-length copy of the track from your own library. Analyze the main section where bass and harmony are present, rather than an intro or breakdown that avoids stating the tonal centre."
+      "question": "How is a parallel key different from a relative key?",
+      "answer": "A parallel pair shares the tonic note name, such as D major and D minor, but changes scale degrees to alter major or minor color. A relative pair shares the notes of the scale and key signature, such as D major and B minor, while changing which note acts as the tonal center."
     },
     {
-      "question": "The tool flagged my track as ambiguous — is the result wrong?",
-      "answer": "Not necessarily, but it is less certain. Confirm it by ear: play the track, sound the detected root note against the main section, and listen for whether it feels like the tonal home. If it does, trust it; if not, re-check with a clearer section."
+      "question": "Why do two analyzers sometimes report different keys?",
+      "answer": "Different analyzers weight bass notes, chords, melody and later sections differently, and they may summarize the whole file rather than the chorus alone. Relative major and minor confusion is especially common because both use the same notes. Compare confidence cues and listen for the tonic at cadences before choosing which label to store."
     },
     {
-      "question": "Why do I need the key if I already know the BPM?",
-      "answer": "BPM only matches tempo. Two tracks can be beatmatched perfectly and still clash harmonically. Key tells you whether the notes and chords fit together, which is the other half of a clean DJ transition."
+      "question": "Should I tag an intro key or the main key?",
+      "answer": "Tag the main key for broad library compatibility, and make a separate cue or transition note for a long drum intro, breakdown or modulated outro. During mixing you overlap specific passages, so knowing where the introduction sits tonally can prevent a sour first overlap even when the main body matches perfectly."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Keyfinder guide: how to find a song's key",
+        "url": "https://key-finder.co/keyfinder/",
+        "inLanguage": "en",
+        "author": {
+          "@type": "Organization",
+          "name": "Key Finder"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Key Finder"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does pitch shifting change a song's key?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Raising pitch by a semitone shifts every note up one semitone, so a C major recording becomes C-sharp major if all pitched material moves together. Shifting by twelve semitones returns to the same note names an octave higher. Time-stretching without pitch correction changes key; pitch-preserving tempo change does not."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

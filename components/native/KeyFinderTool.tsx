@@ -26,8 +26,8 @@ function Wheel({ result }: { result: AnalysisResult }) {
       <svg className="kf-wheel" viewBox="0 0 300 300" role="img" aria-labelledby="kf-wheel-title kf-wheel-desc">
         <title id="kf-wheel-title">{result.key}, {result.camelot}</title>
         <desc id="kf-wheel-desc">The detected key is in the centre. Compatible relative and adjacent keys are highlighted around the dial.</desc>
-        <circle cx="150" cy="150" r="137" fill="#f5f7f8" stroke="#12252e" strokeWidth="2" />
-        <circle cx="150" cy="150" r="76" fill="#ffffff" stroke="#b8c7ce" strokeWidth="2" />
+        <circle cx="150" cy="150" r="137" fill="#462c3d" stroke="#9fd8cb" strokeWidth="2" />
+        <circle cx="150" cy="150" r="76" fill="#321f2b" stroke="#654457" strokeWidth="2" />
         {cells.map((cell) => {
           const radians = (cell.angle * Math.PI) / 180;
           const x = 150 + Math.cos(radians) * 106;
@@ -36,14 +36,14 @@ function Wheel({ result }: { result: AnalysisResult }) {
           const near = compatible.has(cell.code);
           return (
             <g key={cell.code}>
-              <circle cx={x} cy={y} r={active ? 23 : 19} fill={active ? "#008f88" : near ? "#e5f5f4" : "#ffffff"} stroke={active || near ? "#00706c" : "#b8c7ce"} strokeWidth="2" />
-              <text x={x} y={y + 5} textAnchor="middle" fontSize={active ? 17 : 14} fontWeight="700" fill={active ? "#ffffff" : "#12252e"}>{cell.code}</text>
+              <circle cx={x} cy={y} r={active ? 23 : 19} fill={active ? "#ffd166" : near ? "#9fd8cb" : "#56394b"} stroke={active || near ? "#fff7ed" : "#9c7b8e"} strokeWidth="2" />
+              <text x={x} y={y + 5} textAnchor="middle" fontSize={active ? 17 : 14} fontWeight="700" fill={active || near ? "#321f2b" : "#fff7ed"}>{cell.code}</text>
             </g>
           );
         })}
-        <text x="150" y="139" textAnchor="middle" fontSize="13" fill="#47636f">Detected key</text>
-        <text x="150" y="167" textAnchor="middle" fontSize="23" fontWeight="750" fill="#12252e">{result.key}</text>
-        <text x="150" y="190" textAnchor="middle" fontSize="14" fontWeight="700" fill="#00706c">{result.camelot} · {result.openKey}</text>
+        <text x="150" y="139" textAnchor="middle" fontSize="13" fill="#e1cbd8">Detected key</text>
+        <text x="150" y="167" textAnchor="middle" fontSize="23" fontWeight="750" fill="#fff7ed">{result.key}</text>
+        <text x="150" y="190" textAnchor="middle" fontSize="14" fontWeight="700" fill="#ffd166">{result.camelot} · {result.openKey}</text>
       </svg>
       <figcaption>Camelot neighbours for this result: relative, +1 and −1.</figcaption>
     </figure>
@@ -63,7 +63,7 @@ function Player({ url, strings }: { url: string; strings: Strings }) {
     } else { audio.pause(); setPlaying(false); }
   };
   return (
-    <div className="kf-player">
+    <div className="kf-player" data-playback>
       <audio
         ref={audioRef}
         src={url}
@@ -225,20 +225,10 @@ export default function KeyFinderTool({ strings }: { content?: PageContent; conf
     >
       <div className={`kf-workspace${result ? " has-result" : ""}`}>
         <div className="kf-input-column">
-          <input ref={inputRef} id="kf-file" className="kf-file-input" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" disabled={working} data-primary-upload="true" data-tool-input="audio" aria-label="Choose an audio file" onChange={(event) => choose(event.target.files?.[0] ?? null)} />
-          <label
+          <input ref={inputRef} id="kf-file" className="kf-file-input" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" disabled={working} data-primary-upload="true" data-tool-input="audio-file" aria-label="Choose an audio file" onChange={(event) => choose(event.target.files?.[0] ?? null)} />
+          <div
             className="ss-drop kf-dropzone"
-            htmlFor="kf-file"
-            role="button"
-            tabIndex={working ? -1 : 0}
-            aria-disabled={working || undefined}
             data-over={over || undefined}
-            onKeyDown={(event) => {
-              if (!working && (event.key === "Enter" || event.key === " ")) {
-                event.preventDefault();
-                inputRef.current?.click();
-              }
-            }}
             onDragOver={(event) => { event.preventDefault(); if (!working) setOver(true); }}
             onDragLeave={() => setOver(false)}
             onDrop={(event) => {
@@ -247,9 +237,21 @@ export default function KeyFinderTool({ strings }: { content?: PageContent; conf
               if (!working) choose(event.dataTransfer.files?.[0] ?? null);
             }}
           >
-            <span className="kf-choose">{file ? "Choose a different song" : "Choose an audio file"}</span>
+            <label
+              className="kf-choose"
+              htmlFor="kf-file"
+              role="button"
+              tabIndex={working ? -1 : 0}
+              aria-disabled={working || undefined}
+              onKeyDown={(event) => {
+                if (!working && (event.key === "Enter" || event.key === " ")) {
+                  event.preventDefault();
+                  inputRef.current?.click();
+                }
+              }}
+            >{file ? "Choose a different song" : "Choose an audio file"}</label>
             <span className="kf-hint">{file ? `${file.name} · ${(file.size / 1024 / 1024).toFixed(1)} MB` : "or choose an audio file from your device"}</span>
-          </label>
+          </div>
           {working ? (
             <div className="kf-progress" data-state="working" role="status" aria-label="Analysis progress">
               <div className="kf-progress-heading"><strong>{progress.message}</strong><span>{Math.round(progress.progress * 100)}%</span></div>
@@ -284,6 +286,7 @@ export default function KeyFinderTool({ strings }: { content?: PageContent; conf
                 <div><span>Camelot</span><strong>{result.camelot}</strong><small>{result.openKey} Open Key</small></div>
                 <div><span>Tempo</span><strong>{`${result.bpm} BPM`}</strong><small>{result.bpmConfidence}% confidence</small></div>
                 <div><span>Relative</span><strong>{result.relativeKey}</strong><small>shares the key signature</small></div>
+                <div><span>Duration</span><strong>{Math.floor(result.durationSeconds / 60)}:{Math.floor(result.durationSeconds % 60).toString().padStart(2, "0")}</strong><small>decoded audio</small></div>
               </div>
               <Player url={url} strings={strings} />
             </div>
@@ -297,8 +300,8 @@ export default function KeyFinderTool({ strings }: { content?: PageContent; conf
               <ul>{result.keyAlternatives.map((item) => <li key={item.key}><span>{item.key} · {item.camelot}</span><strong>{Math.round(item.share * 100)}%</strong></li>)}</ul>
             </details>
             <div className="kf-result-actions">
-              <button type="button" className="kf-secondary" data-shipsite-export data-tool-download onClick={() => download("csv")}>Download CSV</button>
-              <button type="button" className="kf-secondary" data-shipsite-export data-tool-download onClick={() => download("txt")}>Download TXT</button>
+              <button type="button" className="kf-secondary" data-shipsite-export data-tool-download onClick={() => download("csv")}>Export CSV</button>
+              <button type="button" className="kf-secondary" data-shipsite-export data-tool-download onClick={() => download("txt")}>Export TXT</button>
               <button type="button" className="kf-copy" onClick={async () => { await navigator.clipboard.writeText(resultAsText(result, file.name)); setCopied(true); }}>{copied ? "Copied" : "Copy result"}</button>
             </div>
             <p className="kf-local-note">{strings.local} Need saved history and batch exports? <a href="/pricing/">See Pro and Studio</a>.</p>

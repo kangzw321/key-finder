@@ -10,7 +10,10 @@ const nextConfig: NextConfig = {
     root: process.cwd(),
   },
   experimental: {
-    cpus: 2,
+    // Static export starts a second worker pool after page generation. Keep
+    // that pool serial so low-memory build runners cannot be exhausted by
+    // multiple export workers processing the route graph concurrently.
+    cpus: 1,
   },
   images: {
     unoptimized: true,

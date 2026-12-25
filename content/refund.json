@@ -1,81 +1,76 @@
 {
-  "title": "Key Finder Refund & Cancellation Policy",
-  "description": "Learn how to cancel a Key Finder Pro or Studio subscription, how renewals and refunds work, and how to request a billing review.",
-  "h1": "Refund and cancellation policy",
-  "heroText": "This policy explains how to cancel a Key Finder Pro or Studio subscription, how renewals and refunds work, and how to ask us to review a charge. Free local analysis costs nothing and never requires payment details.",
+  "title": "Key Finder Refunds: Cancellation & Request Help",
+  "description": "Need Key Finder refunds help? See what billing details to gather, how to submit a cancellation or refund request and how follow-up checks work.",
+  "h1": "Refunds and cancellation help",
+  "heroText": "Use this page when you want to act on a charge rather than read the full policy. Key Finder handles refund and cancellation requests through its contact form, and giving clear billing details makes a review faster to complete.",
   "ctas": [
     {
-      "label": "View plan details",
-      "href": "/pricing/",
-      "primary": true
-    },
-    {
-      "label": "Contact support",
+      "label": "Start a refund request",
       "href": "/contact/",
-      "primary": false
+      "primary": true
     }
   ],
   "sections": [
     {
-      "id": "cancel-your-plan",
-      "title": "Cancel your plan",
-      "body": "You can cancel a monthly or annual subscription at any time from your account. Cancelling stops future renewals; it does not cut off the period you already paid for.",
+      "id": "prepare-details",
+      "title": "Gather payment details",
+      "body": "Before writing, find the receipt or bank statement line for the payment. Send only the details needed to locate the order.",
+      "items": [
+        {
+          "title": "Plan and billing period",
+          "body": "Say whether the charge was for Pro or Studio and whether it appeared monthly or yearly on your statement."
+        },
+        {
+          "title": "Purchase context",
+          "body": "Include the purchase email, approximate charge date, amount and currency, plus whether you are asking to cancel renewal, obtain a refund or both."
+        },
+        {
+          "title": "Never send card secrets",
+          "body": "Do not paste a full card number, security code, password or sign-in code into the message form."
+        }
+      ]
+    },
+    {
+      "id": "submit-request",
+      "title": "Send one clear request",
+      "body": "Describe the outcome you want in the first two sentences, then add the billing facts. One complete message is easier to match than several fragments.",
       "steps": [
         {
-          "title": "Open your subscription confirmation",
-          "body": "When paid plans become available, use the cancellation link in your subscription confirmation to see your current plan and next renewal date."
+          "title": "State the action",
+          "body": "Example: cancel my Studio renewal and review the latest charge, or review a charge I do not recognise as a duplicate."
         },
         {
-          "title": "Cancel in billing settings",
-          "body": "Open the billing portal from your account and choose Cancel subscription. Confirm the cancellation to stop the next automatic charge."
+          "title": "Add evidence",
+          "body": "Quote the receipt date and transaction reference shown by your receipt or statement, with unrelated purchases redacted."
         },
         {
-          "title": "Use remaining allowance",
-          "body": "You keep your remaining monthly cloud analyses until the paid period ends. After that, your account returns to free local analysis."
+          "title": "Explain the issue",
+          "body": "If the problem involves a tool result or account access rather than the billing date alone, describe what happened and what you expected."
         }
       ]
     },
     {
-      "id": "refund-terms",
-      "title": "Refund terms",
-      "body": "Paid plans add a monthly allowance of cloud analyses to your account as soon as payment succeeds. Because that allowance is available immediately, we apply these rules:",
-      "items": [
-        {
-          "title": "Renewals and partial periods",
-          "body": "We do not issue prorated refunds for part of a billing period or for unused cloud analyses after a renewal charge. Cancel before your renewal date to avoid the next charge."
-        },
-        {
-          "title": "Monthly allowance resets",
-          "body": "Cloud analyses reset on each billing date. Unused cloud analyses do not roll over to the next month and have no cash value."
-        },
-        {
-          "title": "Billing errors",
-          "body": "If you were charged twice, billed the wrong amount, or paid for cloud analyses that failed to run on our server, we will verify the issue and refund the erroneous charge."
-        },
-        {
-          "title": "Statutory consumer rights",
-          "body": "If the laws of your country or region give you a mandatory cancellation or refund right, this policy does not limit those rights."
-        }
-      ]
+      "id": "after-sending",
+      "title": "After you write",
+      "body": "Keep your sent message and any confirmation reply. If you later find a receipt or cancellation confirmation, reply with that record attached as a copy of its details rather than opening unrelated new requests. A refund approved after review is returned through the original payment route where supported; your bank controls posting time. For policy conditions, see [refund and cancellation terms](/refund-policy/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What if the statement descriptor does not look familiar?",
+      "answer": "Card statements sometimes abbreviate a merchant name or show a payment processor's descriptor. Send the exact descriptor text, date and amount through the contact form so the charge can be matched without guessing."
     },
     {
-      "id": "request-a-review",
-      "title": "Request a billing review",
-      "body": "To ask about a charge or report a billing error, send a message through the [contact form](/contact/). We review every billing request and reply with the outcome. To learn about the tool these policies apply to, read [About Key Finder](/about/).",
-      "items": [
-        {
-          "title": "What to include",
-          "body": "Give us the email address on your account, the charge date and amount, whether you are on Pro or Studio, and a short description of the problem."
-        },
-        {
-          "title": "For failed analyses",
-          "body": "If a paid cloud analysis went wrong, include the file name, roughly when you ran it and what happened so we can check what occurred."
-        },
-        {
-          "title": "Plan prices and terms",
-          "body": "Current prices are listed on the [pricing page](/pricing/), and the [terms of service](/terms/) govern all paid subscriptions."
-        }
-      ]
+      "question": "Can I ask about a subscription after using part of the month?",
+      "answer": "Yes. Usage during the billing period is part of the review and should be described honestly. Submitting a request does not by itself promise a full or partial refund."
+    },
+    {
+      "question": "How do I check whether my request was received?",
+      "answer": "Keep the confirmation shown after the form submission and use the contact form again only if you have had no reply after a reasonable working period. Quote the approximate date of your first message so it can be found."
+    },
+    {
+      "question": "Does a refund request stop my card from being used elsewhere?",
+      "answer": "No. A request to Key Finder concerns the identified subscription. If you believe card details were stolen or used without permission, also contact your bank or card issuer directly."
     }
   ],
   "schema": {
@@ -83,32 +78,45 @@
     "@graph": [
       {
         "@type": "WebPage",
-        "@id": "https://site.example/refund/#webpage",
-        "url": "https://site.example/refund/",
-        "name": "Key Finder Refund & Cancellation Policy",
-        "description": "Learn how to cancel a Key Finder Pro or Studio subscription, how renewals and refunds work, and how to request a billing review.",
-        "isPartOf": {
-          "@id": "https://site.example/#website"
-        },
-        "publisher": {
-          "@id": "https://site.example/#organization"
-        },
-        "inLanguage": "en"
+        "name": "Key Finder Refunds: Cancellation & Request Help",
+        "url": "https://key-finder.co/refund/"
       },
       {
-        "@type": "WebSite",
-        "@id": "https://site.example/#website",
-        "url": "https://site.example/",
-        "name": "Key Finder",
-        "publisher": {
-          "@id": "https://site.example/#organization"
-        }
-      },
-      {
-        "@type": "Organization",
-        "@id": "https://site.example/#organization",
-        "name": "Key Finder",
-        "url": "https://site.example/"
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What if the statement descriptor does not look familiar?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Card statements sometimes abbreviate a merchant name or show a payment processor's descriptor. Send the exact descriptor text, date and amount through the contact form so the charge can be matched without guessing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I ask about a subscription after using part of the month?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Usage during the billing period is part of the review and should be described honestly. Submitting a request does not by itself promise a full or partial refund."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I check whether my request was received?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Keep the confirmation shown after the form submission and use the contact form again only if you have had no reply after a reasonable working period. Quote the approximate date of your first message so it can be found."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does a refund request stop my card from being used elsewhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. A request to Key Finder concerns the identified subscription. If you believe card details were stolen or used without permission, also contact your bank or card issuer directly."
+            }
+          }
+        ]
       }
     ]
   }
