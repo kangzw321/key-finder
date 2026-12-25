@@ -11,11 +11,12 @@ export function SiteHeader({ config }: { config: SiteConfig; currentPath?: strin
     const current = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
     return <Link key={item.href} href={item.href} aria-current={current ? "page" : undefined}>{item.label}</Link>;
   });
-  const more = (config.navGroups || []).map((group) => <details key={group.label}><summary>{group.label}</summary>{group.links.map((item) => {
+  const group = config.navGroups?.[0];
+  const more = (group?.items || []).map((item) => {
     const current = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
     return <Link key={item.href} href={item.href} aria-current={current ? "page" : undefined}>{item.label}</Link>;
-  })}</details>);
-  return <Header className="kf-header" brand={<Link href="/" className="kf-brand"><img src={config.brandLogo || "/favicon.svg"} width="36" height="36" alt="" /><span>{config.brandName}</span></Link>} links={<>{links}</>} more={more} menuLabel="Menu" />;} width="36" height="36" alt="" /><span>{config.brandName}</span></Link>} links={<>{links}</>} menuLabel="Menu" />;
+  });
+  return <Header className="kf-header" brand={<Link href="/" className="kf-brand"><img src={config.brandLogo || "/favicon.svg"} width="36" height="36" alt="" /><span>{config.brandName}</span></Link>} links={<>{links}</>} group={group ? { label: group.label, links: <>{more}</> } : undefined} menuLabel="Menu" />;
 }
 
 export function SiteFooter({ config }: { config: SiteConfig }) {
