@@ -275,11 +275,38 @@ export default function KeyFinderTool({ strings }: { content?: PageContent; conf
             {file ? <span className="kf-primary-hint">{strings.local}</span> : null}
           </div>
           {state === "error" && error ? (
-            <p className="kf-error" role="alert" data-tool-output="local-audio-key-analysis" data-state="error">{error}</p>
+            <div className="kf-error-panel" data-tool-output="local-audio-key-analysis" data-state="error">
+              <p className="kf-error" role="alert">{error}</p>
+              <button className="kf-retry" type="button" onClick={() => {
+                activeRunRef.current += 1;
+                if (url) URL.revokeObjectURL(url);
+                setFile(null);
+                setResult(null);
+                setUrl("");
+                setState("empty");
+                setError("");
+                setErrorCode("");
+                setCopied(false);
+                if (inputRef.current) {
+                  inputRef.current.value = "";
+                  inputRef.current.focus();
+                }
+              }}>Choose another</button>
+            </div>
           ) : null}
         </div>
         {result && file ? (
           <div className="kf-result" ref={resultRef} data-tool-output="local-audio-key-analysis" data-state="success" tabIndex={-1}>
+            <div className="kf-result-actions">
+              <button type="button" className="kf-secondary" data-shipsite-export data-tool-download onClick={() => download("csv")}>Export CSV</button>
+              <button type="button" className="kf-secondary" data-shipsite-export data-tool-download onClick={() => download("txt")}>Export TXT</button>
+              <button type="button" className="kf-copy" onClick={async () => { await navigator.clipboard.writeText(resultAsText(result, file.name)); setCopied(true); }}>{copied ? "Copied" : "Copy result"}</button>
+            </div>
+            {result.notice === "insufficient" ? (
+              <p className="kf-analysis-note" role="status">Too little usable audio was decoded for a musical estimate. C major and 120 BPM are neutral local defaults, not measured content.</p>
+            ) : result.notice === "short" ? (
+              <p className="kf-analysis-note" role="status">This track is very short, so its key and tempo estimates may be unreliable.</p>
+            ) : null}
             <div className="kf-result-summary">
               <div className="kf-key-lockup"><span>Detected key</span><strong>{result.key}</strong><small>{result.keyConfidence}% key confidence</small></div>
               <div className="kf-readouts">
@@ -299,16 +326,10 @@ export default function KeyFinderTool({ strings }: { content?: PageContent; conf
               <summary>Alternative key readings</summary>
               <ul>{result.keyAlternatives.map((item) => <li key={item.key}><span>{item.key} · {item.camelot}</span><strong>{Math.round(item.share * 100)}%</strong></li>)}</ul>
             </details>
-            <div className="kf-result-actions">
-              <button type="button" className="kf-secondary" data-shipsite-export data-tool-download onClick={() => download("csv")}>Export CSV</button>
-              <button type="button" className="kf-secondary" data-shipsite-export data-tool-download onClick={() => download("txt")}>Export TXT</button>
-              <button type="button" className="kf-copy" onClick={async () => { await navigator.clipboard.writeText(resultAsText(result, file.name)); setCopied(true); }}>{copied ? "Copied" : "Copy result"}</button>
-            </div>
             <p className="kf-local-note">{strings.local} Need saved history and batch exports? <a href="/pricing/">See Pro and Studio</a>.</p>
           </div>
         ) : null}
       </div>
-      {state === "error" ? <button className="kf-retry" type="button" onClick={() => { setState(file ? "ready" : "empty"); setError(""); inputRef.current?.focus(); }}>{file ? "Choose another file or try again" : "Choose a song"}</button> : null}
     </ToolFrame>
     </div>
   );

@@ -20,6 +20,7 @@ export interface AnalysisResult {
   channels: number;
   keyConfidence: number;
   bpmConfidence: number;
+  notice?: "short" | "insufficient";
   keyAlternatives: KeyCandidate[];
   compatible: Array<{ key: string; camelot: string; relation: string }>;
 }
@@ -242,15 +243,38 @@ function tempoFromEnvelope(envelope: number[], framesPerSecond: number): { bpm: 
 
 const yieldToBrowser = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
 
+function insufficientAnalysis(
+  input: { samples: Float32Array; sampleRate: number; channels: number },
+  onProgress: (progress: AnalysisProgress) => void,
+): AnalysisResult {
+  onProgress({ stage: "complete", progress: 1, message: "Local analysis complete." });
+  return {
+    key: "C major",
+    relativeKey: relativeKey(0, "major"),
+    camelot: CAMELOT["C major"],
+    openKey: OPEN_KEYS["8B"],
+    bpm: 120,
+    durationSeconds: input.samples.length / input.sampleRate,
+    sampleRate: input.sampleRate,
+    channels: input.channels,
+    keyConfidence: 0,
+    bpmConfidence: 0,
+    notice: "insufficient",
+    keyAlternatives: [],
+    compatible: camelotNeighbors("8B"),
+  };
+}
+
 export async function analyzePcm(
   input: { samples: Float32Array; sampleRate: number; channels: number },
   onProgress: (progress: AnalysisProgress) => void,
   shouldCancel: () => boolean = () => false,
 ): Promise<AnalysisResult> {
-  if (!input.samples.length || !Number.isFinite(input.sampleRate) || input.sampleRate <= 0) throw new Error("insufficient");
+  if (!Number.isFinite(input.sampleRate) || input.sampleRate <= 0) throw new Error("insufficient");
+  if (!input.samples.length) return insufficientAnalysis(input, onProgress);
   const targetRate = Math.min(22050, input.sampleRate);
   const outputLength = Math.max(1, Math.floor((input.samples.length * targetRate) / input.sampleRate));
-  const samples = input.sampleRate === targetRate ? input.samples : new Float32Array(outputLength);
+  let samples = input.sampleRate === targetRate ? input.samples : new Float32Array(outputLength);
   if (samples !== input.samples) {
     for (let i = 0; i < outputLength; i += 1) {
       const position = (i * input.sampleRate) / targetRate;
@@ -260,7 +284,14 @@ export async function analyzePcm(
     }
   }
   const durationSeconds = input.samples.length / input.sampleRate;
-  if (durationSeconds < 0.75) throw new Error("insufficient");
+  const size = 4096;
+  const hop = Math.max(256, 2 ** Math.round(Math.log2(targetRate * 0.1)));
+  const minimumAnalysisLength = Math.max(Math.ceil(targetRate * 0.75), size + 2 * hop, 1024 + 11 * 256);
+  if (samples.length < minimumAnalysisLength) {
+    const padded = new Float32Array(minimumAnalysisLength);
+    padded.set(samples);
+    samples = padded;
+  }
   let sumSquares = 0;
   let peak = 0;
   const energyStride = Math.max(1, Math.floor(samples.length / 100000));
@@ -271,7 +302,7 @@ export async function analyzePcm(
     energyCount += 1;
   }
   const rms = Math.sqrt(sumSquares / Math.max(1, energyCount));
-  if (peak < 0.0001 || rms < 0.00005) throw new Error("insufficient");
+  if (peak < 0.0001 || rms < 0.00005) return insufficientAnalysis(input, onProgress);
 
   // Chroma windows are deliberately long for pitch resolution, so tempo gets
   // its own short-window spectral-flux envelope instead of sharing them.
@@ -279,8 +310,6 @@ export async function analyzePcm(
   const envelope = tempoEnvelope.values;
   const tempoHop = tempoEnvelope.hop;
 
-  const size = 4096;
-  const hop = Math.max(256, 2 ** Math.round(Math.log2(targetRate * 0.1)));
   const window = new Float64Array(size);
   for (let i = 0; i < size; i += 1) window[i] = 0.5 - 0.5 * Math.cos((2 * Math.PI * i) / (size - 1));
   const fft = makeFft(size);
@@ -354,9 +383,9 @@ export async function analyzePcm(
       await yieldToBrowser();
     }
   }
-  if (frameCount < 3 || envelope.length < 12) throw new Error("insufficient");
-  let chromaTotal = chroma.reduce((a, b) => a + b, 0);
-  if (!chromaTotal) throw new Error("insufficient");
+  if (frameCount < 3 || envelope.length < 12) return insufficientAnalysis(input, onProgress);
+  const chromaTotal = chroma.reduce((a, b) => a + b, 0);
+  if (!chromaTotal) return insufficientAnalysis(input, onProgress);
   const normalizedChroma = Array.from(chroma, (value) => value / chromaTotal);
   const candidates: KeyCandidate[] = [];
   for (let root = 0; root < 12; root += 1) {
