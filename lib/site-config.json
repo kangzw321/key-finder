@@ -6,848 +6,436 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Key Finder: Free Song Key, BPM & Camelot Detector",
-    "description": "Key Finder is a free browser tool for song key, relative key, Camelot, Open Key and BPM. Analyze local audio on your device with no sign-in, then review and export.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Key Finder",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "4699c3563937a5ecbcd20646351b34274d4401d7f58809b46acb66ddef48f08a",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:042d134dd9b483f7a31b59186e747bd35ae116700ef449089e0bab01860fddf2",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/keyfinder/",
-    "contentKey": "keyfinder",
-    "title": "Key Finder: Keyfinder Guide to a Song's Key and BPM",
-    "description": "Use this keyfinder guide to understand musical key, relative key, Camelot and Open Key, run a reliable audio check, and verify key and BPM results by ear before mixing.",
-    "index": true,
-    "canonical": "/keyfinder/",
-    "navLabel": "Keyfinder Guide",
-    "role": "guide",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/keyfinder/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "116d1772cc2459e49ef63c5166f75fed861898e674195b70a3c34f60ad55c9cd",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:ab7db42bc9a2722fcff9b8a676389aeb301ba5750523d9a740b81a15d581a13d",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/camelot-wheel/",
-    "contentKey": "camelot-wheel",
-    "title": "Camelot Wheel Explained: Harmonic Mixing Guide | Key Finder",
-    "description": "Learn the Camelot wheel: 1A–12B key codes, harmonic mixing moves and relative keys, plus how to read Camelot and Open Key results from your own audio files.",
-    "index": true,
-    "canonical": "/camelot-wheel/",
-    "navLabel": "Camelot Wheel",
-    "role": "guide",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/camelot-wheel/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "f789767246a55d49e11e298bf8de17798e9d3f5d526f4e8eeee65a0376bd28f4",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:9fc0b37ecde46768b17d8d2a6717083170c131c626cc7d1b1f22db7a371eab3e",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Key Finder Pricing — Free, Pro & Studio Plans",
-    "description": "Compare Key Finder Free, Pro and Studio plans, monthly and yearly billing, cloud analysis allowances and checkout options for DJs, producers and small studios.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "74c672fd0cf26ecf5ae312c2e1db69e57d73cd77a9ae3bc340a8398bb91010d7",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:f3729d8d6c775ae6a31d5c2a8eb8794f3ec866846eba0620da17502af3f8ba9d",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact Us | Key Finder",
-    "description": "Reach Key Finder through the message form: report an audio key or BPM result that looks wrong, ask a billing or plan question, or request data deletion.",
-    "index": true,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "0305b57305523205e7351559afffe3ff46195e587e8ec5400a9c458447d56336",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:cf68d326bae378bdc8e26209c2e41a47c8d2c1cc015ab6df48ccd03096bc2c82",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy Policy | Key Finder",
-    "description": "How Key Finder handles local audio analysis, cloud generations, contact form messages, cookies and payment details, and how to request access or deletion.",
-    "index": true,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy Policy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "ccdd3cdd09dc80ad0fe5e9b0a5ccb882c9fd75f6097565a964b99728e14fe533",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:416b8aa0d1d7c2500363f83dae8672cce52b6bf635c99e43f9bc2e37860da83f",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Service | Key Finder",
-    "description": "Terms for using Key Finder: permitted audio use, key and BPM estimate disclaimers, free browser analysis, paid subscriptions, refunds and intellectual property.",
-    "index": true,
-    "canonical": "/terms/",
-    "navLabel": "Terms of Service",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "a93dc3efbcf41e1700ed425978aafc68c196238fb7c4dd7a09ec8a52725a8133",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:7472ae358858a0f5447bc2eaed95e2be2201387a7eec8efae3065bb1636b8a4d",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/refund-policy/",
-    "contentKey": "refund-policy",
-    "title": "Key Finder Refund & Cancellation Policy",
-    "description": "Read the Key Finder refund policy: cancel a Pro or Studio subscription, request a refund review and see which billing details help us assess your case.",
-    "index": true,
-    "canonical": "/refund-policy/",
-    "navLabel": "Refund Policy",
-    "role": "legal",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refund-policy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "bd977ea65cbc1abd16f9ffb0ebc0912eaf9d46babf85fc3f4acedfa9e056c8db",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:741221b1c282b2303a25078681b9f1d2b41644a1fb2a3e8ab92bb265656eae39",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Key Finder Cookie Policy | Browser & Analytics Cookies",
-    "description": "Key Finder Cookie Policy: learn what cookies do, how essential and analytics cookies support the site, and how browser settings control them.",
-    "index": true,
-    "canonical": "/cookies/",
-    "navLabel": "Cookie Policy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "09111b083b4ecc7e5406e0e2e1e57708fb95a6e0124d4289fdde0092183c6e13",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:15b07dbf54ecf6ca1c38a726d5d8228374d2643263b3b9da09880a44965b2334",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "Key Finder Refunds: Cancellation & Request Help",
-    "description": "Need Key Finder refunds help? See what billing details to gather, how to submit a cancellation or refund request and how follow-up checks work.",
-    "index": true,
-    "canonical": "/refund/",
-    "navLabel": "Refunds",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refund/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "24db233a33db822a70f86399dae5f26fa7b8ccf66aa08edf0b8398c965819c7b",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:a0ff28d3bca02ccddd1933bb05b1c68c6dd0e0d22ad99f840c14d7ab12c76119",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/about/",
-    "contentKey": "about",
-    "title": "Key Finder About: How the Tool Works & Who Runs It",
-    "description": "About Key Finder: an independent browser tool that estimates song key, BPM and Camelot codes on your device, plus optional paid cloud analysis.",
-    "index": true,
-    "canonical": "/about/",
-    "navLabel": "About",
-    "role": "about",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/about/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "67f1ec366d9d6b03522da6239e27b8cbbbbbd2860f811e03f8147d21a55fd52a",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:d817c2c8b54304426c253c01895634eb38ae1d7f5e099e63af8083f5b72c7df6",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Key Finder: Free Song Key, BPM & Camelot Detector",
+      "description": "Key Finder is a free browser tool for song key, relative key, Camelot, Open Key and BPM. Analyze local audio on your device with no sign-in, then review and export.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Key Finder",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "4699c3563937a5ecbcd20646351b34274d4401d7f58809b46acb66ddef48f08a",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:042d134dd9b483f7a31b59186e747bd35ae116700ef449089e0bab01860fddf2",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/keyfinder/",
+      "contentKey": "keyfinder",
+      "title": "Key Finder: Keyfinder Guide to a Song's Key and BPM",
+      "description": "Use this keyfinder guide to understand musical key, relative key, Camelot and Open Key, run a reliable audio check, and verify key and BPM results by ear before mixing.",
+      "index": true,
+      "canonical": "/keyfinder/",
+      "navLabel": "Keyfinder Guide",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/keyfinder/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "116d1772cc2459e49ef63c5166f75fed861898e674195b70a3c34f60ad55c9cd",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:ab7db42bc9a2722fcff9b8a676389aeb301ba5750523d9a740b81a15d581a13d",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/camelot-wheel/",
+      "contentKey": "camelot-wheel",
+      "title": "Camelot Wheel Explained: Harmonic Mixing Guide | Key Finder",
+      "description": "Learn the Camelot wheel: 1A–12B key codes, harmonic mixing moves and relative keys, plus how to read Camelot and Open Key results from your own audio files.",
+      "index": true,
+      "canonical": "/camelot-wheel/",
+      "navLabel": "Camelot Wheel",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/camelot-wheel/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "f789767246a55d49e11e298bf8de17798e9d3f5d526f4e8eeee65a0376bd28f4",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:9fc0b37ecde46768b17d8d2a6717083170c131c626cc7d1b1f22db7a371eab3e",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Key Finder Pricing — Free, Pro & Studio Plans",
+      "description": "Compare Key Finder Free, Pro and Studio plans, monthly and yearly billing, cloud analysis allowances and checkout options for DJs, producers and small studios.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "74c672fd0cf26ecf5ae312c2e1db69e57d73cd77a9ae3bc340a8398bb91010d7",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:f3729d8d6c775ae6a31d5c2a8eb8794f3ec866846eba0620da17502af3f8ba9d",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact Us | Key Finder",
+      "description": "Reach Key Finder through the message form: report an audio key or BPM result that looks wrong, ask a billing or plan question, or request data deletion.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "0305b57305523205e7351559afffe3ff46195e587e8ec5400a9c458447d56336",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:cf68d326bae378bdc8e26209c2e41a47c8d2c1cc015ab6df48ccd03096bc2c82",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy | Key Finder",
+      "description": "How Key Finder handles local audio analysis, cloud generations, contact form messages, cookies and payment details, and how to request access or deletion.",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy Policy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "ccdd3cdd09dc80ad0fe5e9b0a5ccb882c9fd75f6097565a964b99728e14fe533",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:416b8aa0d1d7c2500363f83dae8672cce52b6bf635c99e43f9bc2e37860da83f",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Service | Key Finder",
+      "description": "Terms for using Key Finder: permitted audio use, key and BPM estimate disclaimers, free browser analysis, paid subscriptions, refunds and intellectual property.",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "Terms of Service",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "a93dc3efbcf41e1700ed425978aafc68c196238fb7c4dd7a09ec8a52725a8133",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:7472ae358858a0f5447bc2eaed95e2be2201387a7eec8efae3065bb1636b8a4d",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/refund-policy/",
+      "contentKey": "refund-policy",
+      "title": "Key Finder Refund & Cancellation Policy",
+      "description": "Read the Key Finder refund policy: cancel a Pro or Studio subscription, request a refund review and see which billing details help us assess your case.",
+      "index": true,
+      "canonical": "/refund-policy/",
+      "navLabel": "Refund Policy",
+      "role": "legal",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund-policy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "bd977ea65cbc1abd16f9ffb0ebc0912eaf9d46babf85fc3f4acedfa9e056c8db",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:741221b1c282b2303a25078681b9f1d2b41644a1fb2a3e8ab92bb265656eae39",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Key Finder Cookie Policy | Browser & Analytics Cookies",
+      "description": "Key Finder Cookie Policy: learn what cookies do, how essential and analytics cookies support the site, and how browser settings control them.",
+      "index": true,
+      "canonical": "/cookies/",
+      "navLabel": "Cookie Policy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "09111b083b4ecc7e5406e0e2e1e57708fb95a6e0124d4289fdde0092183c6e13",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:15b07dbf54ecf6ca1c38a726d5d8228374d2643263b3b9da09880a44965b2334",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Key Finder Refunds: Cancellation & Request Help",
+      "description": "Need Key Finder refunds help? See what billing details to gather, how to submit a cancellation or refund request and how follow-up checks work.",
+      "index": true,
+      "canonical": "/refund/",
+      "navLabel": "Refunds",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "24db233a33db822a70f86399dae5f26fa7b8ccf66aa08edf0b8398c965819c7b",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:a0ff28d3bca02ccddd1933bb05b1c68c6dd0e0d22ad99f840c14d7ab12c76119",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "title": "Key Finder About: How the Tool Works & Who Runs It",
+      "description": "About Key Finder: an independent browser tool that estimates song key, BPM and Camelot codes on your device, plus optional paid cloud analysis.",
+      "index": true,
+      "canonical": "/about/",
+      "navLabel": "About",
+      "role": "about",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/about/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "67f1ec366d9d6b03522da6239e27b8cbbbbbd2860f811e03f8147d21a55fd52a",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:d817c2c8b54304426c253c01895634eb38ae1d7f5e099e63af8083f5b72c7df6",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    }
+  ],
   "nav": [
-  {
-    "label": "Key Finder",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  }
-],
+    {
+      "label": "Key Finder",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
   "navGroups": [
-  {
-    "label": "Guides",
-    "items": [
-      {
-        "label": "Keyfinder Guide",
-        "href": "/keyfinder/"
-      },
-      {
-        "label": "Camelot Wheel",
-        "href": "/camelot-wheel/"
-      }
-    ]
-  }
-],
+    {
+      "label": "Guides",
+      "items": [
+        {
+          "label": "Keyfinder Guide",
+          "href": "/keyfinder/"
+        },
+        {
+          "label": "Camelot Wheel",
+          "href": "/camelot-wheel/"
+        }
+      ]
+    }
+  ],
   "navMore": [],
   "design": {
-  "background": "#321f2b",
-  "surface": "#462c3d",
-  "text": "#fff7ed",
-  "accent": "#ffd166",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "A single atlas workspace on the tool home; editorial field g",
-  "navigationModel": "Brand left, Keyfinder and Camelot grouped as Guides with Pri",
-  "heroComposition": "One compact tool title above a large bounded uploader; no re",
-  "radiusFamily": "24px tool and major figures, 14px wells and tables, 12px con",
-  "buttonGeometry": "One flat amber rounded rectangle for the current main action",
-  "surfaceTreatment": "Oxblood surfaces step lighter by fill alone; no static shado",
-  "backgroundTexture": "None; the only repeated mark is the meaningful broken tonal",
-  "dataDisplay": "Large labelled result figures with tabular numerals; a selec",
-  "iconLanguage": "Solid rounded waveform bars, one broken orbital ring and sim",
-  "sectionSequence": [
-    "tool",
-    "detection-method",
-    "verification-limits",
-    "questions",
-    "return-to-tool"
-  ],
-  "density": "comfortable",
-  "motion": "responsive",
-  "motionMotifs": [
-    "Real progress fills one continuous bar as decoding stages co",
-    "Result coordinates and selected wheel segment arrive togethe",
-    "Pressed controls deepen and travel 2px"
-  ],
-  "typeScale": 1.32,
-  "headingWeight": 650,
-  "headingCase": "none",
-  "contentMeasure": 68,
-  "maxWidth": 1200,
-  "colors": {
     "background": "#321f2b",
     "surface": "#462c3d",
     "text": "#fff7ed",
     "accent": "#ffd166",
-    "secondary": "#9fd8cb",
-    "gradient": {
-      "angle": 150,
-      "from": "#4b3432",
-      "to": "#70543d"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "A single atlas workspace on the tool home; editorial field g",
+    "navigationModel": "Brand left, Keyfinder and Camelot grouped as Guides with Pri",
+    "heroComposition": "One compact tool title above a large bounded uploader; no re",
+    "radiusFamily": "24px tool and major figures, 14px wells and tables, 12px con",
+    "buttonGeometry": "One flat amber rounded rectangle for the current main action",
+    "surfaceTreatment": "Oxblood surfaces step lighter by fill alone; no static shado",
+    "backgroundTexture": "None; the only repeated mark is the meaningful broken tonal",
+    "dataDisplay": "Large labelled result figures with tabular numerals; a selec",
+    "iconLanguage": "Solid rounded waveform bars, one broken orbital ring and sim",
+    "sectionSequence": [
+      "tool",
+      "detection-method",
+      "verification-limits",
+      "questions",
+      "return-to-tool"
+    ],
+    "density": "comfortable",
+    "motion": "responsive",
+    "motionMotifs": [
+      "Real progress fills one continuous bar as decoding stages co",
+      "Result coordinates and selected wheel segment arrive togethe",
+      "Pressed controls deepen and travel 2px"
+    ],
+    "typeScale": 1.32,
+    "headingWeight": 650,
+    "headingCase": "none",
+    "contentMeasure": 68,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#321f2b",
+      "surface": "#462c3d",
+      "text": "#fff7ed",
+      "accent": "#ffd166",
+      "secondary": "#9fd8cb",
+      "gradient": {
+        "angle": 150,
+        "from": "#4b3432",
+        "to": "#70543d"
+      },
+      "font": "'Public Sans', sans-serif",
+      "headingFont": "'Syne', sans-serif"
     },
-    "font": "'Public Sans', sans-serif",
-    "headingFont": "'Syne', sans-serif"
-  },
-  "variantDefaults": {
-    "hero": "One compact H1 above one large bounded work frame. On deskto",
-    "tool": "Only file choice and the next action show before input; Choo",
-    "cards": "Equal tonal steps without outlines, shadows or icon headers;",
-    "table": "Full-width real grid on desktop and labelled row cards on ph",
-    "faq": "One accordion pattern across every route",
-    "media": "One abstract pulse-and-orbit figure in the guide section, ne",
-    "actions": "One closing Analyze a track now link to this page’s #tool."
-  },
-  "aestheticDirection": "oxblood harmonic atlas",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1.08,
-      "section": 1.12
+    "variantDefaults": {
+      "hero": "One compact H1 above one large bounded work frame. On deskto",
+      "tool": "Only file choice and the next action show before input; Choo",
+      "cards": "Equal tonal steps without outlines, shadows or icon headers;",
+      "table": "Full-width real grid on desktop and labelled row cards on ph",
+      "faq": "One accordion pattern across every route",
+      "media": "One abstract pulse-and-orbit figure in the guide section, ne",
+      "actions": "One closing Analyze a track now link to this page’s #tool."
     },
-    "headingTracking": "-0.02em",
-    "displayFloorBoost": 1,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.65,
-      "distance": 0.7,
-      "ease": "cubic-bezier(0.3,0,0.2,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "A key is a place to listen from.",
-    "lede": "Map your track's key and tempo, check both tonal candidates by ear, then keep the labels your library needs."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "oxblood harmonic atlas",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.08,
+        "section": 1.12
       },
-      {
-        "type": "hero",
-        "variant": "one compact tool-title line on the oxblood field",
-        "label": "Key Finder: song key and BPM detector",
-        "emphasis": "lead"
-      },
-      {
-        "type": "tool",
-        "variant": "single bounded atlas workspace; file context and results bec",
-        "source": "tool",
-        "label": "Choose and review a track",
-        "capability": "local-audio-key-analysis",
-        "motion": "result coordinates and orbital highlight enter together; pro"
-      },
-      {
-        "type": "steps",
-        "variant": "four numbered decoding stages with a code-drawn pitch-orbit",
-        "source": "how-it-works"
-      },
-      {
-        "type": "media",
-        "variant": "quiet editorial figure set within the reading measure",
-        "source": "how-it-works",
-        "label": "Pitch orbits and rhythmic pulses"
-      },
-      {
-        "type": "cards",
-        "variant": "text-led review considerations with no repeated icons",
-        "source": "limits"
-      },
-      {
-        "type": "faq",
-        "variant": "single-column complete answers",
-        "label": "Questions about key detection"
-      },
-      {
-        "type": "actions",
-        "variant": "one closing anchor back to this page's tool",
-        "source": "analyze-now",
-        "label": "Analyze your next track"
-      },
-      {
-        "type": "footer"
+      "headingTracking": "-0.02em",
+      "displayFloorBoost": 1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.65,
+        "distance": 0.7,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/keyfinder/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "label": "Keyfinder guide: how to find a song's key"
-        },
-        {
-          "type": "prose",
-          "source": "definition",
-          "emphasis": "lead"
-        },
-        {
-          "type": "table",
-          "source": "definition",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "steps",
-          "source": "workflow"
-        },
-        {
-          "type": "cards",
-          "source": "limits"
-        },
-        {
-          "type": "prose",
-          "source": "harmonic-mixing"
-        },
-        {
-          "type": "faq",
-          "label": "Key detection questions"
-        },
-        {
-          "type": "actions",
-          "source": "try-it",
-          "label": "Find a track's key"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "A key is a place to listen from.",
+      "lede": "Map your track's key and tempo, check both tonal candidates by ear, then keep the labels your library needs."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/camelot-wheel/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "label": "Camelot Wheel: Harmonic Mixing and Key Notation Guide"
-        },
-        {
-          "type": "dataGrid",
-          "variant": "interactive orbital atlas above the notation table",
-          "source": "notation",
-          "label": "Code-drawn 24-key wheel and position table",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "prose",
-          "source": "harmonic-mixing"
-        },
-        {
-          "type": "steps",
-          "source": "detection-link"
-        },
-        {
-          "type": "table",
-          "source": "detection-link",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "prose",
-          "source": "tagging-notes"
-        },
-        {
-          "type": "faq",
-          "label": "Camelot notation questions"
-        },
-        {
-          "type": "actions",
-          "source": "try-camelot",
-          "label": "Detect a track's Camelot code"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "label": "Key Finder pricing"
-        },
-        {
-          "type": "cards",
-          "variant": "three conventional side-by-side plan cards; Pro marked Recom",
-          "source": "plans",
-          "label": "Free, Pro and Studio with monthly/yearly billing",
-          "motion": "price and checkout period change together without rearrangin"
-        },
-        {
-          "type": "table",
-          "source": "comparison",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "faq",
-          "variant": "collapsed billing questions",
-          "source": "faq"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "label": "Contact Key Finder"
-        },
-        {
-          "type": "prose",
-          "source": "what-to-write"
-        },
-        {
-          "type": "prose",
-          "source": "reply-expectations"
-        },
-        {
-          "type": "prose",
-          "source": "out-of-scope"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/about/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "label": "About Key Finder"
-        },
-        {
-          "type": "prose",
-          "source": "how-results-made",
-          "emphasis": "lead"
-        },
-        {
-          "type": "cards",
-          "variant": "method details grouped without icon tiles",
-          "source": "how-results-made"
-        },
-        {
-          "type": "prose",
-          "source": "deliberate-omissions"
-        },
-        {
-          "type": "prose",
-          "source": "who-runs-it"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "label": "Privacy Policy"
-        },
-        {
-          "type": "prose",
-          "source": "local-and-cloud"
-        },
-        {
-          "type": "prose",
-          "source": "personal-data"
-        },
-        {
-          "type": "prose",
-          "source": "cookies-and-payments"
-        },
-        {
-          "type": "prose",
-          "source": "your-choices"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "label": "Terms of Service"
-        },
-        {
-          "type": "prose",
-          "source": "service-and-estimates"
-        },
-        {
-          "type": "prose",
-          "source": "acceptable-use"
-        },
-        {
-          "type": "prose",
-          "source": "free-and-paid-terms"
-        },
-        {
-          "type": "prose",
-          "source": "liability-and-changes"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/refund-policy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "label": "Refund & Cancellation Policy"
-        },
-        {
-          "type": "prose",
-          "source": "scope"
-        },
-        {
-          "type": "prose",
-          "source": "cancellation"
-        },
-        {
-          "type": "prose",
-          "source": "refund-review"
-        },
-        {
-          "type": "prose",
-          "source": "legal-rights"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "label": "Cookie Policy"
-        },
-        {
-          "type": "prose",
-          "source": "essential-cookies"
-        },
-        {
-          "type": "prose",
-          "source": "analytics-cookies"
-        },
-        {
-          "type": "prose",
-          "source": "controls"
-        },
-        {
-          "type": "prose",
-          "source": "local-audio"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/refund/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "label": "Refunds and cancellation help"
-        },
-        {
-          "type": "steps",
-          "source": "prepare-details"
-        },
-        {
-          "type": "prose",
-          "source": "submit-request"
-        },
-        {
-          "type": "prose",
-          "source": "after-sending"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -900,569 +488,1009 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/keyfinder/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "label": "Keyfinder guide: how to find a song's key"
+          },
+          {
+            "type": "prose",
+            "source": "definition",
+            "emphasis": "lead"
+          },
+          {
+            "type": "table",
+            "source": "definition",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "steps",
+            "source": "workflow"
+          },
+          {
+            "type": "cards",
+            "source": "limits"
+          },
+          {
+            "type": "prose",
+            "source": "harmonic-mixing"
+          },
+          {
+            "type": "faq",
+            "label": "Key detection questions"
+          },
+          {
+            "type": "actions",
+            "source": "try-it",
+            "label": "Find a track's key"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/camelot-wheel/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "label": "Camelot Wheel: Harmonic Mixing and Key Notation Guide"
+          },
+          {
+            "type": "dataGrid",
+            "variant": "interactive orbital atlas above the notation table",
+            "source": "notation",
+            "label": "Code-drawn 24-key wheel and position table",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "prose",
+            "source": "harmonic-mixing"
+          },
+          {
+            "type": "steps",
+            "source": "detection-link"
+          },
+          {
+            "type": "table",
+            "source": "detection-link",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "prose",
+            "source": "tagging-notes"
+          },
+          {
+            "type": "faq",
+            "label": "Camelot notation questions"
+          },
+          {
+            "type": "actions",
+            "source": "try-camelot",
+            "label": "Detect a track's Camelot code"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "label": "Key Finder pricing"
+          },
+          {
+            "type": "cards",
+            "variant": "three conventional side-by-side plan cards; Pro marked Recom",
+            "source": "plans",
+            "label": "Free, Pro and Studio with monthly/yearly billing",
+            "motion": "price and checkout period change together without rearrangin"
+          },
+          {
+            "type": "table",
+            "source": "comparison",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "faq",
+            "variant": "collapsed billing questions",
+            "source": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "label": "Contact Key Finder"
+          },
+          {
+            "type": "prose",
+            "source": "what-to-write"
+          },
+          {
+            "type": "prose",
+            "source": "reply-expectations"
+          },
+          {
+            "type": "prose",
+            "source": "out-of-scope"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/about/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "label": "About Key Finder"
+          },
+          {
+            "type": "prose",
+            "source": "how-results-made",
+            "emphasis": "lead"
+          },
+          {
+            "type": "cards",
+            "variant": "method details grouped without icon tiles",
+            "source": "how-results-made"
+          },
+          {
+            "type": "prose",
+            "source": "deliberate-omissions"
+          },
+          {
+            "type": "prose",
+            "source": "who-runs-it"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "label": "Privacy Policy"
+          },
+          {
+            "type": "prose",
+            "source": "local-and-cloud"
+          },
+          {
+            "type": "prose",
+            "source": "personal-data"
+          },
+          {
+            "type": "prose",
+            "source": "cookies-and-payments"
+          },
+          {
+            "type": "prose",
+            "source": "your-choices"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "label": "Terms of Service"
+          },
+          {
+            "type": "prose",
+            "source": "service-and-estimates"
+          },
+          {
+            "type": "prose",
+            "source": "acceptable-use"
+          },
+          {
+            "type": "prose",
+            "source": "free-and-paid-terms"
+          },
+          {
+            "type": "prose",
+            "source": "liability-and-changes"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund-policy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "label": "Refund & Cancellation Policy"
+          },
+          {
+            "type": "prose",
+            "source": "scope"
+          },
+          {
+            "type": "prose",
+            "source": "cancellation"
+          },
+          {
+            "type": "prose",
+            "source": "refund-review"
+          },
+          {
+            "type": "prose",
+            "source": "legal-rights"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "label": "Cookie Policy"
+          },
+          {
+            "type": "prose",
+            "source": "essential-cookies"
+          },
+          {
+            "type": "prose",
+            "source": "analytics-cookies"
+          },
+          {
+            "type": "prose",
+            "source": "controls"
+          },
+          {
+            "type": "prose",
+            "source": "local-audio"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "label": "Refunds and cancellation help"
+          },
+          {
+            "type": "steps",
+            "source": "prepare-details"
+          },
+          {
+            "type": "prose",
+            "source": "submit-request"
+          },
+          {
+            "type": "prose",
+            "source": "after-sending"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact tool-title line on the oxblood field",
+            "label": "Key Finder: song key and BPM detector",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "single bounded atlas workspace; file context and results bec",
+            "source": "tool",
+            "label": "Choose and review a track",
+            "capability": "local-audio-key-analysis",
+            "motion": "result coordinates and orbital highlight enter together; pro"
+          },
+          {
+            "type": "steps",
+            "variant": "four numbered decoding stages with a code-drawn pitch-orbit",
+            "source": "how-it-works"
+          },
+          {
+            "type": "media",
+            "variant": "quiet editorial figure set within the reading measure",
+            "source": "how-it-works",
+            "label": "Pitch orbits and rhythmic pulses"
+          },
+          {
+            "type": "cards",
+            "variant": "text-led review considerations with no repeated icons",
+            "source": "limits"
+          },
+          {
+            "type": "faq",
+            "variant": "single-column complete answers",
+            "label": "Questions about key detection"
+          },
+          {
+            "type": "actions",
+            "variant": "one closing anchor back to this page's tool",
+            "source": "analyze-now",
+            "label": "Analyze your next track"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "local-audio-key-analysis",
-    "title": "Local song key and BPM analyzer",
-    "jtbd": "Decode a chosen local audio file in the browser without uploading it and return key, relative key, Camelot and Open Key, BPM, confidence cue, duration, waveform playback, and CSV/TXT export.",
-    "inputs": [
-      {
-        "id": "audio-file",
-        "kind": "file",
-        "label": "Choose an audio file",
-        "required": true,
-        "typical": {
-          "kind": "song",
-          "profile": "a complete 3–5 minute MP3, WAV, M4A, AAC, OGG or FLAC track with clear harmony and drums, usually 4–15 MB"
-        }
-      }
-    ],
-    "output": {
-      "label": "Track harmonic map and reusable notes",
-      "description": "Visible key, relative key, Camelot, Open Key, BPM, confidence cue and duration, with Play/Pause waveform review and Export CSV and Export TXT actions; no prefilled result appears before analysis."
-    },
-    "acceptance": [
-      {
-        "id": "known-song-analysis",
-        "given": {},
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "C major"
-          },
-          {
-            "kind": "contains",
-            "value": "A minor"
-          },
-          {
-            "kind": "contains",
-            "value": "8B"
-          },
-          {
-            "kind": "contains",
-            "value": "120 BPM"
-          }
-        ],
-        "actions": [
-          {
-            "do": "click",
-            "target": "@primary"
-          },
-          {
-            "do": "wait-for",
-            "target": "[data-tool-output]",
-            "attr": "data-state",
-            "value": "success",
-            "timeoutMs": 8000
-          },
-          {
-            "do": "assert-text",
-            "target": "[data-tool-output]",
-            "contains": "C major"
-          },
-          {
-            "do": "assert-text",
-            "target": "[data-tool-output]",
-            "contains": "8B"
-          },
-          {
-            "do": "assert-text",
-            "target": "[data-tool-output]",
-            "contains": "120 BPM"
-          },
-          {
-            "do": "assert-text",
-            "target": "[data-tool-output]",
-            "contains": "0:04"
-          }
-        ],
-        "files": {
-          "audio-file": {
-            "name": "shipsite-test-music.wav",
-            "mimeType": "audio/wav",
-            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+    {
+      "id": "local-audio-key-analysis",
+      "title": "Local song key and BPM analyzer",
+      "jtbd": "Decode a chosen local audio file in the browser without uploading it and return key, relative key, Camelot and Open Key, BPM, confidence cue, duration, waveform playback, and CSV/TXT export.",
+      "inputs": [
+        {
+          "id": "audio-file",
+          "kind": "file",
+          "label": "Choose an audio file",
+          "required": true,
+          "typical": {
+            "kind": "song",
+            "profile": "a complete 3–5 minute MP3, WAV, M4A, AAC, OGG or FLAC track with clear harmony and drums, usually 4–15 MB"
           }
         }
+      ],
+      "output": {
+        "label": "Track harmonic map and reusable notes",
+        "description": "Visible key, relative key, Camelot, Open Key, BPM, confidence cue and duration, with Play/Pause waveform review and Export CSV and Export TXT actions; no prefilled result appears before analysis."
       },
-      {
-        "id": "waveform-play-pause",
-        "given": {},
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "C major"
-          }
-        ],
-        "actions": [
-          {
-            "do": "click",
-            "target": "@primary"
-          },
-          {
-            "do": "wait-for",
-            "target": "[data-tool-output]",
-            "attr": "data-state",
-            "value": "success",
-            "timeoutMs": 8000
-          },
-          {
-            "do": "click",
-            "target": "Play"
-          },
-          {
-            "do": "expect-audio"
-          },
-          {
-            "do": "click",
-            "target": "Pause"
-          },
-          {
-            "do": "assert-text",
-            "target": "[data-playback]",
-            "contains": "Play"
-          }
-        ],
-        "files": {
-          "audio-file": {
-            "name": "shipsite-test-music.wav",
-            "mimeType": "audio/wav",
-            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
-          }
-        }
-      },
-      {
-        "id": "csv-export",
-        "given": {},
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Export CSV"
-          }
-        ],
-        "actions": [
-          {
-            "do": "click",
-            "target": "@primary"
-          },
-          {
-            "do": "wait-for",
-            "target": "[data-tool-output]",
-            "attr": "data-state",
-            "value": "success",
-            "timeoutMs": 8000
-          },
-          {
-            "do": "download",
-            "target": "Export CSV",
-            "type": "csv"
-          }
-        ],
-        "files": {
-          "audio-file": {
-            "name": "shipsite-test-music.wav",
-            "mimeType": "audio/wav",
-            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
-          }
-        }
-      },
-      {
-        "id": "txt-export",
-        "given": {},
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Export TXT"
-          }
-        ],
-        "actions": [
-          {
-            "do": "click",
-            "target": "@primary"
-          },
-          {
-            "do": "wait-for",
-            "target": "[data-tool-output]",
-            "attr": "data-state",
-            "value": "success",
-            "timeoutMs": 8000
-          },
-          {
-            "do": "download",
-            "target": "Export TXT",
-            "type": "txt"
-          }
-        ],
-        "files": {
-          "audio-file": {
-            "name": "shipsite-test-music.wav",
-            "mimeType": "audio/wav",
-            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
-          }
-        }
-      },
-      {
-        "id": "unreadable-file",
-        "given": {},
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "could not read"
-          },
-          {
-            "kind": "contains",
-            "value": "Choose another"
-          }
-        ],
-        "files": {
-          "audio-file": {
-            "name": "not-audio.txt",
-            "mimeType": "text/plain",
-            "base64": "VGhpcyBpcyBub3QgYW4gYXVkaW8gZmlsZS4="
+      "acceptance": [
+        {
+          "id": "known-song-analysis",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "C major"
+            },
+            {
+              "kind": "contains",
+              "value": "A minor"
+            },
+            {
+              "kind": "contains",
+              "value": "8B"
+            },
+            {
+              "kind": "contains",
+              "value": "120 BPM"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-tool-output]",
+              "attr": "data-state",
+              "value": "success",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-tool-output]",
+              "contains": "C major"
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-tool-output]",
+              "contains": "8B"
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-tool-output]",
+              "contains": "120 BPM"
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-tool-output]",
+              "contains": "0:04"
+            }
+          ],
+          "files": {
+            "audio-file": {
+              "name": "shipsite-test-music.wav",
+              "mimeType": "audio/wav",
+              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+            }
           }
         },
-        "expectedState": "error"
-      }
+        {
+          "id": "waveform-play-pause",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "C major"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-tool-output]",
+              "attr": "data-state",
+              "value": "success",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "click",
+              "target": "Play"
+            },
+            {
+              "do": "expect-audio"
+            },
+            {
+              "do": "click",
+              "target": "Pause"
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-playback]",
+              "contains": "Play"
+            }
+          ],
+          "files": {
+            "audio-file": {
+              "name": "shipsite-test-music.wav",
+              "mimeType": "audio/wav",
+              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+            }
+          }
+        },
+        {
+          "id": "csv-export",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Export CSV"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-tool-output]",
+              "attr": "data-state",
+              "value": "success",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "download",
+              "target": "Export CSV",
+              "type": "csv"
+            }
+          ],
+          "files": {
+            "audio-file": {
+              "name": "shipsite-test-music.wav",
+              "mimeType": "audio/wav",
+              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+            }
+          }
+        },
+        {
+          "id": "txt-export",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Export TXT"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-tool-output]",
+              "attr": "data-state",
+              "value": "success",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "download",
+              "target": "Export TXT",
+              "type": "txt"
+            }
+          ],
+          "files": {
+            "audio-file": {
+              "name": "shipsite-test-music.wav",
+              "mimeType": "audio/wav",
+              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+            }
+          }
+        },
+        {
+          "id": "unreadable-file",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "could not read"
+            },
+            {
+              "kind": "contains",
+              "value": "Choose another"
+            }
+          ],
+          "files": {
+            "audio-file": {
+              "name": "not-audio.txt",
+              "mimeType": "text/plain",
+              "base64": "VGhpcyBpcyBub3QgYW4gYXVkaW8gZmlsZS4="
+            }
+          },
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Free analysis decodes and measures the selected audio entirely in the visitor's browser; the file is never uploaded. Export files are generated locally."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Decode a chosen local audio file in the browser without uploading it and return key, relative key, Camelot and Open Key, BPM, confidence cue, duration, waveform playback, and CSV/TXT export."
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Free analysis decodes and measures the selected audio entirely in the visitor's browser; the file is never uploaded. Export files are generated locally."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Decode a chosen local audio file in the browser without uploading it and return key, relative key, Camelot and Open Key, BPM, confidence cue, duration, waveform playback, and CSV/TXT export."],"requiresAuth":true,"requiresBilling":false},
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"accounts_missing","deferred":["google_sign_in","payment_platform"]},
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "abc1c6f47161b035c0d8d87ed0eb1c687ac0a2313744d26028de247fa3697fe7",
   "assetPlan": [
-  {
-    "path": "/images/entities/key.svg",
-    "subject": "Key",
-    "purpose": "",
-    "alt": "Key",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Key",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/relativekey.svg",
-    "subject": "relativeKey",
-    "purpose": "",
-    "alt": "relativeKey",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "relativeKey",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/camelot.svg",
-    "subject": "Camelot",
-    "purpose": "",
-    "alt": "Camelot",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Camelot",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/openkey.svg",
-    "subject": "openKey",
-    "purpose": "",
-    "alt": "openKey",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "openKey",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/bpm.svg",
-    "subject": "BPM",
-    "purpose": "",
-    "alt": "BPM",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "BPM",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/confidence.svg",
-    "subject": "Confidence",
-    "purpose": "",
-    "alt": "Confidence",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Confidence",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/duration.svg",
-    "subject": "Duration",
-    "purpose": "",
-    "alt": "Duration",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Duration",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/free-device-analysis.svg",
-    "subject": "Free device analysis",
-    "purpose": "",
-    "alt": "Free device analysis",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Free device analysis",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/paid-cloud-model.svg",
-    "subject": "Paid cloud model",
-    "purpose": "",
-    "alt": "Paid cloud model",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Paid cloud model",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/where-analysis-runs.svg",
-    "subject": "Where analysis runs",
-    "purpose": "",
-    "alt": "Where analysis runs",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Where analysis runs",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/monthly-cloud-generations.svg",
-    "subject": "Monthly cloud generations",
-    "purpose": "",
-    "alt": "Monthly cloud generations",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Monthly cloud generations",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/maximum-paid-file-size.svg",
-    "subject": "Maximum paid file size",
-    "purpose": "",
-    "alt": "Maximum paid file size",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Maximum paid file size",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/batch-size.svg",
-    "subject": "Batch size",
-    "purpose": "",
-    "alt": "Batch size",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Batch size",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/energy-and-danceability-tags.svg",
-    "subject": "Energy and danceability tags",
-    "purpose": "",
-    "alt": "Energy and danceability tags",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Energy and danceability tags",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/entities/key.svg",
+      "subject": "Key",
+      "purpose": "",
+      "alt": "Key",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Key",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/relativekey.svg",
+      "subject": "relativeKey",
+      "purpose": "",
+      "alt": "relativeKey",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "relativeKey",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/camelot.svg",
+      "subject": "Camelot",
+      "purpose": "",
+      "alt": "Camelot",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Camelot",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/openkey.svg",
+      "subject": "openKey",
+      "purpose": "",
+      "alt": "openKey",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "openKey",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/bpm.svg",
+      "subject": "BPM",
+      "purpose": "",
+      "alt": "BPM",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "BPM",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/confidence.svg",
+      "subject": "Confidence",
+      "purpose": "",
+      "alt": "Confidence",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Confidence",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/duration.svg",
+      "subject": "Duration",
+      "purpose": "",
+      "alt": "Duration",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Duration",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/free-device-analysis.svg",
+      "subject": "Free device analysis",
+      "purpose": "",
+      "alt": "Free device analysis",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Free device analysis",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/paid-cloud-model.svg",
+      "subject": "Paid cloud model",
+      "purpose": "",
+      "alt": "Paid cloud model",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Paid cloud model",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/where-analysis-runs.svg",
+      "subject": "Where analysis runs",
+      "purpose": "",
+      "alt": "Where analysis runs",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Where analysis runs",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/monthly-cloud-generations.svg",
+      "subject": "Monthly cloud generations",
+      "purpose": "",
+      "alt": "Monthly cloud generations",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Monthly cloud generations",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/maximum-paid-file-size.svg",
+      "subject": "Maximum paid file size",
+      "purpose": "",
+      "alt": "Maximum paid file size",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Maximum paid file size",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/batch-size.svg",
+      "subject": "Batch size",
+      "purpose": "",
+      "alt": "Batch size",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Batch size",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/energy-and-danceability-tags.svg",
+      "subject": "Energy and danceability tags",
+      "purpose": "",
+      "alt": "Energy and danceability tags",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Energy and danceability tags",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#321f2b;--surface:#462c3d;--surface-alt:#56394b;--text:#fff7ed;--muted:#e1cbd8;--accent:#ffd166;--on-accent:#321f2b;--secondary:#9fd8cb;--line:#9fd8cb;--radius:24px}html,body{background:var(--background);color:var(--text)}body{font-family:'Public Sans',sans-serif;line-height:1.65}h1,h2,h3,.brand{font-family:'Syne',sans-serif;font-weight:700;letter-spacing:-.025em}::selection{background:var(--accent);color:var(--on-accent)}a{text-underline-offset:.2em}.ss-primary{border:0;border-radius:12px;background:var(--accent);color:var(--on-accent);font-weight:700;transition:background .2s ease,transform .2s ease}.ss-primary:hover{background:#ffdf91;transform:translateY(-2px)}.ss-primary:active{background:#e7b747;transform:translateY(2px)}.ss-primary[aria-disabled=true],.ss-primary:disabled{opacity:.48;cursor:not-allowed}.ss-secondary{border:2px solid var(--secondary);border-radius:12px;background:var(--surface);color:var(--text);transition:background .2s ease,transform .2s ease}.ss-secondary:hover{background:#654457;transform:translateY(-2px)}.ss-secondary:active{background:var(--background);transform:translateY(2px)}.ss-drop{border:2px solid var(--secondary);border-radius:14px;background:var(--background)}.ss-drop:hover,.ss-drop.drag-over{border:3px solid var(--accent);background:var(--surface)}input,select,textarea{border:2px solid var(--secondary);border-radius:10px;background:var(--background);color:var(--text)}input[type=range]{accent-color:var(--accent)}:focus-visible{outline:3px solid var(--secondary);outline-offset:3px}.result-key{color:var(--accent)}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "local-audio-key-analysis"
+    "executableCapabilityIds": [
+      "local-audio-key-analysis"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Syne:wght@400;700&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Syne:wght@400;700&display=swap"],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Product",
-    "links": [
-      {
-        "label": "Key Finder",
-        "href": "/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      },
-      {
-        "label": "About",
-        "href": "/about/"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      }
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Key Finder",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "About",
+          "href": "/about/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Guides",
+      "links": [
+        {
+          "label": "Keyfinder Guide",
+          "href": "/keyfinder/"
+        },
+        {
+          "label": "Camelot Wheel",
+          "href": "/camelot-wheel/"
+        }
+      ]
+    },
+    {
+      "title": "Trust",
+      "links": [
+        {
+          "label": "Privacy Policy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms of Service",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookie Policy",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refund Policy",
+          "href": "/refund-policy/"
+        },
+        {
+          "label": "Refund Help",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Key Finder is an independent tool, not affiliated with DJ software or music catalogue brands. Key and BPM results are estimates to verify by ear; free analysis stays on your device.",
+  "freeFirstLaunch": {
+    "reason": "accounts_missing",
+    "deferred": [
+      "google_sign_in",
+      "payment_platform"
     ]
   },
-  {
-    "title": "Guides",
-    "links": [
-      {
-        "label": "Keyfinder Guide",
-        "href": "/keyfinder/"
-      },
-      {
-        "label": "Camelot Wheel",
-        "href": "/camelot-wheel/"
-      }
-    ]
-  },
-  {
-    "title": "Trust",
-    "links": [
-      {
-        "label": "Privacy Policy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms of Service",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookie Policy",
-        "href": "/cookies/"
-      },
-      {
-        "label": "Refund Policy",
-        "href": "/refund-policy/"
-      },
-      {
-        "label": "Refund Help",
-        "href": "/refund/"
-      }
-    ]
+  "analyticsTags": {
+    "ga4": "G-LR3RTQHWZK",
+    "clarity": "zxfb8kd93n",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "key-finder.co"
+    }
   }
-],
-  "footerNote": "Key Finder is an independent tool, not affiliated with DJ software or music catalogue brands. Key and BPM results are estimates to verify by ear; free analysis stays on your device."
 }

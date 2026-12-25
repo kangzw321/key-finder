@@ -7,7 +7,7 @@ import type { SiteConfig } from "@/lib/site-config";
 
 export function SiteHeader({ config }: { config: SiteConfig; currentPath?: string }) {
   const pathname = usePathname() || "/";
-  const links = config.nav.map((item) => {
+  const links = config.nav.filter((item) => item.href !== "/").map((item) => {
     const current = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
     return <Link key={item.href} href={item.href} aria-current={current ? "page" : undefined}>{item.label}</Link>;
   });
@@ -16,7 +16,7 @@ export function SiteHeader({ config }: { config: SiteConfig; currentPath?: strin
     const current = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
     return <Link key={item.href} href={item.href} aria-current={current ? "page" : undefined}>{item.label}</Link>;
   });
-  return <Header className="kf-header" brand={<Link href="/" className="kf-brand"><img src={config.brandLogo || "/favicon.svg"} width="36" height="36" alt="" /><span>{config.brandName}</span></Link>} links={<>{links}</>} group={group ? { label: group.label, links: <>{more}</> } : undefined} menuLabel="Menu" />;
+  return <Header className="kf-header" brand={<Link href="/" className="kf-brand"><img src={config.brandLogo || "/favicon.svg"} width="36" height="36" alt="" /><span>{config.brandName}</span></Link>} links={links} group={group ? { label: group.label, links: more } : undefined} menuLabel="Menu" />;
 }
 
 export function SiteFooter({ config }: { config: SiteConfig }) {
