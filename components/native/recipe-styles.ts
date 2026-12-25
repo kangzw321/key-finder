@@ -1,6 +1,38 @@
-// The site's own visual recipe, written by the design stage and owned by the
-// site's engineer from then on. PageRenderer links it in every page's <head>.
-// The page's geometry is the platform's layout kit (app/frame.css); the site's
-// look is this recipe and the styles its engineer writes. Rules that fetch,
-// execute or cover the page are not allowed in it.
-export const recipeStyles: string = ":root{--background:#321f2b;--surface:#462c3d;--surface-alt:#56394b;--text:#fff7ed;--muted:#e1cbd8;--accent:#ffd166;--on-accent:#321f2b;--secondary:#9fd8cb;--line:#9fd8cb;--radius:24px}html,body{background:var(--background);color:var(--text)}body{font-family:'Public Sans',sans-serif;line-height:1.65}h1,h2,h3,.brand{font-family:'Syne',sans-serif;font-weight:700;letter-spacing:-.025em}::selection{background:var(--accent);color:var(--on-accent)}a{text-underline-offset:.2em}.ss-primary{border:0;border-radius:12px;background:var(--accent);color:var(--on-accent);font-weight:700;transition:background .2s ease,transform .2s ease}.ss-primary:hover{background:#ffdf91;transform:translateY(-2px)}.ss-primary:active{background:#e7b747;transform:translateY(2px)}.ss-primary[aria-disabled=true],.ss-primary:disabled{opacity:.48;cursor:not-allowed}.ss-secondary{border:2px solid var(--secondary);border-radius:12px;background:var(--surface);color:var(--text);transition:background .2s ease,transform .2s ease}.ss-secondary:hover{background:#654457;transform:translateY(-2px)}.ss-secondary:active{background:var(--background);transform:translateY(2px)}.ss-drop{border:2px solid var(--secondary);border-radius:14px;background:var(--background)}.ss-drop:hover,.ss-drop.drag-over{border:3px solid var(--accent);background:var(--surface)}input,select,textarea{border:2px solid var(--secondary);border-radius:10px;background:var(--background);color:var(--text)}input[type=range]{accent-color:var(--accent)}:focus-visible{outline:3px solid var(--secondary);outline-offset:3px}.result-key{color:var(--accent)}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}";
+/* Generated from the site's approved visual recipe. The layout kit owns
+   geometry; this sheet and app/globals.css own the oxblood look. */
+export const recipeStyles: string = `
+:root {
+  color-scheme: light;
+  --background: #fffaf7;
+  --surface: #fffaf7;
+  --surface-alt: #f2e9e9;
+  --text: #2b1d24;
+  --muted: #69565f;
+  --accent: #ffc65c;
+  --on-accent: #311218;
+  --secondary: #8b1e3f;
+  --line: #d8c9ce;
+  --radius: 24px;
+}
+html, body { background: var(--background); color: var(--text); }
+html body { font-family: "Noto Sans", sans-serif; line-height: 1.65; }
+h1, h2, h3, .brand { font-family: "DM Sans", sans-serif; font-weight: 700; letter-spacing: -.025em; }
+::selection { background: var(--accent); color: var(--on-accent); }
+a { text-underline-offset: .2em; }
+.ss-primary { border: 0; border-radius: 12px; background: var(--accent); color: var(--on-accent); font-weight: 700; transition: background .2s ease, transform .2s ease; }
+.ss-primary:hover { background: #f2b63e; transform: translateY(-2px); }
+.ss-primary:active { background: #dba12e; transform: translateY(2px); }
+.ss-primary[aria-disabled=true], .ss-primary:disabled { opacity: .62; cursor: not-allowed; }
+.ss-secondary { border: 2px solid var(--secondary); border-radius: 12px; background: var(--surface); color: var(--text); transition: background .2s ease, transform .2s ease; }
+.ss-secondary:hover { background: #ead4d9; transform: translateY(-2px); }
+.ss-secondary:active { background: #dec0c8; transform: translateY(2px); }
+.ss-drop { border: 2px solid var(--secondary); border-radius: 14px; background: var(--background); }
+.ss-drop:hover, .ss-drop.drag-over { border: 3px solid var(--accent); background: var(--surface-alt); }
+input, select, textarea { border: 2px solid var(--secondary); border-radius: 10px; background: var(--background); color: var(--text); }
+input[type=range] { accent-color: var(--accent); }
+:focus-visible { outline: 3px solid var(--secondary); outline-offset: 3px; }
+.ss-faq { display: grid; gap: .75rem; }
+.ss-faq details { border-bottom: 0; padding: 1rem 1.25rem; }
+.result-key { color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+`;

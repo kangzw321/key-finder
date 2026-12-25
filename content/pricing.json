@@ -8,7 +8,7 @@
       "label": "Choose Pro monthly",
       "href": "/pricing/",
       "primary": true,
-      "action": "checkout",
+      "action": "secondary",
       "product": "pro",
       "provider": "stripe"
     },
@@ -16,7 +16,7 @@
       "label": "Choose Pro yearly",
       "href": "/pricing/",
       "primary": false,
-      "action": "checkout",
+      "action": "secondary",
       "product": "pro-annual",
       "provider": "stripe"
     },
@@ -24,7 +24,7 @@
       "label": "Choose Studio monthly",
       "href": "/pricing/",
       "primary": false,
-      "action": "checkout",
+      "action": "secondary",
       "product": "studio",
       "provider": "stripe"
     },
@@ -32,7 +32,7 @@
       "label": "Choose Studio yearly",
       "href": "/pricing/",
       "primary": false,
-      "action": "checkout",
+      "action": "secondary",
       "product": "studio-annual",
       "provider": "stripe"
     }

@@ -317,3 +317,19 @@ p, li { text-wrap: pretty; }
   .kf-result-facts { grid-template-columns: 1fr 1fr; }
   .kf-wheel { width: min(100%, 15rem); }
 }
+
+/* Round 6: align every reading surface and the shared content edge. */
+.kf-tool-lede { width: 100%; max-width: 1100px; margin: 0; padding: 0; }
+.kf-home-sections { width: 100%; padding: 0; }
+.kf-home-sections .ss-wrap { padding-inline: 0; }
+.kf-page-hero .kf-contact-address, .kf-page-hero .kf-contact-address span { color: var(--kf-light); }
+.kf-camelot-orbit-band { background: var(--kf-oxblood); color: var(--kf-light); }
+.kf-camelot-orbit-band figcaption { color: var(--kf-light); }
+.kf-policy-section.kf-policy-tone { color: var(--kf-oxblood); }
+.kf-policy-tone a { color: var(--kf-oxblood); }
+.kf-contact-aside dl > div { display: grid; gap: .3rem; }
+.kf-contact-aside dd { margin-inline-start: 0; }
+.kf-not-found a { color: var(--kf-light); }
+.kf-not-found .kf-primary { color: var(--kf-oxblood); }
+.kf-page-hero .kf-primary { box-shadow: none; }
+.kf-header, .kf-footer-bottom { border: 0; }
