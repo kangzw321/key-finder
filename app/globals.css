@@ -247,8 +247,7 @@ main:focus { outline: none; }
 @media (max-width: 480px) {
   .ss-scroll > table th[scope="row"] { min-inline-size: 11rem; }
   .kf-policy-pricing .ss-scroll > table { min-inline-size: 42rem; }
-  .kf-policy-pricing .ss-scroll > table { inline-size: 100%; }
-.kf-policy-pricing .ss-scroll > table td { min-inline-size: 0; white-space: normal; overflow-wrap: break-word; }
+  .kf-policy-pricing .ss-scroll > table td { min-inline-size: 9rem; white-space: normal; }
 }
 @media (max-width:760px) {
   .kf-policy-grid, .kf-contact-layout, .kf-local-proof, .kf-section-heading { grid-template-columns: 1fr; }
