@@ -195,21 +195,25 @@ export default function KeyFinderTool({ strings }: { content?: PageContent; conf
     }
   };
 
-  const download = (kind: "txt" | "csv") => {
-    if (!result || !file) return;
-    const text = kind === "txt" ? resultAsText(result, file.name) : [
+  const exportFiles = useMemo(() => {
+    if (!result || !file) return null;
+    const text = resultAsText(result, file.name);
+    const csv = [
       "file,key,relative_key,camelot,open_key,bpm,key_confidence,bpm_confidence,duration_seconds",
       [file.name, result.key, result.relativeKey, result.camelot, result.openKey, result.bpm, result.keyConfidence, result.bpmConfidence, result.durationSeconds.toFixed(2)].map((value) => `"${String(value).replaceAll('"', '""')}"`).join(","),
     ].join("\n");
-    const blob = new Blob([text], { type: kind === "csv" ? "text/csv;charset=utf-8" : "text/plain;charset=utf-8" });
-    const href = URL.createObjectURL(blob);
-    const anchor = document.createElement("a");
-    anchor.href = href;
-    anchor.download = `${file.name.replace(/\.[^.]+$/, "")}-key-finder.${kind}`;
-    anchor.click();
-    track("export", { format: kind }, { kit: false });
-    setTimeout(() => URL.revokeObjectURL(href), 1000);
-  };
+    return {
+      txt: { href: URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" })), name: `${file.name.replace(/\.[^.]+$/, "")}-key-finder.txt` },
+      csv: { href: URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" })), name: `${file.name.replace(/\.[^.]+$/, "")}-key-finder.csv` },
+    };
+  }, [file, result]);
+
+  useEffect(() => () => {
+    if (exportFiles) {
+      URL.revokeObjectURL(exportFiles.txt.href);
+      URL.revokeObjectURL(exportFiles.csv.href);
+    }
+  }, [exportFiles]);
 
   const primaryLabel = state === "working" ? strings.analyzing : file ? strings.analyze : strings.selectFile;
   const status = state === "working" ? progress.message : state === "result" ? `${result?.key} · ${result?.camelot} · ${result?.bpm} BPM` : file ? `${file.name} · ${(file.size / 1024 / 1024).toFixed(1)} MB` : state === "error" ? error : "MP3, WAV, M4A, AAC, OGG or FLAC";
