@@ -1,58 +1,39 @@
 {
   "title": "Terms of Service | Key Finder",
-  "description": "The terms for using Key Finder, including acceptable use, subscriptions, estimates, intellectual property and our independent status.",
+  "description": "Terms for using Key Finder: permitted audio use, key and BPM estimate disclaimers, free browser analysis, paid subscriptions, refunds and intellectual property.",
   "h1": "Terms of Service",
-  "heroText": "By using Key Finder, you agree to these terms. They cover the free on-device tool, paid Pro and Studio subscriptions, and the limits of automated key detection.",
-  "ctas": [],
+  "heroText": "These terms govern your use of Key Finder. By using the site, you agree to supply only audio you are entitled to use, to treat detection outputs as estimates and to follow the billing terms attached to any paid plan you buy.",
+  "ctas": [
+    {
+      "label": "Open the key and BPM detector",
+      "href": "/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
       "id": "service-and-estimates",
       "title": "The service and its estimates",
-      "body": "Key Finder estimates a track's musical key, relative-key alternative, Camelot code and tempo from the audio you provide. Results are automated estimates, not guaranteed facts, and you are responsible for checking them before a performance, release or client delivery."
+      "body": "Key Finder estimates a track's musical key, relative key, Camelot and Open Key codes and BPM from audio. Pitch and tempo readings include a confidence cue for a reason: dense mixes, detuned masters and atonal passages can produce ambiguous results. Verify by ear before relying on a code in a live performance, a release master or any other critical use."
     },
     {
       "id": "acceptable-use",
-      "title": "Acceptable use and rights",
-      "body": "You may use Key Finder for personal and commercial DJ, production and educational work, provided you follow these rules:",
-      "items": [
-        {
-          "title": "Your own rights",
-          "body": "Only upload audio you own or have permission to analyze. You keep all rights in your audio and grant us only the limited permission to process a cloud file to return your result."
-        },
-        {
-          "title": "No misuse",
-          "body": "Do not use the service for unlawful content, infringe copyright, probe or overload the service, bypass usage limits, or resell access to the cloud queue."
-        },
-        {
-          "title": "Fair use of cloud capacity",
-          "body": "Cloud allowances are for interactive library tagging and batch preparation, not for building a competing dataset or running automated bulk scraping."
-        }
-      ]
+      "title": "Your files and acceptable use",
+      "body": "You keep all rights you already hold in the audio you analyse. You agree not to upload or process material you have no right to use, break applicable law, probe the site's security or overload the service with automated abuse. Nothing on the site transfers music copyrights to you."
     },
     {
-      "id": "subscriptions",
-      "title": "Subscriptions and billing",
-      "body": "Paid plans renew automatically each month or year until you cancel. When subscriptions become available, you can cancel anytime using the cancellation link in your subscription confirmation, with access kept until the end of the paid period. Checkout is handled by Stripe, and hosted checkout states any applicable tax before payment. Refunds are governed by our [Refund Policy](/refund-policy/)."
+      "id": "free-and-paid-terms",
+      "title": "Free use, subscriptions and refunds",
+      "body": "Free analysis runs on your device without sign-in. Paid cloud plans renew for the billing period shown at purchase unless cancelled under the site's terms. Current plan prices and allowances appear only on the [Key Finder pricing page](/pricing/), and refund and cancellation conditions are set out in the [refund policy](/refund-policy/)."
     },
     {
-      "id": "independence-and-liability",
-      "title": "Independence and liability",
-      "body": "Key Finder is an independent site run by its owner and is not affiliated with, sponsored by or endorsed by Tunebat, Mixed In Key, Moises, LimeWire, Jukeblocks or Stripe. Product names belong to their respective owners. To the extent permitted by law, the service is provided as is, without warranties of uninterrupted or error-free operation, and our liability is limited to the amount you paid us in the twelve months before the claim. Nothing here limits rights that cannot be excluded under your local consumer law."
+      "id": "liability-and-changes",
+      "title": "Intellectual property and liability",
+      "body": "The site's own text, layout and software remain the property of the site owner, while third-party trademarks belong to their respective holders. The service is provided as available, without a guarantee of uninterrupted operation or error-free estimates. To the extent permitted by law, the site owner is not liable for indirect losses arising from reliance on an analysis result. Material changes to these terms will be reflected on this page, and questions can be sent through the [contact form](/contact/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "@id": "https://site.example/terms/#webpage",
-        "url": "https://site.example/terms/",
-        "name": "Terms of Service | Key Finder",
-        "description": "The terms for using Key Finder, including acceptable use, subscriptions, estimates, intellectual property and our independent status.",
-        "isPartOf": {
-          "@id": "https://site.example/#website"
-        }
-      }
-    ]
+    "@type": "WebPage"
   }
 }

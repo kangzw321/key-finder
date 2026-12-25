@@ -1,73 +1,77 @@
 {
-  "title": "Key Finder Cookie Policy",
-  "description": "Read how Key Finder uses session and payment cookies, how local audio processing stays on your device, and how to manage or block cookies.",
-  "h1": "Cookie policy",
-  "heroText": "Key Finder uses a small number of cookies and browser storage entries to keep your account secure and process payments. This policy explains what they do, what we do not track, and how to control them.",
+  "title": "Key Finder Cookie Policy | Browser & Analytics Cookies",
+  "description": "Key Finder Cookie Policy: learn what cookies do, how essential and analytics cookies support the site, and how browser settings control them.",
+  "h1": "Key Finder Cookie Policy",
+  "heroText": "Cookies are small text files a website asks your browser to store. Key Finder uses this policy to explain why cookies or similar browser storage may be used and what changes when you restrict them.",
   "ctas": [
     {
-      "label": "Open the free key finder",
-      "href": "/",
+      "label": "Ask a privacy question",
+      "href": "/contact/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "cookies-we-use",
-      "title": "Cookies we use",
-      "body": "We keep cookies to the minimum needed to run accounts and paid plans. None of them store the audio you analyze.",
+      "id": "essential-cookies",
+      "title": "Essential cookies",
+      "body": "Essential storage supports functions such as keeping a signed-in session secure or completing a checkout flow. These functions depend on remembering a short-lived technical state, not on building an advertising profile.",
       "items": [
         {
-          "title": "Account session cookie",
-          "body": "Set when you sign in with Google so the site recognizes your account, keeps you logged in, and protects your session against cross-site request forgery."
+          "title": "Session continuity",
+          "body": "A session cookie can keep an authenticated visit connected between pages so a buyer does not have to sign in again on each screen."
         },
         {
-          "title": "Checkout security cookies",
-          "body": "Set by Stripe when you open checkout for a Pro or Studio plan. Stripe uses them to process the payment and help prevent fraud."
-        },
-        {
-          "title": "Local interface storage",
-          "body": "Your browser may store small interface preferences on your device so the tool behaves consistently during your visit. This storage stays on your device."
+          "title": "Security controls",
+          "body": "Technical cookies may help distinguish a genuine form submission from automated abuse and protect account or checkout actions."
         }
       ]
     },
     {
-      "id": "audio-and-tracking",
-      "title": "Audio and tracking",
-      "body": "Free analysis relies on local processing, which reads your file on your device to estimate song key, BPM and Camelot code. That audio is never sent to us or written into a cookie.",
-      "items": [
-        {
-          "title": "No advertising trackers",
-          "body": "We do not set cookies for targeted ads, cross-site remarketing or social media tracking pixels, and we never sell browsing data."
-        },
-        {
-          "title": "Cloud analysis uploads",
-          "body": "If you run a paid cloud analysis, your audio is sent to our server to be processed. The [privacy policy](/privacy/) explains how that data is handled."
-        }
-      ]
+      "id": "analytics-cookies",
+      "title": "Analytics measurement",
+      "body": "Analytics helps us understand which pages visitors open and whether they reach the tool. Measurements are used in aggregate to spot broken navigation or confusing pages. Where analytics uses cookies or browser identifiers, blocking them means your visit is not included in that measurement or is counted less accurately."
     },
     {
-      "id": "manage-your-cookies",
-      "title": "Manage your cookies",
-      "body": "You can view, delete or block cookies in your browser settings at any time. The exact steps depend on the browser you use.",
+      "id": "controls",
+      "title": "Your browser controls",
+      "body": "You can delete existing cookies, block third-party cookies or block all cookies in browser settings. Blocking essential cookies can prevent sign-in or checkout from finishing, while free local audio analysis does not need a cookie to read your chosen file. Private browsing usually clears session cookies when the private window closes.",
       "steps": [
         {
           "title": "Open browser settings",
-          "body": "In Chrome, Edge, Firefox or Safari, open Settings or Preferences and go to the Privacy and Security section."
+          "body": "Find the privacy or site-data section in Chrome, Safari, Firefox, Edge or your mobile browser."
         },
         {
-          "title": "Review site data",
-          "body": "Search for this site's address to see stored cookies and local data, then delete individual entries or clear them all."
+          "title": "Choose a site rule",
+          "body": "Clear stored data for key-finder.co or set a per-site cookie rule instead of disabling cookies across every website you use."
         },
         {
-          "title": "Choose what to block",
-          "body": "You can block third-party cookies or all cookies. Blocking strictly necessary cookies stops Google sign-in and Stripe checkout, though the [free song key and BPM finder](/) still works without an account."
+          "title": "Reload and test",
+          "body": "Reload the page. If sign-in fails after a blanket block, allow first-party cookies for this site and try again."
         }
       ]
     },
     {
-      "id": "questions",
-      "title": "Questions about cookies",
-      "body": "If you want to know why a specific cookie or storage entry is present, send its name and your browser version through the [contact form](/contact/)."
+      "id": "local-audio",
+      "title": "Audio stays separate",
+      "body": "A cookie is not an audio container and does not hold your track. Free analysis reads the file you choose inside the browser; it does not place that recording into a cookie. For the wider handling of personal data and messages, read the [Key Finder Privacy Policy](/privacy/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does private browsing block every cookie?",
+      "answer": "No. Private or incognito windows usually allow cookies during the session and remove many of them when all private windows close. Settings vary by browser, and downloads or bookmarks you keep are not automatically deleted."
+    },
+    {
+      "question": "Do cookie choices sync across my phone and laptop?",
+      "answer": "Cookie settings belong to each browser installation. Blocking or clearing cookies on your laptop does not change your phone's browser unless a synchronised browser setting explicitly carries site-data rules across devices."
+    },
+    {
+      "question": "Is browser local storage the same as a cookie?",
+      "answer": "Both store small pieces of data in a browser, but local storage is not automatically sent with every HTTP request as a cookie is. Browsers often group both controls under site data, so clearing site data can remove both."
+    },
+    {
+      "question": "Will this policy list every future storage name?",
+      "answer": "The policy explains categories and purposes rather than promising that an internal technical identifier never changes. Material changes to how tracking is used will be reflected in this policy and, where required by law, in consent choices."
     }
   ],
   "schema": {
@@ -75,32 +79,45 @@
     "@graph": [
       {
         "@type": "WebPage",
-        "@id": "https://site.example/cookies/#webpage",
-        "url": "https://site.example/cookies/",
         "name": "Key Finder Cookie Policy",
-        "description": "Read how Key Finder uses session and payment cookies, how local audio processing stays on your device, and how to manage or block cookies.",
-        "isPartOf": {
-          "@id": "https://site.example/#website"
-        },
-        "publisher": {
-          "@id": "https://site.example/#organization"
-        },
-        "inLanguage": "en"
+        "url": "https://key-finder.co/cookies/"
       },
       {
-        "@type": "WebSite",
-        "@id": "https://site.example/#website",
-        "url": "https://site.example/",
-        "name": "Key Finder",
-        "publisher": {
-          "@id": "https://site.example/#organization"
-        }
-      },
-      {
-        "@type": "Organization",
-        "@id": "https://site.example/#organization",
-        "name": "Key Finder",
-        "url": "https://site.example/"
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does private browsing block every cookie?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Private or incognito windows usually allow cookies during the session and remove many of them when all private windows close. Settings vary by browser, and downloads or bookmarks you keep are not automatically deleted."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do cookie choices sync across my phone and laptop?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cookie settings belong to each browser installation. Blocking or clearing cookies on your laptop does not change your phone's browser unless a synchronised browser setting explicitly carries site-data rules across devices."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is browser local storage the same as a cookie?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Both store small pieces of data in a browser, but local storage is not automatically sent with every HTTP request as a cookie is. Browsers often group both controls under site data, so clearing site data can remove both."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will this policy list every future storage name?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The policy explains categories and purposes rather than promising that an internal technical identifier never changes. Material changes to how tracking is used will be reflected in this policy and, where required by law, in consent choices."
+            }
+          }
+        ]
       }
     ]
   }

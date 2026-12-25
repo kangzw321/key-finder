@@ -1,57 +1,45 @@
 {
   "title": "Privacy Policy | Key Finder",
-  "description": "How Key Finder handles local audio files, cloud analyses, account email, payment records and cookies, and how to request deletion.",
+  "description": "How Key Finder handles local audio analysis, cloud generations, contact form messages, cookies and payment details, and how to request access or deletion.",
   "h1": "Privacy Policy",
-  "heroText": "Key Finder keeps free analysis on your device. This policy explains what happens to audio you choose to analyze in the cloud, your account email and your payment records.",
-  "ctas": [],
+  "heroText": "This policy explains what Key Finder handles when you analyse music, use a paid cloud plan or write to the site. Free browser analysis keeps your audio file on your own device. Paid cloud analysis sends your chosen audio to the site's server to produce the requested result.",
+  "ctas": [
+    {
+      "label": "Request access or deletion",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "audio-files",
-      "title": "Audio you analyze",
-      "body": "What happens to a track depends on which analysis you run.",
+      "id": "local-and-cloud",
+      "title": "Audio files and analysis results",
+      "body": "The free tool decodes your chosen file inside your browser and never uploads that file. A paid cloud generation is different: to run the stronger cloud model, the audio input you choose is sent to the site's server.",
       "items": [
         {
-          "title": "Free on-device scans",
-          "body": "Free analysis runs entirely in your browser. Your audio file is never uploaded to our servers, and we never receive or store a copy of it."
+          "title": "Results on your device",
+          "body": "Your detected key, relative key, Camelot and Open Key codes, BPM, confidence cue and exported CSV or TXT files are shown to you in the browser. Downloaded exports stay wherever you save them."
         },
         {
-          "title": "Paid cloud analyses",
-          "body": "When a signed-in Pro or Studio member runs a cloud analysis, the file is sent to our server and processed by our cloud infrastructure provider solely to return your result. Audio is kept only long enough to complete the request and is not stored afterward."
-        },
-        {
-          "title": "Saved cloud history",
-          "body": "If you save a result, the detected tags and track name stay in your account history until you delete them or ask us to close your account."
+          "title": "Cloud processing",
+          "body": "Cloud inputs are processed to return the enhanced analysis you requested. Avoid choosing a cloud generation for any recording you are not comfortable sending off your device to a remote processor."
         }
       ]
     },
     {
-      "id": "account-and-billing",
-      "title": "Account and payment data",
-      "body": "We collect only what is needed to sign you in and run a paid subscription.",
-      "items": [
-        {
-          "title": "Account email",
-          "body": "Your email address is stored while your account is open so you can sign in, receive receipts and manage your plan. It is deleted on request, except where tax or accounting law requires us to keep billing records."
-        },
-        {
-          "title": "Payments and tax",
-          "body": "Checkout is hosted by Stripe. Card details go directly to Stripe and are never stored on Key Finder. Stripe shares your subscription status, tier, billing period and transaction records with us, and hosted checkout states any applicable tax before you pay."
-        },
-        {
-          "title": "Allowance records",
-          "body": "We keep a count of your cloud analyses against your monthly allowance so we know when to pause cloud processing and return you to on-device analysis."
-        }
-      ]
+      "id": "personal-data",
+      "title": "Details you give the site",
+      "body": "We handle only the personal details needed to answer you, run accounts and complete paid orders. Browsing or running a free local scan does not ask for your name or email address."
     },
     {
-      "id": "cookies-and-tracking",
-      "title": "Cookies and tracking",
-      "body": "Key Finder does not use advertising cookies, cross-site tracking pixels or third-party ad networks. We use only essential cookies and local browser storage to keep you signed in, remember your plan and save preferences. Because we set no non-essential cookies, no consent banner is required. You can clear this site's cookies and storage in your browser at any time, which signs you out."
+      "id": "cookies-and-payments",
+      "title": "Cookies and payment processing",
+      "body": "Small browser storage and cookies are used as described on the [cookie policy page](/cookies/). Card and subscription payments are handled by the checkout payment provider rather than by the free browser tool, and full card numbers are not stored in page copy or contact messages."
     },
     {
-      "id": "your-rights",
-      "title": "Your choices and rights",
-      "body": "Depending on where you live, you can ask to access, correct, export or delete your personal data, or withdraw consent where processing relies on it. Send your request through our [Contact page](/contact/). Free local analysis needs no account; if you later choose a paid subscription, you can manage it using the link in your subscription confirmation."
+      "id": "your-choices",
+      "title": "Your choices and requests",
+      "body": "You can ask for access to or deletion of personal data linked to your contact messages or account by using the [contact page form](/contact/) from the email address concerned. You can also clear browser cookies through your own browser settings without affecting local file decoding."
     },
     {
       "id": "your-files",
@@ -61,17 +49,6 @@
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "@id": "https://site.example/privacy/#webpage",
-        "url": "https://site.example/privacy/",
-        "name": "Privacy Policy | Key Finder",
-        "description": "How Key Finder handles local audio files, cloud analyses, account email, payment records and cookies, and how to request deletion.",
-        "isPartOf": {
-          "@id": "https://site.example/#website"
-        }
-      }
-    ]
+    "@type": "WebPage"
   }
 }
