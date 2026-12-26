@@ -10,7 +10,9 @@ const nextConfig: NextConfig = {
     root: process.cwd(),
   },
   experimental: {
-    cpus: 2,
+    // Keep static export within the build runner's memory budget. Parallel
+    // page-data workers can otherwise be killed partway through generation.
+    cpus: 1,
   },
   images: {
     unoptimized: true,
