@@ -1221,6 +1221,7 @@
   "analyticsTags": {
     "ga4": "G-LR3RTQHWZK",
     "clarity": "zxfb8kd93n",
+    "gtm": "GTM-WJVX2MM7",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "key-finder.co"
