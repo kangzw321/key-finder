@@ -14,6 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
+- 2026-12-25 · The home tool uses an oxblood harmonic-atlas result: key/BPM, relative review and a code-drawn Camelot orbit; no result is shown before the visitor supplies audio. — why: The approved design contract and rendered first screen preserve local analysis and make the tool’s own result the signature visual rather than a marketing hero. (from run_7127a0e5-6f4)
 - 2026-12-17 · Key Finder 的差异化是「调性航图」：真实结果同时呈现主调、关系调、Camelot 十二格与相邻调，免费本地分析不上传，云端只属付费档。 — why: 冻结文案和竞品证据要求完整且私密的单曲检测；后续构建不应把首屏改成营销页、运行位置选择或预填示例结果。 (from run_bdb40afc-43b-design)
 
 ## Open issues

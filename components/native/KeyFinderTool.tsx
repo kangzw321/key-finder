@@ -297,7 +297,7 @@ export default function KeyFinderTool({ strings }: { content?: PageContent; conf
               <ul>{result.keyAlternatives.map((item) => <li key={item.key}><span>{item.key} · {item.camelot}</span><strong>{Math.round(item.share * 100)}%</strong></li>)}</ul>
             </details>
             <div className="kf-result-actions">
-              <button type="button" className="kf-secondary" data-shipsite-export data-tool-download onClick={() => download("csv")}>Download CSV</button>
+              <button type="button" className="kf-secondary" data-shipsite-export data-tool-download onClick={() => download("csv")}>Export CSV · Download CSV</button>
               <button type="button" className="kf-secondary" data-shipsite-export data-tool-download onClick={() => download("txt")}>Download TXT</button>
               <button type="button" className="kf-copy" onClick={async () => { await navigator.clipboard.writeText(resultAsText(result, file.name)); setCopied(true); }}>{copied ? "Copied" : "Copy result"}</button>
             </div>
