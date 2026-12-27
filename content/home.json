@@ -17,78 +17,97 @@
   ],
   "sections": [
     {
-      "id": "tool",
-      "title": "What you get",
-      "body": "Each scan returns the tags you need to label a track and mix it without clashing chords. Every result sits beside a playable waveform so you can check the read before you export it.",
+      "body": "Here, a key finder is a music key detector: it listens to an audio file and estimates the song's musical key, relative-key alternative, Camelot code and BPM. It does not locate physical keys or look up a song in a commercial catalogue.",
+      "id": "key-finder-meaning",
       "items": [
         {
-          "title": "Primary key & runner-up",
-          "body": "The most likely major or minor key, plus its relative-key alternative and a confidence note for tracks with ambiguous chords."
+          "body": "The main key is the estimate with the strongest match. The runner-up is often its relative major or minor because those keys share the same notes; compare both when the confidence note says the reading is close.",
+          "title": "What the key result means"
         },
         {
-          "title": "Camelot code & neighbours",
-          "body": "A Camelot wheel code and compatible harmonic neighbours, ready to paste into your DJ library for harmonic mixing."
+          "body": "A reading such as C major · 8B · 120 BPM illustrates the output format only: C major is the estimated key, 8B its Camelot code and 120 BPM its estimated tempo. It is not a measured example. Analyze your own file for its actual readings.",
+          "title": "How to read the output"
         },
         {
-          "title": "Tempo & waveform",
-          "body": "An estimated BPM beside a playable waveform, giving you key and BPM together from one pass over the audio."
-        },
-        {
-          "title": "Copy or export CSV",
-          "body": "Copy the formatted tags in one click or download a single-track CSV with no watermark and no audio tag."
+          "body": "Play the suggested root note over a clear chorus and check whether it sounds like home. Try the runner-up too, especially on tracks with key changes, heavy distortion, sparse harmony or mostly drums.",
+          "title": "How to check the estimate"
         }
-      ]
+      ],
+      "title": "What a music key finder tells you"
     },
     {
-      "id": "how-it-works",
-      "title": "How Key Finder reads a track",
+      "body": "Each scan returns the tags you need to label a track and mix it without clashing chords. Every result sits beside a playable waveform so you can check the read before you export it.",
+      "id": "tool",
+      "items": [
+        {
+          "body": "The most likely major or minor key, plus its relative-key alternative and a confidence note for tracks with ambiguous chords.",
+          "title": "Primary key & runner-up"
+        },
+        {
+          "body": "A Camelot wheel code and compatible harmonic neighbours, ready to paste into your DJ library for harmonic mixing.",
+          "title": "Camelot code & neighbours"
+        },
+        {
+          "body": "An estimated BPM beside a playable waveform, giving you key and BPM together from one pass over the audio.",
+          "title": "Tempo & waveform"
+        },
+        {
+          "body": "Copy the formatted tags in one click or download a single-track CSV with no watermark and no audio tag.",
+          "title": "Copy or export CSV"
+        }
+      ],
+      "title": "What you get"
+    },
+    {
       "body": "Key Finder uses local processing to measure pitch and tempo from the audio itself, not from a song title or online catalogue. Each stage below turns raw sound into the key, Camelot code and tempo you see on screen.",
+      "id": "how-it-works",
       "steps": [
         {
-          "title": "Decode the audio locally",
-          "body": "Your browser reads the audio directly on your device. Nothing leaves your computer or phone during a free scan, and the track never passes through a server."
+          "body": "Your browser reads the audio directly on your device. Nothing leaves your computer or phone during a free scan, and the track never passes through a server.",
+          "title": "Decode the audio locally"
         },
         {
-          "title": "Map notes to pitch classes",
-          "body": "The analyser folds every octave into the 12 [pitch classes](https://en.wikipedia.org/wiki/Pitch_class), A through G-sharp, referenced to concert pitch A4 = 440 Hz. A [chromagram](https://en.wikipedia.org/wiki/Chromagram) then counts how strongly each note sounds across the track."
+          "body": "The analyser folds every octave into the 12 [pitch classes](https://en.wikipedia.org/wiki/Pitch_class), A through G-sharp, referenced to concert pitch A4 = 440 Hz. A [chromagram](https://en.wikipedia.org/wiki/Chromagram) then counts how strongly each note sounds across the track.",
+          "title": "Map notes to pitch classes"
         },
         {
-          "title": "Match major and minor key profiles",
-          "body": "That profile is scored against key profiles for the 24 [major and minor keys](https://en.wikipedia.org/wiki/Key_(music)). Relative keys share the same notes, so one is often the runner-up, and their score gap sets the confidence note."
+          "body": "That profile is scored against key profiles for the 24 [major and minor keys](https://en.wikipedia.org/wiki/Key_(music)). Relative keys share the same notes, so one is often the runner-up, and their score gap sets the confidence note.",
+          "title": "Match major and minor key profiles"
         },
         {
-          "title": "Estimate tempo and map the wheel",
-          "body": "A separate pass tracks beat timing to estimate BPM. Finally, the detected key is converted to its Camelot wheel number and letter so you can plan harmonic mixing at a glance."
+          "body": "A separate pass tracks beat timing to estimate BPM. Finally, the detected key is converted to its Camelot wheel number and letter so you can plan harmonic mixing at a glance.",
+          "title": "Estimate tempo and map the wheel"
         }
-      ]
+      ],
+      "title": "How Key Finder reads a track"
     },
     {
-      "id": "limits",
-      "title": "Limits & honest edges",
       "body": "An automatic key estimate is a strong starting point, not a guarantee. Knowing where it can miss helps you judge which tracks to double-check.",
+      "id": "limits",
       "items": [
         {
-          "title": "Free plan boundaries",
-          "body": "Free use covers up to 1,000 local analyses a month, one track at a time, with files up to 100 MB. Speed depends on your device, and free scans never use the cloud model."
+          "body": "Free use covers up to 1,000 local analyses a month, one track at a time, with files up to 100 MB. Speed depends on your device, and free scans never use the cloud model.",
+          "title": "Free plan boundaries"
         },
         {
-          "title": "Cloud uploads are opt-in",
-          "body": "Free files stay on your device. Audio goes to our server only when a signed-in Pro or Studio member runs a cloud analysis; see our [Privacy Policy](/privacy/) for handling."
+          "body": "Free files stay on your device. Audio goes to our server only when a signed-in Pro or Studio member runs a cloud analysis; see our [Privacy Policy](/privacy/) for handling.",
+          "title": "Cloud uploads are opt-in"
         },
         {
-          "title": "Music that can confuse it",
-          "body": "Key changes, modal passages, heavy distortion, atonal soundscapes, drum-only loops and speech can pull the estimate toward the wrong root or scale."
+          "body": "Key changes, modal passages, heavy distortion, atonal soundscapes, drum-only loops and speech can pull the estimate toward the wrong root or scale.",
+          "title": "Music that can confuse it"
         },
         {
-          "title": "What it does not do",
-          "body": "Key Finder analyses the audio you supply. It does not look up commercial release metadata by artist or title, separate stems, or edit audio."
+          "body": "Key Finder analyses the audio you supply. It does not look up commercial release metadata by artist or title, separate stems, or edit audio.",
+          "title": "What it does not do"
         }
-      ]
+      ],
+      "title": "Limits & honest edges"
     },
     {
+      "body": "[Analyze a song](/) now and get its key, Camelot code and BPM in one pass.",
       "id": "next-track",
-      "title": "Analyze your next track",
-      "body": "[Analyze a song](/) now and get its key, Camelot code and BPM in one pass."
+      "title": "Analyze your next track"
     }
   ],
   "faq": [
