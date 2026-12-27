@@ -17,7 +17,7 @@ export default function ContactForm({ strings }: { strings: ContactStrings }) {
     try {
       const response = await fetch("/api/_site/contact", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) });
       const result = await response.json();
-      if (!response.ok || !result.ok) {
+      if (!response.ok || !result.ok || result.stored !== true) {
         setError(result.message || strings.contactError);
         if (result.field) form.querySelector<HTMLElement>(`[name="${result.field}"]`)?.focus();
         return;

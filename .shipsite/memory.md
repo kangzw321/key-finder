@@ -18,7 +18,7 @@ _(none yet)_
 - 2026-12-17 · Key Finder 的差异化是「调性航图」：真实结果同时呈现主调、关系调、Camelot 十二格与相邻调，免费本地分析不上传，云端只属付费档。 — why: 冻结文案和竞品证据要求完整且私密的单曲检测；后续构建不应把首屏改成营销页、运行位置选择或预填示例结果。 (from run_bdb40afc-43b-design)
 
 ## Open issues
-_(none yet)_
+- 2026-12-27 · QA keeps finding: build-gate:/:rendered-layout:desktop-1440 Two visible header links on the same row share a label and destination. Keep one entry, including when a navigation link doubles as the main action. Preserve ac — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_9119ee10-e1a-infra-qa)
 
 ## Lessons
 _(none yet)_

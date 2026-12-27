@@ -37,7 +37,7 @@
     },
     {
       "body": "Each scan returns the tags you need to label a track and mix it without clashing chords. Every result sits beside a playable waveform so you can check the read before you export it.",
-      "id": "tool",
+      "id": "what-you-get",
       "items": [
         {
           "body": "The most likely major or minor key, plus its relative-key alternative and a confidence note for tracks with ambiguous chords.",

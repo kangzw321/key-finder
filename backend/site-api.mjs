@@ -13,7 +13,7 @@ function recordId(prefix) {
   return prefix + Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
-async function payload(request) {
+async function readPayload(request) {
   const type = request.headers.get("content-type") || "";
   if (type.includes("application/json")) return request.json();
   if (type.includes("form")) {
@@ -27,7 +27,7 @@ async function contact(request, env) {
   if (request.method !== "POST") return json({ ok: false, error: "method_not_allowed" }, 405);
   if (!env.DB) return json({ ok: false, error: "storage_unavailable", message: "Message storage is temporarily unavailable. Please email support@keyfinder.app." }, 503);
   let data;
-  try { data = await payload(request); } catch { return json({ ok: false, error: "invalid_body", message: "We could not read that message. Please try again." }, 400); }
+  try { data = await readPayload(request); } catch { return json({ ok: false, error: "invalid_body", message: "We could not read that message. Please try again." }, 400); }
   if (!data) return json({ ok: false, error: "invalid_body", message: "Send the form as JSON or form data." }, 415);
   // A filled honeypot is accepted without storing anything, so automated senders get no useful signal.
   if (cleanText(data.website, 200)) return json({ ok: true, stored: true, message: "Your message has been stored." });
@@ -41,8 +41,12 @@ async function contact(request, env) {
   const id = recordId("msg_");
   const path = cleanText(data.path, 500) || "/contact/";
   const payload = JSON.stringify({ name, email, message });
-  await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)")
-    .bind(id, path, payload, new Date().toISOString()).run();
+  try {
+    await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)")
+      .bind(id, path, payload, new Date().toISOString()).run();
+  } catch {
+    return json({ ok: false, stored: false, error: "storage_failed", message: "We could not store your message. Please keep this page open and try again." }, 503);
+  }
   return json({ ok: true, stored: true, id, message: "Message stored. We will reply to the email address you provided." }, 201);
 }
 
