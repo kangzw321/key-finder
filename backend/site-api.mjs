@@ -29,8 +29,6 @@ async function contact(request, env) {
   let data;
   try { data = await readPayload(request); } catch { return json({ ok: false, error: "invalid_body", message: "We could not read that message. Please try again." }, 400); }
   if (!data) return json({ ok: false, error: "invalid_body", message: "Send the form as JSON or form data." }, 415);
-  // A filled honeypot is accepted without storing anything, so automated senders get no useful signal.
-  if (cleanText(data.website, 200)) return json({ ok: true, stored: true, message: "Your message has been stored." });
   const email = cleanText(data.email, 254).toLowerCase();
   const message = cleanText(data.message, 12000);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ ok: false, error: "invalid_email", field: "email", message: "Enter a valid reply email address." }, 422);
