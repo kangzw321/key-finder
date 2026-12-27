@@ -22,7 +22,7 @@ export async function loadPageContent(key: string, route?: Route): Promise<PageC
     try {
       const raw = await fs.readFile(path.join(process.cwd(), "content", `${candidate}.json`), "utf-8");
       const parsed = JSON.parse(raw) as PageContent;
-      if (parsed && typeof parsed.h1 === "string") return sanitizePageContent(parsed);
+      if (parsed && (typeof parsed.h1 === "string" || typeof parsed.title === "string")) return sanitizePageContent(parsed);
     } catch {
       continue;
     }
